@@ -23,155 +23,155 @@
       "id": "03",
       "title": "Трасування та тести",
       "html": "03-testing.html",
-      "slides": 13,
-      "sha256": "bd1fc10d8fabb98d83edcffe01e9d3d0a99bf5264fa8a06e1ed391477ee6749b"
+      "slides": 15,
+      "sha256": "0dab881a024a86e450d4132a0e3564c413a1d4002f1e49293ba9c05a18c0cb45"
     },
     {
       "id": "04",
       "title": "Кількість операцій",
       "html": "04-operations.html",
-      "slides": 11,
-      "sha256": "5f53c818dd42d328e1d5d658752af8cbded528abbd8e31b12346426303aca250"
+      "slides": 16,
+      "sha256": "d473efc5902486a003d0c74259d880757474c03886b8dd3d6c3e2883777e1146"
     },
     {
       "id": "05",
       "title": "Порядок зростання і Big O",
       "html": "05-growth.html",
-      "slides": 11,
-      "sha256": "3d24edbfd9e90c3ab7b4d55a0344b704dfeccb7816ec97d4e2b7db074c29c9ed"
+      "slides": 16,
+      "sha256": "98532ddadf7da35e40c839c8688b805fcfec89c34e491b5bc768384131ee4228"
     },
     {
       "id": "06",
       "title": "Час і пам’ять",
       "html": "06-tradeoffs.html",
-      "slides": 11,
-      "sha256": "8b426ccbed39f3c2bfac3a844cbac7a0ea13c133e963d24fbaa3159a0433a1c5"
+      "slides": 16,
+      "sha256": "38c92d1ce126408f582cbf6f211cf053844149afadafe8c4ee884acbfd739a99"
     },
     {
       "id": "07",
       "title": "Послідовності та індекси",
       "html": "07-sequences.html",
-      "slides": 11,
-      "sha256": "ed648156647ec61b07a06bac5037b6bd3e56031162a4b8b388d2fd9480d4cc17"
+      "slides": 16,
+      "sha256": "2e1b446460cb85f74818e5c70380673f47c2333142ccd0bb71a8b6546c9afe7c"
     },
     {
       "id": "08",
       "title": "Підрахунок, сума та максимум",
       "html": "08-aggregation.html",
-      "slides": 11,
-      "sha256": "da6f78627b8fee535f6aab6c317a3dad5e7c62afc7d1580e784db5791d05b6a3"
+      "slides": 16,
+      "sha256": "92aa461010b1be2ccb18245e63da984b4844fb1d6743f863a755130246c3b755"
     },
     {
       "id": "09",
       "title": "Рядки та обробка тексту",
       "html": "09-text.html",
-      "slides": 11,
-      "sha256": "529d93ace904d5fd0918eba8a1ac46b3cd00a51020314c8607ee74b295bbfe5e"
+      "slides": 16,
+      "sha256": "7b76957ead074f326a823724c24c0bff7edce1768c3f1eceb772fa9fc1ddc0f5"
     },
     {
       "id": "10",
       "title": "Лінійний пошук",
       "html": "10-linear-search.html",
-      "slides": 11,
-      "sha256": "f0b8d48bc8adaa725fca68ed78348fd92a1cf48ca9cbe139b9b8d9a93a98716a"
+      "slides": 16,
+      "sha256": "fa274e7cb03061d09fc77342cf1fd9013e2317c24c176602037e4e15aadf84d2"
     },
     {
       "id": "11",
       "title": "Бінарний пошук",
       "html": "11-binary-search.html",
-      "slides": 11,
-      "sha256": "f214aee7218630644ba54a9c6e1306b33d1f85ce650345b262da380b88efdfa8"
+      "slides": 16,
+      "sha256": "1df4ac873d8b24ca3561a252a3298cad3dd3106fc21c45466025be0a1f7ff5f7"
     },
     {
       "id": "12",
       "title": "Вставки, вибір і бульбашка",
       "html": "12-sorting.html",
-      "slides": 11,
-      "sha256": "2df09c0a9485245860f86b928f9d0bfd557cbf9beb9642a54355ce47ebeefd9b"
+      "slides": 16,
+      "sha256": "4c8b2514493a3a31ec8c6363eb1f457ff34e4cb3dc6b48988a048abeb80a3b48"
     },
     {
       "id": "13",
       "title": "Стек і скасування змін",
       "html": "13-stack.html",
-      "slides": 11,
-      "sha256": "69f6fb3c7910855b0726fed3cceb748e947d6a1760ec194e3f0d2e20a5744712"
+      "slides": 16,
+      "sha256": "5fe9b5581c97d62d56756aab1e333fe67d2b67732dc7130db826487c68feae4d"
     },
     {
       "id": "14",
       "title": "Черга та порядок обробки",
       "html": "14-queue.html",
-      "slides": 11,
-      "sha256": "fac41fd6cfb38081d88bb9a5f36e4e169235cbd345c00622f95a4cd82d7dbaf9"
+      "slides": 16,
+      "sha256": "ceb88f3de67f5aa8e92ba8b9020476d3583c2e847286e903883fd32e01ec254d"
     },
     {
       "id": "15",
       "title": "Вибір структури даних",
       "html": "15-structure-choice.html",
-      "slides": 11,
-      "sha256": "42a223b3114260d99a537f7ede3514952e1b50bed40716adaa98ae2e990a156f"
+      "slides": 16,
+      "sha256": "38d45c92249d67f0d5aa8bb4286a2c584ff384d66e2f125231179b5acfd44a5c"
     },
     {
       "id": "16",
       "title": "Множини",
       "html": "16-sets.html",
-      "slides": 11,
-      "sha256": "8ab78df7a7205acddd2f5b30b720416efa14eceaee7b1d7ffe091f609756065a"
+      "slides": 16,
+      "sha256": "dff1a0163e444301b91751ccbbf1d0b1aa72894962a8330a11c987867142353e"
     },
     {
       "id": "17",
       "title": "Словники",
       "html": "17-dictionaries.html",
-      "slides": 11,
-      "sha256": "dc1accb19f00fc3fdd675b0d027c042b9ffa2e438d31e744c2a82bf2a65b1bee"
+      "slides": 16,
+      "sha256": "2d017c4f20ec05d2abd33036dda10d79311cdfb4dc696e71d20228b07586f23e"
     },
     {
       "id": "18",
       "title": "Хешування та колізії",
       "html": "18-hashing.html",
-      "slides": 11,
-      "sha256": "ba0035b885026bea049cae2d156576b02c2134b50bbd0f1d146782f78d3b77cb"
+      "slides": 16,
+      "sha256": "d2fd378bc25f303de060b34ae1f75c40a71b4e20f764df0f9bc7fc2fb06eabdf"
     },
     {
       "id": "19",
       "title": "Рекурсія",
       "html": "19-recursion.html",
-      "slides": 11,
-      "sha256": "33c666d5f557d64c4e6ee6e6fc3c2f4503ca0d6f5a1f346ca4b9541110abae34"
+      "slides": 16,
+      "sha256": "4e80be7f61fb393408c10193218b363721f9286053587ede70687b3098e2002b"
     },
     {
       "id": "20",
       "title": "Дерева",
       "html": "20-trees.html",
-      "slides": 11,
-      "sha256": "2eacedd78b9a3b7b976c030462cfbc6ac0cab468ad45f9ff29bf72272a83340a"
+      "slides": 16,
+      "sha256": "b6cac86da349dc25b16952d4ebdec099ad307da5984de92722b75a3cd02169b5"
     },
     {
       "id": "21",
       "title": "Обхід дерев",
       "html": "21-tree-traversal.html",
-      "slides": 11,
-      "sha256": "1588bbe32e1b2f7c69b37fb82db4354dee9a1fabc26a7b38fbeae6c94eb88797"
+      "slides": 16,
+      "sha256": "bf9c701f122a8a5b4abcd51cf3b477f78c5b39ba4dc20025e1dee013b288197f"
     },
     {
       "id": "22",
       "title": "Графи",
       "html": "22-graphs.html",
-      "slides": 11,
-      "sha256": "2fcb7dd58a21a8c33da6362affc7de448d0ba099a21016e6089510df06353a0d"
+      "slides": 16,
+      "sha256": "d5b9c01eb152e1f9aff8a4c7f2476df46d49f1d462502e0efdf326aa6ee31749"
     },
     {
       "id": "23",
       "title": "Пошук у графах",
       "html": "23-graph-search.html",
-      "slides": 11,
-      "sha256": "56c6cbc87e9ebf0d37e1666448d11eda75ea0e23c1a9be4caf90fea81312d3ef"
+      "slides": 16,
+      "sha256": "c5645887c2a919a2c3758bc7f786909991c2b84c5f55b3c3c06ed6b38e24dfe1"
     },
     {
       "id": "24",
       "title": "Підсумковий Challenge",
       "html": "24-final-challenge.html",
-      "slides": 11,
-      "sha256": "87dc00f27882283243a9a1f24cd563187958413514ad5e1ea65c4f22b5770dd1"
+      "slides": 16,
+      "sha256": "5c2951a269a4e72c3740a9a4002bbb7a3990e2b3224d43143f4d543a48528add"
     }
   ],
   "blocks": [
