@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0-draft",
+  "version": "0.3.0-draft",
   "renderer": "Slidev",
   "nativeSlidevBuild": true,
   "audience": "student",
@@ -109,6 +109,69 @@
       "html": "15-structure-choice.html",
       "slides": 11,
       "sha256": "42a223b3114260d99a537f7ede3514952e1b50bed40716adaa98ae2e990a156f"
+    },
+    {
+      "id": "16",
+      "title": "Множини",
+      "html": "16-sets.html",
+      "slides": 11,
+      "sha256": "8ab78df7a7205acddd2f5b30b720416efa14eceaee7b1d7ffe091f609756065a"
+    },
+    {
+      "id": "17",
+      "title": "Словники",
+      "html": "17-dictionaries.html",
+      "slides": 11,
+      "sha256": "dc1accb19f00fc3fdd675b0d027c042b9ffa2e438d31e744c2a82bf2a65b1bee"
+    },
+    {
+      "id": "18",
+      "title": "Хешування та колізії",
+      "html": "18-hashing.html",
+      "slides": 11,
+      "sha256": "ba0035b885026bea049cae2d156576b02c2134b50bbd0f1d146782f78d3b77cb"
+    },
+    {
+      "id": "19",
+      "title": "Рекурсія",
+      "html": "19-recursion.html",
+      "slides": 11,
+      "sha256": "33c666d5f557d64c4e6ee6e6fc3c2f4503ca0d6f5a1f346ca4b9541110abae34"
+    },
+    {
+      "id": "20",
+      "title": "Дерева",
+      "html": "20-trees.html",
+      "slides": 11,
+      "sha256": "2eacedd78b9a3b7b976c030462cfbc6ac0cab468ad45f9ff29bf72272a83340a"
+    },
+    {
+      "id": "21",
+      "title": "Обхід дерев",
+      "html": "21-tree-traversal.html",
+      "slides": 11,
+      "sha256": "1588bbe32e1b2f7c69b37fb82db4354dee9a1fabc26a7b38fbeae6c94eb88797"
+    },
+    {
+      "id": "22",
+      "title": "Графи",
+      "html": "22-graphs.html",
+      "slides": 11,
+      "sha256": "2fcb7dd58a21a8c33da6362affc7de448d0ba099a21016e6089510df06353a0d"
+    },
+    {
+      "id": "23",
+      "title": "Пошук у графах",
+      "html": "23-graph-search.html",
+      "slides": 11,
+      "sha256": "56c6cbc87e9ebf0d37e1666448d11eda75ea0e23c1a9be4caf90fea81312d3ef"
+    },
+    {
+      "id": "24",
+      "title": "Підсумковий Challenge",
+      "html": "24-final-challenge.html",
+      "slides": 11,
+      "sha256": "87dc00f27882283243a9a1f24cd563187958413514ad5e1ea65c4f22b5770dd1"
     }
   ],
   "blocks": [
@@ -160,6 +223,36 @@
         "13",
         "14",
         "15"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Множини та словники",
+      "html": "block-06.html",
+      "lessons": [
+        "16",
+        "17",
+        "18"
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Рекурсія та дерева",
+      "html": "block-07.html",
+      "lessons": [
+        "19",
+        "20",
+        "21"
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Графи та підсумок",
+      "html": "block-08.html",
+      "lessons": [
+        "22",
+        "23",
+        "24"
       ]
     }
   ]
