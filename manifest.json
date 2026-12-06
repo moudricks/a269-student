@@ -1,0 +1,166 @@
+{
+  "version": "0.2.0-draft",
+  "renderer": "Slidev",
+  "nativeSlidevBuild": true,
+  "audience": "student",
+  "speakerNotes": false,
+  "lessons": [
+    {
+      "id": "01",
+      "title": "Алгоритм і його опис",
+      "html": "01-algorithm.html",
+      "slides": 11,
+      "sha256": "dd8d9c7c73868149b677b2e6eb316460ca10b6d0a05238295162c21fe30f6fe6"
+    },
+    {
+      "id": "02",
+      "title": "Декомпозиція та функції",
+      "html": "02-functions.html",
+      "slides": 13,
+      "sha256": "285f403b4759abe606b083f73f4896b8e0929d886ddfc3bdfd0cb13d525de5ba"
+    },
+    {
+      "id": "03",
+      "title": "Трасування та тести",
+      "html": "03-testing.html",
+      "slides": 13,
+      "sha256": "3135ed35e0633f9aca3146d6200088fe5b30fa6fb4d14d5db5e5ccc2d0eb763d"
+    },
+    {
+      "id": "04",
+      "title": "Кількість операцій",
+      "html": "04-operations.html",
+      "slides": 11,
+      "sha256": "748da7734b5a561689a6b7f3ee7e918ecc1521b9bb56a3a240d9d8bd8515ea89"
+    },
+    {
+      "id": "05",
+      "title": "Порядок зростання і Big O",
+      "html": "05-growth.html",
+      "slides": 11,
+      "sha256": "72bdd60d8fe89287494ef33aea36eed03e1103f8939ad1b864be451500e0ee29"
+    },
+    {
+      "id": "06",
+      "title": "Час і пам’ять",
+      "html": "06-tradeoffs.html",
+      "slides": 11,
+      "sha256": "250a33e5a008c4772b58d427568c4ba53b76a4c2e7637abf020fdc79b63739de"
+    },
+    {
+      "id": "07",
+      "title": "Послідовності та індекси",
+      "html": "07-sequences.html",
+      "slides": 11,
+      "sha256": "f649a521bfa15218635d45e63f4f6a6a96c319fc5e4c8030ca6fad1a8f746293"
+    },
+    {
+      "id": "08",
+      "title": "Підрахунок, сума та максимум",
+      "html": "08-aggregation.html",
+      "slides": 11,
+      "sha256": "4ba273f1459a41bc7921b0e6ef788e3e5957c94e3256c4b6ba5d3417fc0ad226"
+    },
+    {
+      "id": "09",
+      "title": "Рядки та обробка тексту",
+      "html": "09-text.html",
+      "slides": 11,
+      "sha256": "63a665ab14d635a928800b4179d0910d169253a8b92f235af10f35d95f5bbb87"
+    },
+    {
+      "id": "10",
+      "title": "Лінійний пошук",
+      "html": "10-linear-search.html",
+      "slides": 11,
+      "sha256": "1a1a0a884233e74991bf44cc89885fb9db2326b582c340ad6cbc6d9c481c3f4b"
+    },
+    {
+      "id": "11",
+      "title": "Бінарний пошук",
+      "html": "11-binary-search.html",
+      "slides": 11,
+      "sha256": "1fa79fd56ca1dc3129bdae242097c07069bc699536a3614c1b393bfb17809ea2"
+    },
+    {
+      "id": "12",
+      "title": "Вставки, вибір і бульбашка",
+      "html": "12-sorting.html",
+      "slides": 11,
+      "sha256": "87b6b1e5b8ec4411e0258d4ec0a9fdaaee4e8f95a244e1eb9b3a9a6809929339"
+    },
+    {
+      "id": "13",
+      "title": "Стек і скасування змін",
+      "html": "13-stack.html",
+      "slides": 11,
+      "sha256": "a53e9257944ab0a307ddd39827284d0ce591003035516f8b25aaebcf9b5234a0"
+    },
+    {
+      "id": "14",
+      "title": "Черга та порядок обробки",
+      "html": "14-queue.html",
+      "slides": 11,
+      "sha256": "dedbf39c8ba1ba64424893d0ea7221534aa59ad995718d135ebdd0ecad3b24da"
+    },
+    {
+      "id": "15",
+      "title": "Вибір структури даних",
+      "html": "15-structure-choice.html",
+      "slides": 11,
+      "sha256": "cd9e62cfec287ec4d161498a4d058110cfea4eab27a3fcfe016c1791539f2cc4"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "01",
+      "title": "Алгоритмічне мислення",
+      "html": "block-01.html",
+      "lessons": [
+        "01",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Ефективність алгоритмів",
+      "html": "block-02.html",
+      "lessons": [
+        "04",
+        "05",
+        "06"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Масиви та послідовності",
+      "html": "block-03.html",
+      "lessons": [
+        "07",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Пошук і сортування",
+      "html": "block-04.html",
+      "lessons": [
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Лінійні структури даних",
+      "html": "block-05.html",
+      "lessons": [
+        "13",
+        "14",
+        "15"
+      ]
+    }
+  ]
+}
