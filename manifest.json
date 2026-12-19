@@ -31,14 +31,14 @@
       "title": "Кількість операцій",
       "html": "04-operations.html",
       "slides": 16,
-      "sha256": "e458fa2890932e7793b41fd0353f2b139fb5c825b4a012d6c5e0879e4e3484f8"
+      "sha256": "b5f2f7312d47d781cdf18127fb6929903023094270747043f344e89554f01608"
     },
     {
       "id": "05",
       "title": "Порядок зростання і Big O",
       "html": "05-growth.html",
       "slides": 16,
-      "sha256": "810acacbde9df67b74d15c76ba5ed59cc397dc404a2705a7c33000516df73dab"
+      "sha256": "e9733e5121898c1e9df8301b0b141fd178b07cb51f4f25957741608d9b681503"
     },
     {
       "id": "06",
