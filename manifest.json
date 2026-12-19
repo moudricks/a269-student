@@ -10,14 +10,14 @@
       "title": "Алгоритм і його опис",
       "html": "01-algorithm.html",
       "slides": 11,
-      "sha256": "5297bf75ce23da29263471f4a8d53f103c911fac0846cbcae4abe246a5a2d4b0"
+      "sha256": "478e5a9814a56c5fa41d38852b9edc207491838330b481e4574eb4c8c11218ce"
     },
     {
       "id": "02",
       "title": "Декомпозиція та функції",
       "html": "02-functions.html",
       "slides": 16,
-      "sha256": "e0f7ffe76a2a35c8c950c5c5345f2f97d982c570b0c55249174ef1fca11fafe1"
+      "sha256": "c01c197daf7a7d84307d0ac7618d03f014d32af55c6388473fbf6e0c752d7653"
     },
     {
       "id": "03",
@@ -31,14 +31,14 @@
       "title": "Кількість операцій",
       "html": "04-operations.html",
       "slides": 16,
-      "sha256": "d473efc5902486a003d0c74259d880757474c03886b8dd3d6c3e2883777e1146"
+      "sha256": "e458fa2890932e7793b41fd0353f2b139fb5c825b4a012d6c5e0879e4e3484f8"
     },
     {
       "id": "05",
       "title": "Порядок зростання і Big O",
       "html": "05-growth.html",
       "slides": 16,
-      "sha256": "98532ddadf7da35e40c839c8688b805fcfec89c34e491b5bc768384131ee4228"
+      "sha256": "098cf87a20e19926c3897b7200b89adbdd3729dcf2438e98bff18039534c488d"
     },
     {
       "id": "06",
