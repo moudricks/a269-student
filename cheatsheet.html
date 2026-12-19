@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><title>Шпаргалка з циклів (альфа) — A269</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f5ef;color:#17363c;font:18px/1.6 system-ui,Arial,sans-serif}
+main{max-width:1120px;padding:58px 32px 80px;margin:auto}a{color:#245e69;text-underline-offset:4px}a:hover{color:#a63e1c}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #a63e1c;outline-offset:4px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0 25px}h2{font-size:29px;line-height:1.2;margin:38px 0 16px}h3{font-size:22px;line-height:1.3;margin:8px 0}p{margin:12px 0 20px}
+.eyebrow{font-size:14px;letter-spacing:2px;color:#a63e1c;text-transform:uppercase}.lead{max-width:820px;font-size:23px}.muted{color:#536463}.actions{display:flex;gap:14px 28px;flex-wrap:wrap;margin:20px 0}.primary,button{display:inline-block;background:#173b42;color:#fff;padding:10px 20px;border:0;border-radius:4px;font:inherit;cursor:pointer;text-decoration:none}.primary:hover,button:hover{background:#245e69;color:white}
+.block{border-top:2px solid #c9d2c8;margin-top:40px;padding-top:12px}.lesson{display:grid;grid-template-columns:55px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid #c9d2c8}.lesson p{margin:5px 0}.lesson .actions{margin:10px 0 0}.number{font-size:34px;color:#a63e1c;line-height:1.3}.notice{border-left:4px solid #0d9488;padding:1px 22px;margin:26px 0}.roles{display:grid;grid-template-columns:1fr 1fr;gap:45px;padding:20px 0 35px}.roles h2{margin-top:0}
+nav{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:32px;font-size:16px}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;font-size:16px;margin:24px 0}td,th{padding:10px 14px;border-bottom:1px solid #c9d2c8;text-align:left}th{background:#e8ede8}code{font:0.9em Consolas,monospace;background:#e8ede8;padding:2px 5px}pre{padding:20px;background:#e8ede8;overflow:auto}pre code{padding:0}li{margin:7px 0}footer{margin-top:50px;color:#536463;font-size:15px}
+label{display:block;font-weight:650;margin:28px 0 8px}textarea{width:100%;min-height:145px;resize:vertical;font:17px/1.5 Consolas,monospace;padding:16px;color:#17363c;border:1px solid #869a94;background:#fffefa;border-radius:4px}details{margin:22px 0}summary{cursor:pointer;font-weight:650}#save-status{font-size:15px;color:#536463}
+@media(max-width:650px){main{padding:30px 20px}.roles{grid-template-columns:1fr;gap:24px}.lesson{grid-template-columns:37px 1fr;gap:12px}.number{font-size:28px}.lesson h3{font-size:21px}.lead{font-size:21px}}
+@media print{main{max-width:none;padding:0}nav,.actions,button{display:none}body{background:white;font-size:12pt}h1{font-size:28pt}h2{font-size:20pt}textarea{min-height:200px;border:1px solid #aaa}a{color:inherit}}
+
+.tag{display:inline-block;font-size:13px;letter-spacing:.4px;border-radius:999px;padding:2px 11px;margin-left:10px;vertical-align:middle;font-weight:650;line-height:1.5}
+.tag-course{background:#245e69;color:#fff}.tag-task{background:#f1dfc7;color:#6b3210}.tag-ref{background:#e4e8e6;color:#3d4d4b}
+.tag-py{background:#d9e8f5;color:#1d4a6b}.tag-js{background:#f5efc9;color:#5b4a0b}
+code{font-family:Consolas,monospace;font-size:.92em}
+pre code,code{background:none!important;padding:0!important;border:0!important}
+td code,li code,p code{background:none;padding:0}
+pre{margin:0;padding:12px 16px;overflow-x:auto;font:15px/1.5 Consolas,monospace;background:none;border:0}
+.snip{border:1px solid #c9d2c8;border-radius:8px;margin:16px 0;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-bottom:1px solid #c9d2c8;font:14px system-ui,Arial,sans-serif;color:#536463}
+.bar button{font:14px system-ui,Arial,sans-serif;padding:3px 12px;border-radius:6px;border:1px solid #869a94;background:#fff;color:#17363c;cursor:pointer}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.snip,.pair>div{min-width:0}
+.pair .snip{margin:12px 0}
+@media(max-width:750px){.pair{grid-template-columns:1fr}}
+blockquote{margin:24px 0;padding:14px 20px;background:#fbeee8;border-left:5px solid #a63e1c;border-radius:6px}blockquote p{margin:6px 0}
+</style></head><body><main><nav><a href="index.html">Усі заняття</a></nav><p class="eyebrow">A269 / Для учнів / альфа</p>
+<h1 id="шпаргалка-з-циклів-python-і-javascript">Шпаргалка з циклів:
+Python і JavaScript</h1>
+<blockquote>
+<p><strong>Альфа-версія.</strong> Це пробна версія. Текст і приклади
+можуть змінитися, можливі помилки. Не покладайтеся на неї як на
+остаточну.</p>
+</blockquote>
+<p>Для учнів. Викладач також може показувати цю сторінку на екрані без
+довгих пояснень: кожен розділ має один приклад і одну пастку.</p>
+<p>Це довідка лише про цикли: як повторювати дію над числами, списками,
+рядками, словниками. Повний курс мови не потрібен, беріть тільки те, що
+потрібно в задачі.</p>
+<p><strong>Позначки в заголовках:</strong></p>
+<ul>
+<li><span class="tag tag-course">у курсі</span> — така конструкція вже є в слайдах курсу.</li>
+<li><span class="tag tag-task">у завданнях</span> — найімовірніше знадобиться в завданнях.</li>
+<li><span class="tag tag-ref">довідка</span> — поза курсом; корисно знати, що це існує.</li>
+</ul>
+<h2 id="найважливіше-на-одну-хвилину">Найважливіше на одну хвилину</h2>
+<ul>
+<li>Числа: <code>for</code> з <code>range</code> у Python і
+<code>for</code> з <code>let</code> у JavaScript.</li>
+<li>Елементи: <code>for x in xs</code> у Python і
+<code>for (const x of xs)</code> у JavaScript.</li>
+<li>Індекс і значення разом: <code>enumerate</code> у Python і
+<code>entries()</code> у JavaScript.</li>
+<li>Кількість кроків заздалегідь невідома: <code>while</code>.</li>
+<li>Вийти з циклу: <code>break</code>. Пропустити крок:
+<code>continue</code>.</li>
+<li>Два вкладені цикли по n елементах дають n · n кроків.</li>
+</ul>
+<h2 id="порівняння-в-одній-таблиці">1. Порівняння в одній таблиці</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Задача</th>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Числа від 0 до n−1</td>
+<td><code>for i in range(n):</code></td>
+<td><code>for (let i = 0; i &lt; n; i++) {</code></td>
+</tr>
+<tr class="even">
+<td>Від a до b−1</td>
+<td><code>for i in range(a, b):</code></td>
+<td><code>for (let i = a; i &lt; b; i++) {</code></td>
+</tr>
+<tr class="odd">
+<td>Крок 2</td>
+<td><code>for i in range(0, n, 2):</code></td>
+<td><code>for (let i = 0; i &lt; n; i += 2) {</code></td>
+</tr>
+<tr class="even">
+<td>Назад від n−1 до 0</td>
+<td><code>for i in range(n - 1, -1, -1):</code></td>
+<td><code>for (let i = n - 1; i &gt;= 0; i--) {</code></td>
+</tr>
+<tr class="odd">
+<td>Елементи</td>
+<td><code>for x in xs:</code></td>
+<td><code>for (const x of xs) {</code></td>
+</tr>
+<tr class="even">
+<td>Індекс і значення</td>
+<td><code>for i, x in enumerate(xs):</code></td>
+<td><code>for (const [i, x] of xs.entries()) {</code></td>
+</tr>
+<tr class="odd">
+<td>Символи рядка</td>
+<td><code>for ch in s:</code></td>
+<td><code>for (const ch of s) {</code></td>
+</tr>
+<tr class="even">
+<td>Ключі словника</td>
+<td><code>for k in d:</code></td>
+<td><code>for (const k of Object.keys(obj)) {</code></td>
+</tr>
+<tr class="odd">
+<td>Ключі і значення</td>
+<td><code>for k, v in d.items():</code></td>
+<td><code>for (const [k, v] of Object.entries(obj)) {</code></td>
+</tr>
+<tr class="even">
+<td>Поки умова істинна</td>
+<td><code>while умова:</code></td>
+<td><code>while (умова) {</code></td>
+</tr>
+<tr class="odd">
+<td>Виконати хоча б раз</td>
+<td><code>while True:</code> з <code>break</code></td>
+<td><code>do { ... } while (умова);</code></td>
+</tr>
+</tbody>
+</table>
+<p>Пам’ятайте: у Python <code>for</code> завжди обходить елементи (для
+словника це ключі). У JavaScript <code>for...of</code> дає значення, а
+<code>for...in</code> дає ключі (пастка в розділі 16).</p>
+<h2 id="лічильник-з-range-python-курс">2. Лічильник з range (Python)
+<span class="tag tag-course">у курсі</span></h2>
+<div class="pair"><pre class="python"><code>for i in range(3):            # 0, 1, 2 (число 3 не виводиться)
+    print(i)
+for i in range(2, 6):         # 2, 3, 4, 5
+    print(i)
+for i in range(10, 0, -2):    # 10, 8, 6, 4, 2
+    print(i)
+for _ in range(2):           # значення не потрібне: пишемо _
+    print(&quot;привіт&quot;)</code></pre>
+<p><code>range(a, b, крок)</code>: число <code>b</code> не входить. При
+кроці 1 кількість значень дорівнює <code>b − a</code>.</p>
+<p><strong>Пастка:</strong> <code>range(1, n)</code> пропускає
+<code>n</code>. Щоб включити <code>n</code>, пишіть
+<code>range(1, n + 1)</code>.</p>
+<h2 id="лічильник-у-javascript-завдання">3. Лічильник у JavaScript
+<span class="tag tag-task">у завданнях</span></h2>
+<pre class="javascript"><code>for (let i = 0; i &lt; 3; i++) {       // 0, 1, 2
+  console.log(i);
+}
+for (let i = 10; i &gt; 0; i -= 2) {   // 10, 8, 6, 4, 2
+  console.log(i);
+}</code></pre>
+<p>У дужках три частини: початок, умова (поки істинна, цикл крутиться),
+крок.</p>
+<p><strong>Пастка:</strong> <code>i &lt;= 3</code> дає ще один крок (0,
+1, 2, 3). Без <code>i++</code> цикл не закінчиться. Без <code>let</code>
+змінна <code>i</code> стає глобальною, а в строгому режимі це
+помилка.</p>
+<h2 id="обхід-елементів-за-значенням-курс">4. Обхід елементів за
+значенням <span class="tag tag-course">у курсі</span></h2>
+<pre class="python"><code>xs = [4, 7, 1]
+for x in xs:
+    print(x * 2)             # 8, 14, 2</code></pre><pre class="javascript"><code>const xs = [4, 7, 1];
+for (const x of xs) {
+  console.log(x * 2);        // 8, 14, 2
+}</code></pre></div>
+<p><strong>Пастка:</strong> <code>x = x * 2</code> усередині циклу
+змінює тільки змінну <code>x</code>, а не елемент списку. Щоб змінити
+сам елемент, потрібен індекс (розділ 5).</p>
+<h2 id="обхід-за-індексом-курс">5. Обхід за індексом <span class="tag tag-course">у курсі</span></h2>
+<div class="pair"><pre class="python"><code>xs = [4, 7, 1]
+for i in range(len(xs)):     # i = 0, 1, 2
+    xs[i] = xs[i] * 2        # змінюємо сам список
+print(xs)                    # [8, 14, 2]</code></pre><pre class="javascript"><code>const xs = [4, 7, 1];
+for (let i = 0; i &lt; xs.length; i++) {   // i = 0, 1, 2
+  xs[i] = xs[i] * 2;                    // змінюємо сам масив
+}
+console.log(xs);                        // [ 8, 14, 2 ]</code></pre></div>
+<p><strong>Пастка:</strong> останній індекс — <code>len(xs) - 1</code>.
+<code>xs[len(xs)]</code> у Python дає помилку <code>IndexError</code>,
+яку видно одразу. У JavaScript це мовчазний <code>undefined</code>, і
+помилку знайти важко.</p>
+<h2 id="рядки-словники-множини-завдання">6. Рядки, словники, множини
+<span class="tag tag-task">у завданнях</span></h2>
+<div class="pair"><pre class="python"><code>for ch in &quot;абв&quot;:             # а, б, в
+    print(ch)
+
+d = {&quot;кіт&quot;: 3, &quot;пес&quot;: 5}
+for k in d:                  # тільки ключі: кіт, пес
+    print(k)
+for k, v in d.items():       # ключі і значення разом
+    print(k, v)              # кіт 3, пес 5</code></pre><pre class="javascript"><code>for (const ch of &quot;абв&quot;) {    // а, б, в
+  console.log(ch);
+}
+
+const d = { &quot;кіт&quot;: 3, &quot;пес&quot;: 5 };
+for (const [k, v] of Object.entries(d)) {
+  console.log(k, v);         // кіт 3, пес 5
+}
+
+const m = new Map([[&quot;кіт&quot;, 3]]);
+for (const [k, v] of m) {
+  console.log(k, v);         // кіт 3
+}
+
+for (const x of new Set([1, 2, 2])) {
+  console.log(x);            // 1, 2: повтор у множині не зберігається
+}</code></pre></div>
+<h2 id="індекс-і-значення-разом-курс">7. Індекс і значення разом
+<span class="tag tag-course">у курсі</span></h2>
+<div class="pair"><pre class="python"><code>for i, x in enumerate([&quot;а&quot;, &quot;б&quot;]):          # 0 а, 1 б
+    print(i, x)
+for n, x in enumerate([&quot;а&quot;, &quot;б&quot;], start=1):  # 1 а, 2 б
+    print(n, x)</code></pre><pre class="javascript"><code>for (const [i, x] of [&quot;а&quot;, &quot;б&quot;].entries()) {   // 0 а, 1 б
+  console.log(i, x);
+}</code></pre></div>
+<h2 id="два-списки-разом-завдання">8. Два списки разом <span class="tag tag-task">у завданнях</span></h2>
+<div class="pair"><pre class="python"><code>names = [&quot;Аня&quot;, &quot;Бо&quot;]
+ages = [14, 18]
+for name, age in zip(names, ages):    # Аня 14, Бо 18
+    print(name, age)</code></pre>
+<p><strong>Пастка:</strong> <code>zip</code> іде лише до коротшого
+списку.</p>
+<pre class="javascript"><code>const names = [&quot;Аня&quot;, &quot;Бо&quot;];
+const ages = [14, 18];
+names.forEach((name, i) =&gt; {          // Аня 14, Бо 18
+  console.log(name, ages[i]);
+});</code></pre>
+<h2 id="обернений-обхід-завдання">9. Обернений обхід <span class="tag tag-task">у завданнях</span></h2>
+<pre class="python"><code>xs = [4, 7, 1]
+for x in reversed(xs):     # 1, 7, 4
+    print(x)</code></pre><pre class="javascript"><code>const xs = [4, 7, 1];
+for (let i = xs.length - 1; i &gt;= 0; i--) {   // 1, 7, 4
+  console.log(xs[i]);
+}</code></pre></div>
+<h2 id="while-курс">10. while <span class="tag tag-course">у курсі</span></h2>
+<div class="pair"><pre class="python"><code>n = 3
+while n &gt; 0:
+    print(n)       # 3, 2, 1
+    n -= 1         # без цього рядка цикл ніколи не закінчиться</code></pre><pre class="javascript"><code>let n = 3;
+while (n &gt; 0) {
+  console.log(n);  // 3, 2, 1
+  n--;             // без цього рядка цикл нескінченний
+}</code></pre></div>
+<p>Використовуйте <code>while</code>, коли заздалегідь не відомо,
+скільки буде кроків: пошук, «поки не …». Лічильник у <code>while</code>
+змінюєте самі, а в <code>for</code> це робиться автоматично.</p>
+<p><strong>Нескінченний цикл і вихід з нього <span class="tag tag-task">у завданнях</span>:</strong></p>
+<div class="pair"><pre class="python"><code>i = 0
+while True:             # умова завжди істинна...
+    if i * i &gt; 20:
+        break           # ...тому вихід тільки через break
+    i += 1
+print(i)                # 5, бо 5 * 5 = 25 &gt; 20</code></pre>
+<p><strong>Виконати хоча б раз <span class="tag tag-ref">довідка</span> <span class="tag tag-js">тільки JavaScript</span>:</strong> у
+JavaScript <code>do ... while</code> перевіряє умову після тіла.</p>
+<pre class="javascript"><code>let n = 0;
+do {
+  console.log(n);       // 0: виконається один раз, навіть якщо умова хибна
+  n++;
+} while (n &lt; 0);</code></pre>
+<h2 id="break-continue-і-else-курс">11. break, continue і else
+<span class="tag tag-course">у курсі</span></h2>
+<pre class="python"><code>for x in [3, 8, 5, -1, 7]:
+    if x &lt; 0:
+        break            # вихід з циклу: -1 і 7 не розглядаються
+    if x == 8:
+        continue         # пропустити 8 і перейти до наступного x
+    print(x)             # 3, 5</code></pre><pre class="javascript"><code>for (const x of [3, 8, 5, -1, 7]) {
+  if (x &lt; 0) break;        // вихід з циклу
+  if (x === 8) continue;   // пропустити і перейти до наступного x
+  console.log(x);          // 3, 5
+}</code></pre></div>
+<p><strong>Python: <code>else</code> після циклу <span class="tag tag-task">у завданнях</span>
+<span class="tag tag-py">тільки Python</span>.</strong> Блок <code>else</code> виконується, якщо
+<code>break</code> не спрацював. Зручно для «не знайдено».</p>
+<div class="pair"><pre class="python"><code>xs = [3, 8, 5]
+for x in xs:
+    if x == 7:
+        print(&quot;знайдено&quot;)
+        break
+else:
+    print(&quot;не знайдено&quot;)   # виведеться, бо break не було</code></pre>
+<p><strong>Мітка для виходу з обох циклів <span class="tag tag-ref">довідка</span>
+<span class="tag tag-js">тільки JavaScript</span>:</strong></p>
+<pre class="javascript"><code>outer: for (let i = 0; i &lt; 3; i++) {
+  for (let j = 0; j &lt; 3; j++) {
+    if (i * j === 2) break outer;   // вихід з обох циклів
+    console.log(i, j);
+  }
+}</code></pre>
+<p><strong>Пастка:</strong> <code>break</code> виходить тільки з
+найближчого циклу. У JavaScript <code>break</code> не працює всередині
+<code>forEach</code> (розділ 16), тож використовуйте
+<code>for...of</code>.</p>
+<h2 id="вкладені-цикли-курс">12. Вкладені цикли <span class="tag tag-course">у курсі</span></h2>
+<pre class="python"><code>for i in range(2):          # зовнішній: i = 0, потім 1
+    for j in range(3):      # внутрішній при КОЖНОМУ i пробігає 0, 1, 2
+        print(i, j)
+# 6 рядків: 0 0, 0 1, 0 2, 1 0, 1 1, 1 2</code></pre><pre class="javascript"><code>for (let i = 0; i &lt; 2; i++) {
+  for (let j = 0; j &lt; 3; j++) {   // при кожному i знову з j = 0
+    console.log(i, j);
+  }
+}</code></pre></div>
+<p><strong>Правило:</strong> внутрішній цикл починається заново щоразу,
+коли зовнішній робить крок. Якщо зовнішній має n кроків, а внутрішній m,
+тіло виконується n · m разів. Один цикл по n елементах дає n кроків, два
+вкладені по n дають n · n (див. заняття 05).</p>
+<p><strong>Пари без повторів <span class="tag tag-task">у завданнях</span>:</strong></p>
+<div class="pair"><pre class="python"><code>n = 3
+for i in range(n):
+    for j in range(i + 1, n):    # j починається з i + 1
+        print(i, j)              # 0 1, 0 2, 1 2</code></pre>
+<p><strong>Пастка: лічильник винесено з-під зовнішнього
+циклу.</strong></p>
+<pre class="python"><code>j = 0                    # помилка: лічильник поза зовнішнім циклом
+for i in range(3):
+    while j &lt; 3:         # після першого проходу j уже дорівнює 3
+        j += 1
+    print(i, j)          # 0 3, 1 3, 2 3</code></pre>
+<p>Виправлення: <code>j = 0</code> має стояти всередині зовнішнього
+циклу, перед внутрішнім.</p>
+<h2 id="накопичення-завдання">13. Накопичення <span class="tag tag-task">у завданнях</span></h2>
+<p>Сума, лічильник, максимум, побудова списку: це основні «каркаси»
+циклу з накопиченням.</p>
+<pre class="python"><code>xs = [4, 7, 1]
+
+total = 0
+for x in xs:
+    total += x             # сума: 12
+
+count = 0
+for x in xs:
+    if x &gt; 3:
+        count += 1         # скільки більших за 3: 2
+
+biggest = xs[0]            # максимум; xs не порожній
+for x in xs:
+    if x &gt; biggest:
+        biggest = x        # 7
+
+doubled = []
+for x in xs:
+    doubled.append(x * 2)  # [8, 14, 2]
+
+print(total, count, biggest, doubled)   # 12 2 7 [8, 14, 2]</code></pre><pre class="javascript"><code>const xs = [4, 7, 1];
+
+let total = 0;
+for (const x of xs) {
+  total += x;                 // 12
+}
+
+const doubled = [];
+for (const x of xs) {
+  doubled.push(x * 2);        // [8, 14, 2]
+}
+
+console.log(total, doubled);  // 12 [ 8, 14, 2 ]</code></pre></div>
+<p><strong>Пастка:</strong> <code>xs[0]</code> у порожньому списку дає
+помилку (Python) або <code>undefined</code> (JavaScript). Спершу
+перевірте, що список не порожній: <code>if xs:</code> у Python,
+<code>if (xs.length &gt; 0)</code> у JavaScript.</p>
+<p><strong>Масив сум <span class="tag tag-task">у завданнях</span>.</strong> Елемент <code>sums[k]</code>
+дорівнює сумі перших k елементів, <code>sums[0] = 0</code>. Як
+використовувати цей масив, розбираємо на занятті 06.</p>
+<div class="pair"><pre class="python"><code>xs = [4, 7, 1]
+sums = [0] * (len(xs) + 1)
+for i in range(len(xs)):
+    sums[i + 1] = sums[i] + xs[i]
+print(sums)                  # [0, 4, 11, 12]</code></pre><pre class="javascript"><code>const xs = [4, 7, 1];
+const sums = new Array(xs.length + 1).fill(0);
+for (let i = 0; i &lt; xs.length; i++) {
+  sums[i + 1] = sums[i] + xs[i];
+}
+console.log(sums);           // [ 0, 4, 11, 12 ]</code></pre></div>
+<h2 id="однорядкові-форми-завдання">14. Однорядкові форми
+<span class="tag tag-task">у завданнях</span></h2>
+<p>Коротка форма зручна, коли вона читається легко. Якщо однорядковий
+запис незрозумілий, пишіть звичайний цикл.</p>
+<div class="pair"><pre class="python"><code>xs = [4, 7, 1]
+print([x * 2 for x in xs])          # [8, 14, 2]
+print([x for x in xs if x &gt; 3])     # [4, 7]
+print({x: x * x for x in xs})       # {4: 16, 7: 49, 1: 1}
+print(sum(x for x in xs))           # 12
+print(any(x &gt; 6 for x in xs))       # True
+print(all(x &gt; 0 for x in xs))       # True
+print(max(xs), min(xs))             # 7 1
+print(sorted(xs, reverse=True))     # [7, 4, 1]</code></pre><pre class="javascript"><code>const xs = [4, 7, 1];
+console.log(xs.map(x =&gt; x * 2));           // [ 8, 14, 2 ]
+console.log(xs.filter(x =&gt; x &gt; 3));       // [ 4, 7 ]
+console.log(xs.reduce((a, b) =&gt; a + b, 0)); // 12
+console.log(xs.some(x =&gt; x &gt; 6));         // true
+console.log(xs.every(x =&gt; x &gt; 0));        // true
+console.log(xs.find(x =&gt; x &gt; 5));         // 7
+console.log(xs.findIndex(x =&gt; x &gt; 5));    // 1</code></pre></div>
+<p><code>map</code>, <code>filter</code> і <code>reduce</code> не
+змінюють старий масив: вони повертають новий результат.</p>
+<h2 id="генератори-ітератори-інші-форми-довідка">15. Генератори,
+ітератори, інші форми <span class="tag tag-ref">довідка</span></h2>
+<p>Генератор віддає значення по одному і не будує весь список у
+пам’яті.</p>
+<div class="pair"><pre class="python"><code>def double_each(xs):
+    for x in xs:
+        yield x * 2          # віддає по одному
+for v in double_each([4, 7]):
+    print(v)                 # 8, 14</code></pre><pre class="javascript"><code>function* doubleEach(xs) {
+  for (const x of xs) yield x * 2;
+}
+for (const v of doubleEach([4, 7])) {
+  console.log(v);            // 8, 14
+}</code></pre></div>
+<p>У Python модуль <code>itertools</code> дає готові цикли для
+комбінацій:</p>
+<pre class="python"><code>from itertools import combinations
+print(list(combinations([1, 2, 3], 2)))   # [(1, 2), (1, 3), (2, 3)]</code></pre>
+<p>У JavaScript <code>for await (const x of ...)</code> обходить
+значення, які приходять з часом (асинхронні дані). У цій шпаргалці це не
+розбираємо.</p>
+<h2 id="пастки-завдання">16. Пастки <span class="tag tag-task">у завданнях</span></h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як правильно</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>xs[len(xs)]</code> (Python)</td>
+<td><code>IndexError</code></td>
+<td><code>xs[len(xs) - 1]</code></td>
+</tr>
+<tr class="even">
+<td><code>xs[xs.length]</code> (JavaScript)</td>
+<td>мовчки <code>undefined</code></td>
+<td><code>xs[xs.length - 1]</code></td>
+</tr>
+<tr class="odd">
+<td><code>range(1, n)</code>, коли треба до n</td>
+<td>останній крок пропущено</td>
+<td><code>range(1, n + 1)</code></td>
+</tr>
+<tr class="even">
+<td><code>i &lt;= xs.length</code> (JavaScript)</td>
+<td>крок за межами масиву</td>
+<td><code>i &lt; xs.length</code></td>
+</tr>
+<tr class="odd">
+<td><code>while</code> без зміни змінної умови</td>
+<td>нескінченний цикл</td>
+<td>змінити лічильник у тілі</td>
+</tr>
+<tr class="even">
+<td><code>continue</code> перед зміною лічильника в
+<code>while</code></td>
+<td>нескінченний цикл</td>
+<td>зміну лічильника перенести вище за <code>continue</code> або взяти
+<code>for</code></td>
+</tr>
+<tr class="odd">
+<td><code>for (const i in xs)</code> (JavaScript)</td>
+<td><code>i</code> є рядком: <code>i + 1</code> дає
+<code>"01"</code></td>
+<td><code>for (const x of xs)</code> або
+<code>for (let i = 0; ...)</code></td>
+</tr>
+<tr class="even">
+<td><code>break</code> у <code>forEach</code> (JavaScript)</td>
+<td><code>SyntaxError: Illegal break statement</code></td>
+<td><code>for...of</code></td>
+</tr>
+<tr class="odd">
+<td><code>return</code> у <code>forEach</code> (JavaScript)</td>
+<td>пропускає лише один крок, не виходить з функції</td>
+<td><code>for...of</code> з <code>return</code></td>
+</tr>
+<tr class="even">
+<td><code>const i = 0</code> у заголовку <code>for</code>
+(JavaScript)</td>
+<td><code>TypeError</code> при <code>i++</code></td>
+<td><code>let i = 0</code></td>
+</tr>
+<tr class="odd">
+<td>видалення з <code>xs</code> у <code>for x in xs</code> (Python)</td>
+<td>пропускаються елементи</td>
+<td>будувати новий список</td>
+</tr>
+<tr class="even">
+<td>зміна розміру словника під час обходу (Python)</td>
+<td><code>RuntimeError: dictionary changed size during iteration</code></td>
+<td>обходити <code>list(d)</code></td>
+</tr>
+<tr class="odd">
+<td>додавання в той самий масив у <code>for...of</code>
+(JavaScript)</td>
+<td>нескінченний цикл</td>
+<td>обходити копію або будувати новий масив</td>
+</tr>
+<tr class="even">
+<td><code>x = x * 2</code> усередині циклу</td>
+<td>список не змінився</td>
+<td><code>xs[i] = ...</code></td>
+</tr>
+<tr class="odd">
+<td><code>xs[0]</code> у порожньому списку (Python)</td>
+<td><code>IndexError</code></td>
+<td>спершу <code>if xs:</code></td>
+</tr>
+<tr class="even">
+<td>тіло циклу без відступу (Python)</td>
+<td><code>IndentationError</code></td>
+<td>4 пробіли</td>
+</tr>
+<tr class="odd">
+<td>пропущена <code>:</code> у заголовку (Python)</td>
+<td><code>SyntaxError</code></td>
+<td>двокрапка в кінці рядка</td>
+</tr>
+</tbody>
+</table>
+<h2 id="як-перевірити-що-цикл-робить-те-що-написано">17. Як перевірити,
+що цикл робить те, що написано</h2>
+<p>Трасування: беремо маленький вхід і вручну записуємо кожен крок у
+таблицю.</p>
+<ol type="1">
+<li>Візьміть 3 елементи (наприклад, <code>[4, 7, 1]</code>) і окремо
+порожній вхід.</li>
+<li>Заведіть таблицю з колонками: крок, значення змінної циклу, умова
+(так або ні), значення змінних, які змінює тіло.</li>
+<li>Пройдіть кожен крок: перевірка умови, тіло, крок.</li>
+<li>Коли умова стала «ні», цикл закінчився. Порівняйте результат із тим,
+що мало вийти.</li>
+</ol>
+<p>Приклад для коду <code>s = 0</code>,
+<code>for i in range(len(xs)): s += xs[i]</code>, де
+<code>xs = [4, 7, 1]</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>крок</th>
+<th>i</th>
+<th>i &lt; 3</th>
+<th>s після тіла</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>так</td>
+<td>0 + 4 = 4</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1</td>
+<td>так</td>
+<td>4 + 7 = 11</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2</td>
+<td>так</td>
+<td>11 + 1 = 12</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>3</td>
+<td>ні, вихід</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>Результат 12 збігається із сумою, отже цикл правильний.</p>
+<p><strong>Контрольні питання перед тим, як вірити
+програмі:</strong></p>
+<ul>
+<li>Скільки разів виконається тіло? Для <code>range(a, b)</code> це
+<code>b − a</code> (для кроку 1).</li>
+<li>Яке перше і яке останнє значення змінної циклу?</li>
+<li>Що станеться з порожнім списком? Для <code>range(len(xs))</code>
+буде 0 кроків, а <code>xs[0]</code> дасть помилку.</li>
+<li>Чи змінюється змінна умови всередині <code>while</code>? Чи не
+пропускає її <code>continue</code>?</li>
+<li>Чи не виходить індекс за межі: <code>len(xs) - 1</code> або
+<code>xs.length - 1</code>?</li>
+<li>У вкладених циклах: скільки разів виконається внутрішній цикл за
+весь час? Відповідь: n · m.</li>
+</ul>
+<h2 id="як-пояснити-чужу-програму-розвязок-зі-слайда">18. Як пояснити
+чужу програму (розв’язок зі слайда)</h2>
+<ol type="1">
+<li><strong>Заголовок циклу:</strong> скільки разів виконається тіло і
+які значення має змінна.</li>
+<li><strong>Що відбувається до циклу:</strong> початкові значення
+(лічильники, сума = 0, порожній список).</li>
+<li><strong>Тіло на одному кроці:</strong> візьміть конкретне значення і
+покажіть, що читається і що змінюється.</li>
+<li><strong>Вихід:</strong> за умовою або через <code>break</code>.</li>
+<li><strong>Результат:</strong> що має бути в змінних після циклу.</li>
+</ol>
+<p>Слова, які дитина може не знати (<code>enumerate</code>,
+<code>reduce</code>, <code>entries</code>, <code>const</code>),
+пояснюйте одним реченням: «функція, яка повертає …». Вивчати мову
+повністю для цього не треба.</p>
+<h2 id="дивні-шматочки-коду-довідка">19. Дивні шматочки коду
+<span class="tag tag-ref">довідка</span></h2>
+<p>Тут зібрано записи, які виглядають незрозуміло. Уявіть, що список —
+це потяг із вагонами. Номери вагонів починаються з нуля: перший вагон
+має номер 0.</p>
+<p><strong><code>xs[-1]</code>: останній вагон <span class="tag tag-py">тільки Python</span>.</strong>
+Мінус один означає «рахуємо з кінця». <code>xs[-1]</code> — останній
+вагон, <code>xs[-2]</code> — передостанній.</p>
+<pre class="python"><code>sums = [0, 4, 11, 12]
+print(sums[-1])              # 12: останній вагон
+print(sums[-2])              # 11: передостанній
+print(sums[len(sums) - 1])   # 12: те саме, але довше</code></pre>
+<p>У JavaScript <code>sums[-1]</code> дає <code>undefined</code>, бо
+такого номера вагона немає. Там пишіть
+<code>sums[sums.length - 1]</code>.</p>
+<p><strong><code>sums.append(sums[-1] + x)</code>
+<span class="tag tag-py">тільки Python</span>.</strong> Беремо останній вагон (суму, яка вже є), додаємо
+новий <code>x</code> і ставимо результат у кінець потяга. У JavaScript
+це <code>sums.push(sums[sums.length - 1] + x)</code>.</p>
+<p><strong><code>values[left:right]</code>: шматок списку
+<span class="tag tag-py">тільки Python</span>.</strong> Це частина списку від <code>left</code> до
+<code>right</code>, і <code>right</code> не входить, як у
+<code>range</code>.</p>
+<pre class="python"><code>values = [4, 0, 2]
+print(values[1:3])   # [0, 2]
+print(values[:2])    # [4, 0]: від початку
+print(values[1:])    # [0, 2]: до кінця</code></pre>
+<p><strong><code>a if умова else b</code> <span class="tag tag-py">тільки Python</span>.</strong> Це
+короткий <code>if</code>, записаний в одному рядку. У JavaScript той
+самий запис виглядає так: <code>умова ? a : b</code>.</p>
+<pre class="python"><code>x = -3
+sign = &quot;плюс&quot; if x &gt; 0 else &quot;мінус&quot;
+print(sign)          # мінус</code></pre>
+<p><strong><code>[0] * 5</code> <span class="tag tag-py">тільки Python</span>.</strong> Список із п’яти
+нулів: <code>[0, 0, 0, 0, 0]</code>.</p>
+<p><strong>Вихід за межі списку <span class="tag tag-js">тільки JavaScript</span>.</strong> У JavaScript
+<code>xs[10]</code> для короткого списку не зупиняє програму, а дає
+<code>undefined</code>. Помилка ховається, тому перевіряйте номери
+вагонів.</p>
+
+</main><script>
+document.querySelectorAll('main pre').forEach(function (pre) {
+  var names = {python: 'Python', javascript: 'JavaScript'};
+  var wrap = document.createElement('div');
+  wrap.className = 'snip';
+  pre.parentNode.insertBefore(wrap, pre);
+  var bar = document.createElement('div');
+  bar.className = 'bar';
+  var label = document.createElement('span');
+  label.textContent = names[pre.className] || 'Текст';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'Копіювати';
+  bar.appendChild(label);
+  bar.appendChild(btn);
+  wrap.appendChild(bar);
+  wrap.appendChild(pre);
+  btn.addEventListener('click', function () {
+    var text = pre.innerText;
+    var done = function () { btn.textContent = 'Скопійовано'; setTimeout(function () { btn.textContent = 'Копіювати'; }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove(); done();
+    }
+  });
+});
+</script></body></html>

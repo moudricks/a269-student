@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><title>Бенчмарк: JavaScript (альфа) — A269</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f5ef;color:#17363c;font:18px/1.6 system-ui,Arial,sans-serif}
+main{max-width:1120px;padding:58px 32px 80px;margin:auto}a{color:#245e69;text-underline-offset:4px}a:hover{color:#a63e1c}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #a63e1c;outline-offset:4px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0 25px}h2{font-size:29px;line-height:1.2;margin:38px 0 16px}h3{font-size:22px;line-height:1.3;margin:8px 0}p{margin:12px 0 20px}
+.eyebrow{font-size:14px;letter-spacing:2px;color:#a63e1c;text-transform:uppercase}.lead{max-width:820px;font-size:23px}.muted{color:#536463}.actions{display:flex;gap:14px 28px;flex-wrap:wrap;margin:20px 0}.primary,button{display:inline-block;background:#173b42;color:#fff;padding:10px 20px;border:0;border-radius:4px;font:inherit;cursor:pointer;text-decoration:none}.primary:hover,button:hover{background:#245e69;color:white}
+.block{border-top:2px solid #c9d2c8;margin-top:40px;padding-top:12px}.lesson{display:grid;grid-template-columns:55px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid #c9d2c8}.lesson p{margin:5px 0}.lesson .actions{margin:10px 0 0}.number{font-size:34px;color:#a63e1c;line-height:1.3}.notice{border-left:4px solid #0d9488;padding:1px 22px;margin:26px 0}.roles{display:grid;grid-template-columns:1fr 1fr;gap:45px;padding:20px 0 35px}.roles h2{margin-top:0}
+nav{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:32px;font-size:16px}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;font-size:16px;margin:24px 0}td,th{padding:10px 14px;border-bottom:1px solid #c9d2c8;text-align:left}th{background:#e8ede8}code{font:0.9em Consolas,monospace;background:#e8ede8;padding:2px 5px}pre{padding:20px;background:#e8ede8;overflow:auto}pre code{padding:0}li{margin:7px 0}footer{margin-top:50px;color:#536463;font-size:15px}
+label{display:block;font-weight:650;margin:28px 0 8px}textarea{width:100%;min-height:145px;resize:vertical;font:17px/1.5 Consolas,monospace;padding:16px;color:#17363c;border:1px solid #869a94;background:#fffefa;border-radius:4px}details{margin:22px 0}summary{cursor:pointer;font-weight:650}#save-status{font-size:15px;color:#536463}
+@media(max-width:650px){main{padding:30px 20px}.roles{grid-template-columns:1fr;gap:24px}.lesson{grid-template-columns:37px 1fr;gap:12px}.number{font-size:28px}.lesson h3{font-size:21px}.lead{font-size:21px}}
+@media print{main{max-width:none;padding:0}nav,.actions,button{display:none}body{background:white;font-size:12pt}h1{font-size:28pt}h2{font-size:20pt}textarea{min-height:200px;border:1px solid #aaa}a{color:inherit}}
+
+.tag{display:inline-block;font-size:13px;letter-spacing:.4px;border-radius:999px;padding:2px 11px;margin-left:10px;vertical-align:middle;font-weight:650;line-height:1.5}
+.tag-course{background:#245e69;color:#fff}.tag-task{background:#f1dfc7;color:#6b3210}.tag-ref{background:#e4e8e6;color:#3d4d4b}
+.tag-py{background:#d9e8f5;color:#1d4a6b}.tag-js{background:#f5efc9;color:#5b4a0b}
+code{font-family:Consolas,monospace;font-size:.92em}
+pre code,code{background:none!important;padding:0!important;border:0!important}
+td code,li code,p code{background:none;padding:0}
+pre{margin:0;padding:12px 16px;overflow-x:auto;font:15px/1.5 Consolas,monospace;background:none;border:0}
+.snip{border:1px solid #c9d2c8;border-radius:8px;margin:16px 0;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-bottom:1px solid #c9d2c8;font:14px system-ui,Arial,sans-serif;color:#536463}
+.bar button{font:14px system-ui,Arial,sans-serif;padding:3px 12px;border-radius:6px;border:1px solid #869a94;background:#fff;color:#17363c;cursor:pointer}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.snip,.pair>div{min-width:0}
+.pair .snip{margin:12px 0}
+@media(max-width:750px){.pair{grid-template-columns:1fr}}
+blockquote{margin:24px 0;padding:14px 20px;background:#fbeee8;border-left:5px solid #a63e1c;border-radius:6px}blockquote p{margin:6px 0}
+</style></head><body><main><nav><a href="index.html">Усі заняття</a><a href="cheatsheet.html">Шпаргалка</a><a href="https://onecompiler.com/javascript">Онлайн-компілятор JavaScript</a><a href="https://onlinegdb.pro/">Онлайн-дебагер</a></nav><p class="eyebrow">A269 / Для учнів / альфа</p>
+<h1 id="бенчмарк-javascript">Бенчмарк: JavaScript</h1>
+<blockquote>
+<p><strong>Альфа-версія.</strong> Пробна версія, може змінитися.</p>
+</blockquote>
+<p><strong>Бенчмарк</strong> — це тест швидкості. Програма вимірює,
+скільки часу займає одна задача, зроблена двома способами. Тут ми
+відповідаємо на багато запитів «сума від <code>left</code> до
+<code>right</code>» і порівнюємо два способи.</p>
+<h2 id="крок-1.-перевірте-на-трьох-числах">Крок 1. Перевірте на трьох
+числах</h2>
+<p>Спершу запустіть скелетон на масиві <code>[4, 0, 2]</code>. Очікувані
+результати написані в коментарях. Якщо щось не збігається, виправте свою
+відповідь.</p>
+<h2 id="крок-2.-скопіюйте-скелетон-і-заповніть-todo">Крок 2. Скопіюйте
+скелетон і заповніть TODO</h2>
+<p>Скопіюйте код у редактор OneCompiler. Функцію <code>bench</code> не
+змінюйте. Три функції заповніть самі або скопіюйте відповіді з кроку
+4.</p>
+<pre class="javascript"><code>function directSum(values, left, right) {
+  // TODO: сума values[left], ..., values[right - 1] циклом
+}
+
+function prefixSums(values) {
+  // TODO: sums[0] = 0, а sums[k] = сума перших k чисел
+}
+
+function rangeSum(sums, left, right) {
+  // TODO: сума від left до right через готові sums
+}
+
+function bench(n, queryCount) {
+  const values = Array.from({ length: n }, () =&gt; Math.floor(Math.random() * 10));
+  const queries = [];
+  for (let k = 0; k &lt; queryCount; k++) {
+    const left = Math.floor(Math.random() * n);
+    const right = left + 1 + Math.floor(Math.random() * (n - left));
+    queries.push([left, right]);
+  }
+
+  let start = performance.now();
+  for (const [left, right] of queries) directSum(values, left, right);
+  const tDirect = performance.now() - start;
+
+  const sums = prefixSums(values);
+  start = performance.now();
+  for (const [left, right] of queries) rangeSum(sums, left, right);
+  const tPrefix = performance.now() - start;
+
+  console.log(`n=${n}: прямий підрахунок ${tDirect.toFixed(2)} мс, префіксні суми ${tPrefix.toFixed(2)} мс`);
+}
+
+// Крок 1: перевірка на трьох числах
+const values = [4, 0, 2];
+const sums = prefixSums(values);
+console.log(sums);                   // очікується [ 0, 4, 4, 6 ]
+console.log(rangeSum(sums, 0, 3));   // очікується 6
+console.log(directSum(values, 1, 3)); // очікується 2
+
+// Крок 3: запуск на n = 1000
+bench(1000, 1000);</code></pre>
+<h2 id="крок-3.-запустіть-на-n-1000">Крок 3. Запустіть на n = 1000</h2>
+<p>Запустіть <code>bench(1000, 1000)</code>. Програма покаже час для
+двох способів. Числа в кожного свої. Важливо порівняти: який спосіб
+швидший і як змінюється час, коли масив довший.</p>
+<h2 id="крок-4.-відповіді-кожну-можна-скопіювати-окремо">Крок 4.
+Відповіді (кожну можна скопіювати окремо)</h2>
+<h3 id="відповідь-directsum">Відповідь: <code>directSum</code></h3>
+<pre class="javascript"><code>function directSum(values, left, right) {
+  let total = 0;
+  for (let i = left; i &lt; right; i++) {
+    total += values[i];
+  }
+  return total;
+}</code></pre>
+<h3 id="відповідь-prefixsums">Відповідь: <code>prefixSums</code></h3>
+<pre class="javascript"><code>function prefixSums(values) {
+  const sums = [0];
+  for (const x of values) {
+    sums.push(sums[sums.length - 1] + x);
+  }
+  return sums;
+}</code></pre>
+<h3 id="відповідь-rangesum">Відповідь: <code>rangeSum</code></h3>
+<pre class="javascript"><code>function rangeSum(sums, left, right) {
+  return sums[right] - sums[left];
+}</code></pre>
+
+</main><script>
+document.querySelectorAll('main pre').forEach(function (pre) {
+  var names = {python: 'Python', javascript: 'JavaScript'};
+  var wrap = document.createElement('div');
+  wrap.className = 'snip';
+  pre.parentNode.insertBefore(wrap, pre);
+  var bar = document.createElement('div');
+  bar.className = 'bar';
+  var label = document.createElement('span');
+  label.textContent = names[pre.className] || 'Текст';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'Копіювати';
+  bar.appendChild(label);
+  bar.appendChild(btn);
+  wrap.appendChild(bar);
+  wrap.appendChild(pre);
+  btn.addEventListener('click', function () {
+    var text = pre.innerText;
+    var done = function () { btn.textContent = 'Скопійовано'; setTimeout(function () { btn.textContent = 'Копіювати'; }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove(); done();
+    }
+  });
+});
+</script></body></html>
