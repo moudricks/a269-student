@@ -34,17 +34,21 @@ blockquote{margin:24px 0;padding:14px 20px;background:#fbeee8;border-left:5px so
 скільки часу займає одна задача, зроблена двома способами. Тут ми
 відповідаємо на багато запитів «сума від <code>left</code> до
 <code>right</code>» і порівнюємо два способи.</p>
-<h2 id="крок-1.-перевірте-на-трьох-числах">Крок 1. Перевірте на трьох
+<h2 id="завдання-1.-перевірте-на-трьох-числах">Завдання 1. Перевірте на трьох
 числах</h2>
-<p>Спершу запустіть скелетон на масиві <code>[4, 0, 2]</code>. Очікувані
-результати написані в коментарях. Якщо щось не збігається, виправте свою
-відповідь.</p>
-<h2 id="крок-2.-скопіюйте-скелетон-і-заповніть-todo">Крок 2. Скопіюйте
-скелетон і заповніть TODO</h2>
-<p>Скопіюйте код у редактор OneCompiler. Функцію <code>bench</code> не
-змінюйте. Три функції заповніть самі або скопіюйте відповіді з кроку
-4.</p>
-<pre class="javascript"><code>function directSum(values, left, right) {
+<p>Після заповнення трьох функцій запустіть приклад на масиві
+<code>[4, 0, 2]</code>. Очікувані результати написані в коментарях. Якщо
+щось не збігається, виправте свою відповідь.</p>
+<h2 id="крок-2.-заповніть-каркас">Крок 2. Заповніть каркас</h2>
+<p>Скопіюйте код у редактор <a href="https://onecompiler.com/javascript">онлайн-компілятора JavaScript</a>
+або <a href="https://onlinegdb.pro/">онлайн-дебагера</a>. Функцію
+<code>bench</code> не змінюйте; заповніть три функції з <code>TODO</code>.
+Код для A і B додайте окремим фрагментом у кроці 3.</p>
+<pre class="javascript"><code>/* Каркас бенчмарку до практики на слайді 7 (заняття 06).
+   Тут уже є заміри, підрахунок операцій, перевірка відповідей і приклад
+   до завдання 1. Допишіть лише три функції, позначені TODO.
+   Дані й запуски режимів A та B — окремим фрагментом у кроці 3. */
+function directSum(values, left, right) {
   // TODO: сума values[left], ..., values[right - 1] циклом
 }
 
@@ -56,42 +60,71 @@ function rangeSum(sums, left, right) {
   // TODO: сума від left до right через готові sums
 }
 
-function bench(n, queryCount) {
-  const values = Array.from({ length: n }, () =&gt; Math.floor(Math.random() * 10));
-  const queries = [];
-  for (let k = 0; k &lt; queryCount; k++) {
-    const left = Math.floor(Math.random() * n);
-    const right = left + 1 + Math.floor(Math.random() * (n - left));
-    queries.push([left, right]);
-  }
-
+function bench(label, values, queries) {
+  const directOperations = queries.reduce((total, [left, right]) =&gt; total + right - left, 0);
+  const prefixOperations = values.length + queries.length;
   let start = performance.now();
-  for (const [left, right] of queries) directSum(values, left, right);
+  let directChecksum = 0;
+  for (const [left, right] of queries) directChecksum += directSum(values, left, right);
   const tDirect = performance.now() - start;
 
-  const sums = prefixSums(values);
   start = performance.now();
-  for (const [left, right] of queries) rangeSum(sums, left, right);
+  const sums = prefixSums(values);
+  let prefixChecksum = 0;
+  for (const [left, right] of queries) prefixChecksum += rangeSum(sums, left, right);
   const tPrefix = performance.now() - start;
 
-  console.log(`n=${n}: прямий підрахунок ${tDirect.toFixed(2)} мс, префіксні суми ${tPrefix.toFixed(2)} мс`);
+  if (directChecksum !== prefixChecksum) throw new Error(&quot;Результати не збігаються&quot;);
+  for (const [left, right] of queries) {
+    if (directSum(values, left, right) !== rangeSum(sums, left, right)) {
+      throw new Error(&quot;Одна з відповідей не збігається&quot;);
+    }
+  }
+  console.log();
+  console.log(`${label}: кількість дій, час виконання, збіг відповідей`);
+  console.log(`прямо — ${directOperations} додавань;`);
+  console.log(`таблиця — ${values.length} додавань під час підготовки`);
+  console.log(`          + по 1 відніманню на запит; разом ${prefixOperations}`);
+  console.log(`  час: прямо ${(tDirect / 1000).toFixed(4)} с, з таблицею ${(tPrefix / 1000).toFixed(4)} с;`);
+  console.log(` усі відповіді збігаються`);
 }
 
-// Крок 1: перевірка на трьох числах
+// Завдання 1: перевірка на трьох числах
 const values = [4, 0, 2];
 const sums = prefixSums(values);
 console.log(sums);                   // очікується [ 0, 4, 4, 6 ]
-console.log(rangeSum(sums, 0, 3));   // очікується 6
-console.log(directSum(values, 1, 3)); // очікується 2
+for (const [left, right] of [[0, 3], [1, 3], [1, 1]]) {
+  console.log(rangeSum(sums, left, right), directSum(values, left, right));
+}
+// очікуються пари: 6 6, 2 2, 0 0
 
-// Крок 3: запуск на n = 1000
-bench(1000, 1000);</code></pre>
-<h2 id="крок-3.-запустіть-на-n-1000">Крок 3. Запустіть на n = 1000</h2>
-<p>Запустіть <code>bench(1000, 1000)</code>. Програма покаже час для
-двох способів. Числа в кожного свої. Важливо порівняти: який спосіб
-швидший і як змінюється час, коли масив довший.</p>
-<h2 id="крок-4.-відповіді-кожну-можна-скопіювати-окремо">Крок 4.
-Відповіді (кожну можна скопіювати окремо)</h2>
+</code></pre>
+<h2 id="крок-3.-завдання-2-запустіть-режими-a-b">Крок 3. Завдання 2: запустіть режими A і B</h2>
+<p>Спершу допишіть і запустіть функції з кроку 2. Потім окремо додайте
+цей блок після каркаса. Обидва режими
+використовують той самий список; A має один повний запит, B — 10 000
+запитів довжиною 500–1000.</p>
+<pre class="javascript"><code>// Крок 3: Завдання 2 — режими A і B
+const benchmarkValues = Array.from({ length: 1000 }, () =&gt; Math.floor(Math.random() * 10));
+const queriesA = [[0, 1000]];
+const queriesB = [];
+for (let k = 0; k &lt; 10_000; k++) {
+  const length = 500 + (k % 501); // 500–1000 елементів
+  const left = k % (1000 - length + 1);
+  queriesB.push([left, left + length]);
+}
+
+bench(&quot;A&quot;, benchmarkValues, queriesA);
+bench(&quot;B&quot;, benchmarkValues, queriesB)</code></pre>
+<p>У B довжина запиту повторювано змінюється від 500 до 1000, а початок
+рухається в межах списку. Порядок запитів однаковий у Python і
+JavaScript. Час залежить від комп’ютера; кількість операцій — ні.</p>
+<p>Пам’ять методів: прямий підрахунок використовує один акумулятор
+(<code>O(1)</code>); таблиця зберігає <code>n + 1</code> чисел
+(<code>O(n)</code>).</p>
+<h2 id="відповіді-для-самоперевірки-й-розбору">Відповіді для самоперевірки й розбору</h2>
+<p>Звірте з ними власний код, знайдіть помилку або скопіюйте функцію
+для подальшого читання й розбору.</p>
 <h3 id="відповідь-directsum">Відповідь: <code>directSum</code></h3>
 <pre class="javascript"><code>function directSum(values, left, right) {
   let total = 0;

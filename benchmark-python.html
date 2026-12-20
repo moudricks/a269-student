@@ -34,17 +34,23 @@ blockquote{margin:24px 0;padding:14px 20px;background:#fbeee8;border-left:5px so
 скільки часу займає одна задача, зроблена двома способами. Тут ми
 відповідаємо на багато запитів «сума від <code>left</code> до
 <code>right</code>» і порівнюємо два способи.</p>
-<h2 id="крок-1.-перевірте-на-трьох-числах">Крок 1. Перевірте на трьох
+<h2 id="завдання-1.-перевірте-на-трьох-числах">Завдання 1. Перевірте на трьох
 числах</h2>
-<p>Спершу запустіть скелетон на масиві <code>[4, 0, 2]</code>. Очікувані
-результати написані в коментарях. Якщо щось не збігається, виправте свою
-відповідь.</p>
-<h2 id="крок-2.-скопіюйте-скелетон-і-заповніть-todo">Крок 2. Скопіюйте
-скелетон і заповніть TODO</h2>
-<p>Скопіюйте код у редактор OneCompiler. Функцію <code>bench</code> не
-змінюйте. Три функції заповніть самі або скопіюйте відповіді з кроку
-4.</p>
-<pre class="python"><code>import random
+<p>Після заповнення трьох функцій запустіть приклад на масиві
+<code>[4, 0, 2]</code>. Очікувані результати написані в коментарях. Якщо
+щось не збігається, виправте свою відповідь.</p>
+<h2 id="крок-2.-заповніть-каркас">Крок 2. Заповніть каркас</h2>
+<p>Скопіюйте код у редактор <a href="https://onecompiler.com/python">онлайн-компілятора Python</a>
+або <a href="https://onlinegdb.pro/">онлайн-дебагера</a>. Функцію
+<code>bench</code> не змінюйте; заповніть три функції з <code>TODO</code>.
+Код для A і B додайте окремим фрагментом у кроці 3.</p>
+<pre class="python"><code>"""Каркас бенчмарку до практики на слайді 7 (заняття 06).
+
+Тут уже є заміри, підрахунок операцій, перевірка відповідей і приклад
+до завдання 1. Допишіть лише три функції, позначені TODO.
+Дані й запуски режимів A та B — окремим фрагментом у кроці 3.
+"""
+import random
 import time
 
 def direct_sum(values, left, right):
@@ -59,42 +65,66 @@ def range_sum(sums, left, right):
     # TODO: сума від left до right через готові sums
     pass
 
-def bench(n, query_count):
-    values = [random.randint(0, 9) for _ in range(n)]
-    queries = []
-    for _ in range(query_count):
-        left = random.randrange(n)
-        right = random.randint(left + 1, n)
-        queries.append((left, right))
-
+def bench(label, values, queries):
+    direct_operations = sum(right - left for left, right in queries)
+    prefix_operations = len(values) + len(queries)
     start = time.perf_counter()
+    direct_checksum = 0
     for left, right in queries:
-        direct_sum(values, left, right)
+        direct_checksum += direct_sum(values, left, right)
     t_direct = time.perf_counter() - start
 
-    sums = prefix_sums(values)
     start = time.perf_counter()
+    sums = prefix_sums(values)
+    prefix_checksum = 0
     for left, right in queries:
-        range_sum(sums, left, right)
+        prefix_checksum += range_sum(sums, left, right)
     t_prefix = time.perf_counter() - start
 
-    print(f&quot;n={n}: прямий підрахунок {t_direct:.4f} с, префіксні суми {t_prefix:.4f} с&quot;)
+    assert direct_checksum == prefix_checksum
+    assert all(direct_sum(values, left, right) == range_sum(sums, left, right) for left, right in queries)
+    print()
+    print(f&quot;{label}: кількість дій, час виконання, збіг відповідей&quot;)
+    print(f&quot;прямо — {direct_operations} додавань;&quot;)
+    print(f&quot;таблиця — {len(values)} додавань під час підготовки&quot;)
+    print(f&quot;          + по 1 відніманню на запит; разом {prefix_operations}&quot;)
+    print(f&quot;  час: прямо {t_direct:.4f} с, з таблицею {t_prefix:.4f} с;&quot;)
+    print(f&quot; усі відповіді збігаються&quot;)
 
-# Крок 1: перевірка на трьох числах
+# Завдання 1: перевірка на трьох числах
 values = [4, 0, 2]
 sums = prefix_sums(values)
 print(sums)                     # очікується [0, 4, 4, 6]
-print(range_sum(sums, 0, 3))    # очікується 6
-print(direct_sum(values, 1, 3)) # очікується 2
+for left, right in [(0, 3), (1, 3), (1, 1)]:
+    print(range_sum(sums, left, right), direct_sum(values, left, right))
+# очікуються пари: 6 6, 2 2, 0 0
 
-# Крок 3: запуск на n = 1000
-bench(1000, 1000)</code></pre>
-<h2 id="крок-3.-запустіть-на-n-1000">Крок 3. Запустіть на n = 1000</h2>
-<p>Запустіть <code>bench(1000, 1000)</code>. Програма покаже час для
-двох способів. Числа в кожного свої. Важливо порівняти: який спосіб
-швидший і як змінюється час, коли масив довший.</p>
-<h2 id="крок-4.-відповіді-кожну-можна-скопіювати-окремо">Крок 4.
-Відповіді (кожну можна скопіювати окремо)</h2>
+</code></pre>
+<h2 id="крок-3.-завдання-2-запустіть-режими-a-b">Крок 3. Завдання 2: запустіть режими A і B</h2>
+<p>Спершу допишіть і запустіть функції з кроку 2. Потім окремо додайте
+цей блок після каркаса. Обидва режими
+використовують той самий список; A має один повний запит, B — 10 000
+запитів довжиною 500–1000.</p>
+<pre class="python"><code># Крок 3: Завдання 2 — режими A і B
+values = [random.randint(0, 9) for _ in range(1000)]
+queries_a = [(0, 1000)]
+queries_b = []
+for k in range(10_000):
+    length = 500 + (k % 501)   # 500–1000 елементів
+    left = k % (1000 - length + 1)
+    queries_b.append((left, left + length))
+
+bench(&quot;A&quot;, values, queries_a)
+bench(&quot;B&quot;, values, queries_b)</code></pre>
+<p>У B довжина запиту повторювано змінюється від 500 до 1000, а початок
+рухається в межах списку. Порядок запитів однаковий у Python і
+JavaScript. Час залежить від комп’ютера; кількість операцій — ні.</p>
+<p>Пам’ять методів: прямий підрахунок використовує один акумулятор
+(<code>O(1)</code>); таблиця зберігає <code>n + 1</code> чисел
+(<code>O(n)</code>).</p>
+<h2 id="відповіді-для-самоперевірки-й-розбору">Відповіді для самоперевірки й розбору</h2>
+<p>Звірте з ними власний код, знайдіть помилку або скопіюйте функцію
+для подальшого читання й розбору.</p>
 <h3 id="відповідь-direct_sum">Відповідь: <code>direct_sum</code></h3>
 <pre class="python"><code>def direct_sum(values, left, right):
     total = 0

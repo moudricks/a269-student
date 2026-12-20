@@ -134,7 +134,7 @@ Python і JavaScript</h1>
 <code>for...in</code> дає ключі (пастка в розділі 16).</p>
 <h2 id="лічильник-з-range-python-курс">2. Лічильник з range (Python)
 <span class="tag tag-course">у курсі</span></h2>
-<div class="pair"><pre class="python"><code>for i in range(3):            # 0, 1, 2 (число 3 не виводиться)
+<pre class="python"><code>for i in range(3):            # 0, 1, 2 (число 3 не виводиться)
     print(i)
 for i in range(2, 6):         # 2, 3, 4, 5
     print(i)
@@ -163,7 +163,7 @@ for (let i = 10; i &gt; 0; i -= 2) {   // 10, 8, 6, 4, 2
 помилка.</p>
 <h2 id="обхід-елементів-за-значенням-курс">4. Обхід елементів за
 значенням <span class="tag tag-course">у курсі</span></h2>
-<pre class="python"><code>xs = [4, 7, 1]
+<div class="pair"><pre class="python"><code>xs = [4, 7, 1]
 for x in xs:
     print(x * 2)             # 8, 14, 2</code></pre><pre class="javascript"><code>const xs = [4, 7, 1];
 for (const x of xs) {
@@ -224,15 +224,15 @@ for n, x in enumerate([&quot;а&quot;, &quot;б&quot;], start=1):  # 1 а, 2 б
 ages = [14, 18]
 for name, age in zip(names, ages):    # Аня 14, Бо 18
     print(name, age)</code></pre>
-<p><strong>Пастка:</strong> <code>zip</code> іде лише до коротшого
-списку.</p>
 <pre class="javascript"><code>const names = [&quot;Аня&quot;, &quot;Бо&quot;];
 const ages = [14, 18];
 names.forEach((name, i) =&gt; {          // Аня 14, Бо 18
   console.log(name, ages[i]);
-});</code></pre>
+});</code></pre></div>
+<p><strong>Пастка:</strong> <code>zip</code> іде лише до коротшого
+списку.</p>
 <h2 id="обернений-обхід-завдання">9. Обернений обхід <span class="tag tag-task">у завданнях</span></h2>
-<pre class="python"><code>xs = [4, 7, 1]
+<div class="pair"><pre class="python"><code>xs = [4, 7, 1]
 for x in reversed(xs):     # 1, 7, 4
     print(x)</code></pre><pre class="javascript"><code>const xs = [4, 7, 1];
 for (let i = xs.length - 1; i &gt;= 0; i--) {   // 1, 7, 4
@@ -251,7 +251,7 @@ while (n &gt; 0) {
 скільки буде кроків: пошук, «поки не …». Лічильник у <code>while</code>
 змінюєте самі, а в <code>for</code> це робиться автоматично.</p>
 <p><strong>Нескінченний цикл і вихід з нього <span class="tag tag-task">у завданнях</span>:</strong></p>
-<div class="pair"><pre class="python"><code>i = 0
+<pre class="python"><code>i = 0
 while True:             # умова завжди істинна...
     if i * i &gt; 20:
         break           # ...тому вихід тільки через break
@@ -266,7 +266,7 @@ do {
 } while (n &lt; 0);</code></pre>
 <h2 id="break-continue-і-else-курс">11. break, continue і else
 <span class="tag tag-course">у курсі</span></h2>
-<pre class="python"><code>for x in [3, 8, 5, -1, 7]:
+<div class="pair"><pre class="python"><code>for x in [3, 8, 5, -1, 7]:
     if x &lt; 0:
         break            # вихід з циклу: -1 і 7 не розглядаються
     if x == 8:
@@ -279,7 +279,7 @@ do {
 <p><strong>Python: <code>else</code> після циклу <span class="tag tag-task">у завданнях</span>
 <span class="tag tag-py">тільки Python</span>.</strong> Блок <code>else</code> виконується, якщо
 <code>break</code> не спрацював. Зручно для «не знайдено».</p>
-<div class="pair"><pre class="python"><code>xs = [3, 8, 5]
+<pre class="python"><code>xs = [3, 8, 5]
 for x in xs:
     if x == 7:
         print(&quot;знайдено&quot;)
@@ -299,7 +299,7 @@ else:
 <code>forEach</code> (розділ 16), тож використовуйте
 <code>for...of</code>.</p>
 <h2 id="вкладені-цикли-курс">12. Вкладені цикли <span class="tag tag-course">у курсі</span></h2>
-<pre class="python"><code>for i in range(2):          # зовнішній: i = 0, потім 1
+<div class="pair"><pre class="python"><code>for i in range(2):          # зовнішній: i = 0, потім 1
     for j in range(3):      # внутрішній при КОЖНОМУ i пробігає 0, 1, 2
         print(i, j)
 # 6 рядків: 0 0, 0 1, 0 2, 1 0, 1 1, 1 2</code></pre><pre class="javascript"><code>for (let i = 0; i &lt; 2; i++) {
@@ -312,7 +312,7 @@ else:
 тіло виконується n · m разів. Один цикл по n елементах дає n кроків, два
 вкладені по n дають n · n (див. заняття 05).</p>
 <p><strong>Пари без повторів <span class="tag tag-task">у завданнях</span>:</strong></p>
-<div class="pair"><pre class="python"><code>n = 3
+<pre class="python"><code>n = 3
 for i in range(n):
     for j in range(i + 1, n):    # j починається з i + 1
         print(i, j)              # 0 1, 0 2, 1 2</code></pre>
@@ -360,7 +360,7 @@ for (const x of xs) {
   doubled.push(x * 2);        // [8, 14, 2]
 }
 
-console.log(total, doubled);  // 12 [ 8, 14, 2 ]</code></pre></div>
+console.log(total, doubled);  // 12 [ 8, 14, 2 ]</code></pre>
 <p><strong>Пастка:</strong> <code>xs[0]</code> у порожньому списку дає
 помилку (Python) або <code>undefined</code> (JavaScript). Спершу
 перевірте, що список не порожній: <code>if xs:</code> у Python,
