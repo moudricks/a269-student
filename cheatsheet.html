@@ -640,6 +640,15 @@ print(sums[len(sums) - 1])   # 12: те саме, але довше</code></pre>
 print(values[1:3])   # [0, 2]
 print(values[:2])    # [4, 0]: від початку
 print(values[1:])    # [0, 2]: до кінця</code></pre>
+<p><strong><code>values.slice(left, right)</code>: частина масиву
+<span class="tag tag-js">тільки JavaScript</span>.</strong> Повертає новий
+масив від індексу <code>left</code> (входить) до <code>right</code> (не
+входить), як <code>values[left:right]</code> у Python. Початковий масив не
+змінюється.</p>
+<pre class="javascript"><code>const values = [4, 0, 2];
+const part = values.slice(1, 3);
+console.log(part);   // [ 0, 2 ]
+console.log(values); // [ 4, 0, 2 ]: початковий масив</code></pre>
 <p><strong><code>a if умова else b</code> <span class="tag tag-py">тільки Python</span>.</strong> Це
 короткий <code>if</code>, записаний в одному рядку. У JavaScript той
 самий запис виглядає так: <code>умова ? a : b</code>.</p>
