@@ -398,8 +398,40 @@ console.log(xs.some(x =&gt; x &gt; 6));         // true
 console.log(xs.every(x =&gt; x &gt; 0));        // true
 console.log(xs.find(x =&gt; x &gt; 5));         // 7
 console.log(xs.findIndex(x =&gt; x &gt; 5));    // 1</code></pre></div>
-<p><code>map</code>, <code>filter</code> і <code>reduce</code> не
-змінюють старий масив: вони повертають новий результат.</p>
+<p>У Python <code>[x for x in xs if x &gt; 3]</code> — спискове включення,
+короткий запис циклу з умовою: пройти <code>xs</code> і взяти
+<code>x</code>, якщо умова істинна. У JavaScript
+<code>x =&gt; x &gt; 3</code> — коротка функція:
+вона отримує поточний елемент <code>x</code> і повертає
+<code>true</code> або <code>false</code>. <code>filter</code> залишає
+елементи, для яких умова істинна.</p>
+<div class="pair"><pre class="python"><code>filtered = []
+for x in xs:
+    if x &gt; 3:
+        filtered.append(x)
+
+total = 0
+for x in xs:
+    total += x
+print(filtered, total)  # [4, 7] 12</code></pre><pre class="javascript"><code>const filtered = [];
+for (const x of xs) {
+  if (x &gt; 3) filtered.push(x);
+}
+
+let total = 0;
+for (const x of xs) total += x;
+console.log(filtered, total); // [ 4, 7 ] 12</code></pre></div>
+<p><code>reduce((a, b) =&gt; a + b, 0)</code> додає елементи по черзі:
+<code>0</code> — початкова сума, <code>a</code> — сума на цей момент,
+<code>b</code> — наступний елемент. Це той самий цикл з накопичувачем
+<code>total</code>. <code>map</code> і <code>filter</code> повертають нові
+масиви, <code>reduce</code> — одне підсумкове значення; початковий масив
+вони не змінюють.</p>
+<p>Якщо короткий запис незрозумілий, запитайте AI-чат: «Поясни цей рядок
+простими словами. Перепиши його зі збереженням тієї самої поведінки, але
+лише звичайним <code>for</code> або <code>while</code>, з
+<code>if</code>, індексами й <code>append</code>/<code>push</code>.
+Покажи значення на кожному кроці для моїх даних».</p>
 <h2 id="генератори-ітератори-інші-форми-довідка">15. Генератори,
 ітератори, інші форми <span class="tag tag-ref">довідка</span></h2>
 <p>Генератор віддає значення по одному і не будує весь список у
@@ -609,9 +641,11 @@ print(list(combinations([1, 2, 3], 2)))   # [(1, 2), (1, 3), (2, 3)]</code></pre
 <li><strong>Вихід:</strong> за умовою або через <code>break</code>.</li>
 <li><strong>Результат:</strong> що має бути в змінних після циклу.</li>
 </ol>
-<p>Слова, які дитина може не знати (<code>enumerate</code>,
-<code>reduce</code>, <code>entries</code>, <code>const</code>),
-пояснюйте одним реченням: «функція, яка повертає …». Вивчати мову
+<p>Англійські слова, які учень може не знати (<code>enumerate</code>,
+<code>reduce</code>, <code>filter</code>, спискове включення,
+<code>slice</code>, <code>splice</code>, стрілкова функція,
+<code>entries</code>, <code>const</code>),
+пояснюйте одним реченням: що це робить і що повертає або змінює. Вивчати мову
 повністю для цього не треба.</p>
 <h2 id="дивні-шматочки-коду-довідка">19. Дивні шматочки коду
 <span class="tag tag-ref">довідка</span></h2>
@@ -649,6 +683,34 @@ print(values[1:])    # [0, 2]: до кінця</code></pre>
 const part = values.slice(1, 3);
 console.log(part);   // [ 0, 2 ]
 console.log(values); // [ 4, 0, 2 ]: початковий масив</code></pre>
+<p><strong><code>insert</code> і <code>del</code>
+<span class="tag tag-py">тільки Python</span>.</strong>
+<code>insert(i, x)</code> вставляє <code>x</code> перед індексом
+<code>i</code>; <code>del a[i]</code> прибирає елемент з індексом
+<code>i</code>. Обидві операції змінюють довжину списку.</p>
+<pre class="python"><code>a = [4, 0, 2]
+a.insert(1, 9)  # [4, 9, 0, 2]: перед індексом 1
+del a[2]        # [4, 9, 2]: прибрали елемент з індексом 2</code></pre>
+<p><strong><code>a.splice(start, deleteCount, item)</code>
+<span class="tag tag-js">тільки JavaScript</span>.</strong>
+<code>splice</code> змінює початковий масив: <code>start</code> — позиція,
+<code>deleteCount</code> — кількість вилучених елементів, а необов’язкові
+значення після них вставляються на цю позицію. На відміну від
+<code>slice</code>, цей метод редагує масив.</p>
+<pre class="javascript"><code>const a = [4, 0, 2];
+a.splice(1, 0, 9); // [4, 9, 0, 2]: нічого не прибрали, вставили 9
+a.splice(2, 1);    // [4, 9, 2]: прибрали 1 елемент з індексу 2</code></pre>
+<p><strong>Два імені та копія.</strong> У Python <code>b = a</code>
+прив’язує два імені до одного списку, а <code>b = a.copy()</code> робить
+окрему копію (для чисел цього досить). У JavaScript
+<code>const b = a.slice()</code> створює окремий масив (для чисел цього
+досить);
+<code>const</code> забороняє перепризначити ім’я, але не змінювати його
+масив.</p>
+<p><strong>Не видаляйте під час прямого обходу без контролю індексу.</strong>
+Після видалення елементи зсуваються вліво. Якщо збільшити індекс, наступний
+елемент можна пропустити. Для фільтрування створіть новий список або масив,
+як у прикладах вище.</p>
 <p><strong><code>a if умова else b</code> <span class="tag tag-py">тільки Python</span>.</strong> Це
 короткий <code>if</code>, записаний в одному рядку. У JavaScript той
 самий запис виглядає так: <code>умова ? a : b</code>.</p>
