@@ -31,14 +31,14 @@
       "title": "Кількість операцій",
       "html": "04-operations.html",
       "slides": 16,
-      "sha256": "0bbbff073e2aedbf563233a7f6be4a1093bbc03e100275e4e00e145627339845"
+      "sha256": "cd19f9d0512298edc61c4a48395f1da79b873d62afa5e37f6273e1da121d8a2e"
     },
     {
       "id": "05",
       "title": "Порядок зростання і Big O",
       "html": "05-growth.html",
       "slides": 16,
-      "sha256": "0cfe906ef9ccc2c82939263e3d4170165105461e6af27dbd9c9117aa7cef76b1"
+      "sha256": "26a758b802c3d18b8a28123c9138e40cbff58c021bd13ea0560e92b232dbaceb"
     },
     {
       "id": "06",
@@ -66,28 +66,28 @@
       "title": "Рядки та обробка тексту",
       "html": "09-text.html",
       "slides": 16,
-      "sha256": "47b4d3463126fd512de1288048a2b4e75aff1de702efa2aa6b2e435bf314bec0"
+      "sha256": "10a6f637912799256da7b8f340fc07fbe48524a4b2622ae6938eff01a4220144"
     },
     {
       "id": "10",
       "title": "Лінійний пошук",
       "html": "10-linear-search.html",
       "slides": 16,
-      "sha256": "55bcba100ce5f468e6aa16c6d41138d5ebfbe9edc6f535657b0fe0c717400bab"
+      "sha256": "ab66f7d87d901dfbc768c2d2695b8b115d186ad718a167d679fb2426856ef288"
     },
     {
       "id": "11",
       "title": "Бінарний пошук",
       "html": "11-binary-search.html",
       "slides": 16,
-      "sha256": "c074b7cb1dbc237582c696079e700f8eeb1e88548e44c874ae88436befdba51b"
+      "sha256": "43a0489d38d5d13851c30b4a643b638f930971ad9853f4f6593cb369571c1edf"
     },
     {
       "id": "12",
       "title": "Вставки, вибір і бульбашка",
       "html": "12-sorting.html",
       "slides": 16,
-      "sha256": "a78cbf106c003a8f1ad19368b68a8d976cc1e5d8dc38a8144f964f157164e175"
+      "sha256": "001564b7ac29877ad44fcedb64f5abf770665f44bd3f3f903a0c00da842d775e"
     },
     {
       "id": "13",
