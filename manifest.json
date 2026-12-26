@@ -52,21 +52,21 @@
       "title": "Послідовності та індекси",
       "html": "07-sequences.html",
       "slides": 16,
-      "sha256": "9b036f3705aa65d39a3294f01b20bfdad6899999bac3359d471f31888887d6d8"
+      "sha256": "cc46132e9b090bd1f6c3cf43a2c1306b101190411a2e75b701a141f8593d54bd"
     },
     {
       "id": "08",
       "title": "Підрахунок, сума та максимум",
       "html": "08-aggregation.html",
       "slides": 16,
-      "sha256": "7760d3e16b02729246e6c88d03cb78020b03b5a1fa1c2458ca63498b1663de30"
+      "sha256": "5d1db7d79a97cef358df975d2a8c6075bcae7b35a53a295419c816ea8f4e93e0"
     },
     {
       "id": "09",
       "title": "Рядки та обробка тексту",
       "html": "09-text.html",
       "slides": 16,
-      "sha256": "2127669a12a88d89816a2c298f9b10634d1110e2b99f02ddc28e6bec82deaf85"
+      "sha256": "53a0b0d2894bc40778e1f6d8833066a2d73ed69fa71ead7f7075ae28372167a2"
     },
     {
       "id": "10",
@@ -87,28 +87,28 @@
       "title": "Вставки, вибір і бульбашка",
       "html": "12-sorting.html",
       "slides": 16,
-      "sha256": "fc805801625ea81768ac88726f95b3f2a9966cbce54c9b440cee76561f289019"
+      "sha256": "435ea62ad4ab85ae8b3a9b9c8c6fbc797ab9e46ebd237dcb8dfa25a1007889bc"
     },
     {
       "id": "13",
       "title": "Стек і скасування змін",
       "html": "13-stack.html",
       "slides": 16,
-      "sha256": "d0ba167d28acdc0cbbee9483b0f30db8279d6c27934385537a3eb268c774d5f1"
+      "sha256": "c70d80be6dbade27ecc72ca3e99034e8776f0c8ce5b8a20d0784874d9e7aecef"
     },
     {
       "id": "14",
       "title": "Черга та порядок обробки",
       "html": "14-queue.html",
       "slides": 16,
-      "sha256": "82dd10762d784eca988d23f18f74bc858dc8ff13b3486f6fc6c964256e6eba4d"
+      "sha256": "bc07f26cc6f5247db938b898da3a27ca8578f3c80c4c0d740919839f82086170"
     },
     {
       "id": "15",
       "title": "Вибір структури даних",
       "html": "15-structure-choice.html",
       "slides": 16,
-      "sha256": "ceedf3d4f5c268d16ea1dc1de70769001c6392351612e6500fd56a8ee3f1178f"
+      "sha256": "21a87600a73369731b0dabe04999294f7f631966ada1a199f2fd1cdd01d039f6"
     },
     {
       "id": "16",
