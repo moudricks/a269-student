@@ -1,205 +1,338 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Шпаргалка структур даних</title>
-<meta name="claude:search" content="Двомовна (українська й англійська) шпаргалка зі структур даних для Python і JavaScript: список, стек, черга й deque, множина, словник і Map, купа, кортеж, граф і BFS, сортування. Кожен розділ має запускаємий код для onecompiler.com і позначку, чи є тема в курсі. Схоже на довідковий аркуш або cheat sheet з прикладами." >
+<title>Шпаргалка зі структур даних (альфа) — A269</title>
+<meta name="description" content="Структури даних у Python і JavaScript. Приклади коду, вартість операцій і типові помилки. Українською та англійською.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <style>
 :root {
-  --bg: #f6f7f9; --panel: #ffffff; --ink: #1c2030; --muted: #5b6275; --line: #dfe3ea;
-  --accent: #2b5fa8; --accent-ink: #ffffff; --code-bg: #f1f3f7; --course: #2b5fa8; --useful: #2c7a4b;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg: #f7f5ef; --panel: #fffefa; --ink: #17363c; --muted: #536463;
+  --line: #c9d2c8; --accent: #245e69; --accent-ink: white; --code-bg: #ebf0ec;
+  --course: #245e69; --code: #644a8c; --related: #a63e1c; --later: #2c7145;
+  --mono: Consolas, ui-monospace, monospace;
+  --sans: system-ui, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #14171f; --panel: #1b2030; --ink: #e7eaf2; --muted: #a2a9bb; --line: #2d3446;
-    --accent: #8ab4f0; --accent-ink: #10131b; --code-bg: #111420; --course: #8ab4f0; --useful: #7fd1a0;
+  :root {
+    color-scheme: dark;
+    --bg: #121e21; --panel: #19292c; --ink: #e8f2f0; --muted: #b3c5c6;
+    --line: #405357; --accent: #94d6da; --accent-ink: #121e21; --code-bg: #102024;
+    --course: #94d6da; --code: #cfb3fe; --related: #ffb389; --later: #9ddeaa;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #14171f; --panel: #1b2030; --ink: #e7eaf2; --muted: #a2a9bb; --line: #2d3446;
-  --accent: #8ab4f0; --accent-ink: #10131b; --code-bg: #111420; --course: #8ab4f0; --useful: #7fd1a0;
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
-main { max-width: 1000px; margin: 0 auto; padding: 28px 20px 56px; }
-h1 { font-size: 30px; margin: 0 0 4px; text-wrap: balance; }
-h2 { font-size: 20px; margin: 0 0 8px; display: flex; gap: 10px; align-items: baseline; text-wrap: balance; }
-h2 .num { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 15px; min-width: 1.6em; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); overflow-wrap: anywhere; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-bottom: 18px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--related); }
+:focus-visible { outline: 3px solid var(--related); outline-offset: 2px; }
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+h1 .en { display: block; color: var(--muted); font-size: .68em; font-weight: 500; margin-top: 6px; }
+.only-en h1 .en { color: inherit; font: inherit; }
+.only-uk .en, .only-en .uk { display: none !important; }
+body:not(.only-uk):not(.only-en) :is(nav a,footer a,button,.tag) > .uk + .en::before { content: " · "; }
+.alpha { margin: 24px 0; padding: 14px 20px; background: #fbeee8; color: #17363c;
+  border-left: 5px solid #a63e1c; border-radius: 6px; font: 18px/1.6 var(--sans); }
+.alpha p { margin: 6px 0; }
+.sub > .en { display: block; }
 .sub { color: var(--muted); margin: 0 0 16px; }
-.note { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
-  border-radius: 8px; padding: 12px 16px; margin: 0 0 16px; font-size: 14px; color: var(--muted); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 12px; font-size: 14px; color: var(--muted); }
-.controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
+button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line);
   background: var(--panel); color: var(--ink); cursor: pointer; }
-button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.uk, .en { display: inline; }
-body.only-uk .en { display: none !important; }
-body.only-en .uk { display: none !important; }
-.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
-  border: 1px solid currentColor; line-height: 1.5; }
-.tag.course { color: var(--course); }
-.tag.useful { color: var(--useful); }
-.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
-section.sec { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 18px; }
-section.sec p { margin: 0 0 8px; max-width: 68ch; }
-p.hint { font-size: 14px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
-code { font-family: var(--mono); font-size: 0.92em; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
-.single { margin-top: 8px; }
-figure.code { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--code-bg); }
-figure.code figcaption { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px;
-  font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); }
-button.copy { font-size: 12px; padding: 3px 10px; }
-figure.code pre { margin: 0; padding: 12px 14px; overflow-x: auto; font: 13.5px/1.5 var(--mono); }
-figure.code code { background: none; padding: 0; font-size: inherit; }
-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; }
-th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-weight: 600; font-size: 13px; }
-.tablewrap { overflow-x: auto; margin: 0 0 22px; }
-ul.pitfalls { list-style: none; padding: 0; margin: 0; }
-ul.pitfalls li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); }
-ul.pitfalls li > span { flex: 1; }
-footer { color: var(--muted); font-size: 14px; margin-top: 24px; }
-footer a { color: var(--accent); }
-@media (max-width: 720px) {
-  .pair { grid-template-columns: 1fr; }
-  h1 { font-size: 26px; }
+@media (max-width: 520px) {
+  .controls { gap: 6px; }
+  .controls button { padding: 8px; font-size: 13px; }
+  nav { font-size: 14px; }
 }
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tag { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 9px; border: 1px solid currentColor; border-radius: 8px; }
+.tag.course { color: var(--course); }
+.tag.later, .tag.useful { color: var(--later); }
+footer { margin-top: 28px; color: var(--muted); }
+@media print { nav, .controls, footer, button { display: none; } body { background: white; } }
+
+main { max-width: 1160px; margin: auto; padding: 32px 28px 56px; }
+h2 { font-size: 21px; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; }
+h2 .num { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 16px; }
+body:not(.only-uk):not(.only-en) h2 .en { font-weight: 400; color: var(--muted); }
+.sec { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 0 0 18px; scroll-margin-top: 12px; }
+.sec p { margin: 0 0 10px; }
+p.hint { color: var(--muted); font-size: 15px; border-left: 3px solid var(--line); padding-left: 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+code { font-family: var(--mono); font-size: .92em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.pair, body:not(.only-uk):not(.only-en) .sec > p { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--code-bg); }
+figcaption { display: flex; flex-wrap: wrap; gap: 4px; justify-content: space-between; align-items: center; padding: 6px 10px;
+  font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--line); }
+button.copy { font-size: 13px; padding: 4px 10px; }
+pre { margin: 0; padding: 12px; overflow-x: auto; font: 14px/1.5 var(--mono); }
+pre:focus-visible { outline-offset: -3px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: 15px; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+th { background: var(--code-bg); }
+th > span, td > .en, td > a > .en, li > span:not(.tag) > .en, footer p > .en { display: block; }
+body:not(.only-en) :is(td, th) > .en { color: var(--muted); }
+td > a { display: inline-block; }
+.tablewrap { overflow-x: auto; margin: 0 0 20px; }
+.tablewrap:last-child { margin: 0; }
+.pitfalls { list-style: none; padding: 0; margin: 0; }
+.pitfalls li { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pitfalls .tag { justify-self: start; }
+@media (max-width: 800px) {
+  main { padding-inline: 14px; }
+  .sec { padding: 14px; }
+  .pair, .pitfalls li, body:not(.only-uk):not(.only-en) .sec > p { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  table, tbody { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px 10px; border-bottom: 1px solid var(--line); }
+  td { display: block; padding: 0; border: 0; }
+  td:first-child, td:last-child, #s12 td { grid-column: 1 / -1; }
+  td:first-child { font-weight: 600; }
+  td > a > .en { display: inline; }
+  body:not(.only-uk):not(.only-en) td > a > .en::before { content: " · "; }
+  main > .tablewrap td:nth-child(2)::before, main > .tablewrap td:nth-child(3)::before {
+    display: block; font-size: 14px; font-weight: 600; color: var(--muted);
+  }
+  main > .tablewrap td:nth-child(2)::before { content: "Python"; }
+  main > .tablewrap td:nth-child(3)::before { content: "JavaScript"; }
+}
+@media print { .pair { display: block; } pre { white-space: pre-wrap; } figure, tr { break-inside: avoid; } }
 </style>
 </head>
-<body>
+<body id="top">
 <main>
-<h1>Шпаргалка структур даних <span class="en" style="font-weight:400;color:var(--muted)">· Data structures cheat sheet</span></h1>
-<p class="sub"><span class="uk">Python і JavaScript. Кожен фрагмент можна вставити на onecompiler.com й запустити.</span><span class="en">Python and JavaScript. Every snippet can be pasted into onecompiler.com and run.</span></p>
-<div class="note">
-  <span class="uk"><b>Альфа-версія.</b> Усі фрагменти коду запущено, а виводи в коментарях перевірено. Коментарі в коді українською. Напис «заняття 14, сл. 9» означає: тему розглянуто в занятті 14 на слайді 9 (слайд 1 — обкладинка). «дод.» — додаткові слайди з кодом.</span>
-  <span class="en"><b>Alpha version.</b> Every code snippet was run and the outputs in the comments were checked. Comments in the code are in Ukrainian. “lesson 14, sl. 9” means the topic is discussed in lesson 14 on slide 9 (slide 1 is the cover). “appx.” means the extra slides with code.</span>
+<nav aria-label="A269">
+  <a href="index.html">← <span class="uk" lang="uk">Усі заняття</span><span class="en" lang="en">All lessons</span></a>
+  <a href="glossary.html"><span class="uk" lang="uk">Глосарій курсу</span><span class="en" lang="en">Course glossary</span></a>
+</nav>
+<h1><span class="uk" lang="uk">Шпаргалка зі структур даних</span><span class="en" lang="en">Data structures cheat sheet</span></h1>
+<aside class="alpha">
+  <p class="uk" lang="uk"><strong>Альфа-версія.</strong> Це пробна версія. Текст і приклади можуть змінитися, можливі помилки. Не покладайтеся на неї як на остаточну.</p>
+  <p class="en" lang="en"><strong>Alpha version.</strong> This is a draft. The text and examples may change and may contain errors. Please don’t treat it as final.</p>
+</aside>
+<p class="sub"><span class="uk" lang="uk">Обери структуру в таблиці. Кожен приклад можна запустити окремо. «Дод.» позначає додаткові слайди.</span><span class="en" lang="en">Choose a structure below. Run each snippet separately. Code comments are in Ukrainian. “Appx.” marks extra slides.</span></p>
+<div class="controls" role="group" aria-label="Мова / Language">
+  <button type="button" data-lang="both" aria-pressed="true"><span lang="uk">УКР</span> + <span lang="en">EN</span></button>
+  <button type="button" data-lang="uk" aria-pressed="false" lang="uk">Українська</button>
+  <button type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
 </div>
-<div class="legend">
-  <span class="tag course"><span class="uk">є в курсі</span><span class="en">in the course</span></span><span class="uk">— тему або код розглянуто в курсі</span><span class="en">— the topic or code is covered in the course</span>
-  <span class="tag useful"><span class="uk">просто корисно</span><span class="en">just useful</span></span><span class="uk">— поза курсом, знадобиться далі</span><span class="en">— beyond the course, useful later</span>
-</div>
-<div class="controls" role="group" aria-label="Мова">
-  <button type="button" data-lang="both" aria-pressed="true"><span class="uk">Обидві мови</span><span class="en">Both languages</span></button>
-  <button type="button" data-lang="uk" aria-pressed="false">Українська</button>
-  <button type="button" data-lang="en" aria-pressed="false">English</button>
-</div>
-
-<h2>Усе на одній таблиці</h2>
-<div class="tablewrap"><table><thead><tr><th><span class="uk">Структура</span><span class="en">Structure</span></th><th>Python</th><th>JavaScript</th><th><span class="uk">Позначка</span><span class="en">Tag</span></th></tr></thead><tbody><tr><td><span class="uk">Список / масив</span><span class="en">List / array</span></td><td><code>list</code></td><td><code>Array</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 07, 13</span><span class="en">in the course · lessons 07, 13</span></span></td></tr><tr><td><span class="uk">Стек</span><span class="en">Stack</span></td><td><code>list</code>: <code>append</code>, <code>pop</code></td><td><code>Array</code>: <code>push</code>, <code>pop</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 13</span><span class="en">in the course · lesson 13</span></span></td></tr><tr><td><span class="uk">Черга</span><span class="en">Queue</span></td><td><code>collections.deque</code></td><td>клас <code>Queue</code> або <code>shift()</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 14 (deque: сл. 9)</span><span class="en">in the course · lesson 14 (deque: sl. 9)</span></span></td></tr><tr><td><span class="uk">Множина</span><span class="en">Set</span></td><td><code>set</code></td><td><code>Set</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 16</span><span class="en">in the course · lesson 16</span></span></td></tr><tr><td><span class="uk">Словник / відповідність</span><span class="en">Dictionary / map</span></td><td><code>dict</code></td><td><code>Map</code> або <code>{}</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 17</span><span class="en">in the course · lesson 17</span></span></td></tr><tr><td><span class="uk">Купа (черга з пріоритетом)</span><span class="en">Heap (priority queue)</span></td><td><code>heapq</code></td><td>вбудованої немає · none built in</td><td><span class="tag useful"><span class="uk">просто корисно</span><span class="en">just useful</span></span></td></tr><tr><td><span class="uk">Кортеж / незмінний</span><span class="en">Tuple / immutable</span></td><td><code>tuple</code></td><td><code>Object.freeze([...])</code></td><td><span class="tag useful"><span class="uk">просто корисно</span><span class="en">just useful</span></span></td></tr><tr><td><span class="uk">Граф</span><span class="en">Graph</span></td><td>словник зі списками сусідів</td><td><code>Map</code> зі списками сусідів · <code>Map</code> of neighbor lists</td><td><span class="tag course"><span class="uk">є в курсі · заняття 22, 23</span><span class="en">in the course · lessons 22, 23</span></span></td></tr><tr><td><span class="uk">Дерево</span><span class="en">Tree</span></td><td>клас з полями або словник з дітьми</td><td>об’єкт з полями дітей · object with child fields</td><td><span class="tag course"><span class="uk">є в курсі · заняття 20, 21</span><span class="en">in the course · lessons 20, 21</span></span></td></tr></tbody></table></div>
-
-<section class="sec" id="s1"><h2><span class="num">1</span><span class="uk">Список і масив</span><span class="en">List and array</span></h2><div class="pills"><span class="tag course"><span class="uk">є в курсі · заняття 07, 13</span><span class="en">in the course · lessons 07, 13</span></span></div><p><span class="uk">Список у Python і масив у JavaScript — базова послідовність. Додавання в кінець швидке. Вставка посередині зсуває елементи праворуч: саме таку ціну курс рахує на занятті 07.</span><span class="en">A Python list and a JavaScript array are the basic sequence. Adding at the end is fast. Inserting in the middle shifts the elements to the right, which is the cost the course measures in lesson 07.</span></p><div class="pair"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>xs = [4, 7, 1]
+<nav aria-label="Розділи / Sections">
+  <a href="#s10"><span class="uk" lang="uk">Сортування</span><span class="en" lang="en">Sorting</span></a>
+  <a href="#s11">Counter, defaultdict, bisect</a>
+  <a href="#s12"><span class="uk" lang="uk">Ціна операцій</span><span class="en" lang="en">Cost of operations</span></a>
+  <a href="#s13"><span class="uk" lang="uk">Пастки</span><span class="en" lang="en">Pitfalls</span></a>
+</nav>
+<h2><span class="uk" lang="uk">Структури даних у Python і JavaScript</span><span class="en" lang="en">Data structures in Python and JavaScript</span></h2>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col"><span class="uk" lang="uk">Структура</span><span class="en" lang="en">Structure</span></th><th scope="col">Python</th><th scope="col">JavaScript</th><th scope="col"><span class="uk" lang="uk">Позначка</span><span class="en" lang="en">Tag</span></th></tr></thead>
+<tbody>
+  <tr><td><a href="#s1"><span class="uk" lang="uk">Список / масив</span><span class="en" lang="en">List / array</span></a></td><td><code>list</code></td><td><code>Array</code></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 07, 13</span><span class="en" lang="en">in the course · lessons 07, 13</span></span></td></tr>
+  <tr><td><a href="#s2"><span class="uk" lang="uk">Стек</span><span class="en" lang="en">Stack</span></a></td><td><code>list</code>: <code>append</code>, <code>pop</code></td><td><code>Array</code>: <code>push</code>, <code>pop</code></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 13</span><span class="en" lang="en">in the course · lesson 13</span></span></td></tr>
+  <tr><td><a href="#s3"><span class="uk" lang="uk">Черга</span><span class="en" lang="en">Queue</span></a></td><td><code>collections.deque</code></td><td><span class="uk" lang="uk">клас <code>Queue</code> або <code>shift()</code></span><span class="en" lang="en"><code>Queue</code> class or <code>shift()</code></span></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 14 (deque: сл. 9)</span><span class="en" lang="en">in the course · lesson 14 (deque: sl. 9)</span></span></td></tr>
+  <tr><td><a href="#s4"><span class="uk" lang="uk">Множина</span><span class="en" lang="en">Set</span></a></td><td><code>set</code></td><td><code>Set</code></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 16</span><span class="en" lang="en">in the course · lesson 16</span></span></td></tr>
+  <tr><td><a href="#s5"><span class="uk" lang="uk">Словник</span><span class="en" lang="en">Dictionary / Map</span></a></td><td><code>dict</code></td><td><code>Map</code>, <code>{}</code></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 17</span><span class="en" lang="en">in the course · lesson 17</span></span></td></tr>
+  <tr><td><a href="#s7"><span class="uk" lang="uk">Купа</span><span class="en" lang="en">Heap</span></a></td><td><code>heapq</code></td><td><span class="uk" lang="uk">Вбудованої немає</span><span class="en" lang="en">None built in</span></td><td><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span></td></tr>
+  <tr><td><a href="#s8"><span class="uk" lang="uk">Кортеж</span><span class="en" lang="en">Tuple</span></a></td><td><code>tuple</code></td><td><span class="uk" lang="uk">Схожий прийом</span><span class="en" lang="en">Similar approach</span> <code>Object.freeze([...])</code></td><td><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span></td></tr>
+  <tr><td><a href="#s9"><span class="uk" lang="uk">Граф</span><span class="en" lang="en">Graph</span></a></td><td><span class="uk" lang="uk">Словник зі списками сусідів</span><span class="en" lang="en">Dictionary of neighbor lists</span></td><td><span class="uk" lang="uk"><code>Map</code> зі списками сусідів</span><span class="en" lang="en"><code>Map</code> of neighbor lists</span></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 22, 23</span><span class="en" lang="en">in the course · lessons 22, 23</span></span></td></tr>
+  <tr><td><a href="20-trees.html#/6"><span class="uk" lang="uk">Дерево</span><span class="en" lang="en">Tree</span></a></td><td><span class="uk" lang="uk">Клас або словник з дочірніми вузлами</span><span class="en" lang="en">Class or dictionary with child nodes</span></td><td><span class="uk" lang="uk">Об’єкт з дочірніми вузлами</span><span class="en" lang="en">Object with child nodes</span></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 20, сл. 6 · заняття 21</span><span class="en" lang="en">in the course · lesson 20, slide 6 · lesson 21</span></span></td></tr>
+</tbody></table></div>
+<section class="sec" id="s1">
+<h2><span class="num">1</span><span class="uk" lang="uk">Список і масив</span><span class="en" lang="en">List and array</span></h2>
+<div class="pills"><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 07, 13</span><span class="en" lang="en">in the course · lessons 07, 13</span></span></div>
+<p><span class="uk" lang="uk">Список у Python і масив у JavaScript — базова послідовність. Додавання в кінець швидке. Вставка посередині зсуває елементи праворуч: саме таку ціну курс рахує на занятті 07.</span><span class="en" lang="en">A Python list and a JavaScript array are the basic sequence. Adding at the end is fast. Inserting in the middle shifts the elements to the right, which is the cost the course measures in lesson 07.</span></p>
+<div class="pair">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>xs = [4, 7, 1]
 xs.append(9)          # [4, 7, 1, 9]
 xs.insert(1, 5)       # [4, 5, 7, 1, 9]
 last = xs.pop()       # 9
 print(xs, last)       # [4, 5, 7, 1] 9
-print(xs[1:3])        # [5, 7]: правий кінець не входить</code></pre></figure><figure class="code"><figcaption><span>JavaScript</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>const xs = [4, 7, 1];
+print(xs[1:3])        # [5, 7]: правий кінець не входить</code></pre></figure>
+<figure class="code"><figcaption><span>JavaScript</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>const xs = [4, 7, 1];
 xs.push(9);                   // [4, 7, 1, 9]
 xs.splice(1, 0, 5);           // вставка 5 на позицію 1: [4, 5, 7, 1, 9]
 const last = xs.pop();        // 9
 console.log(xs, last);        // [ 4, 5, 7, 1 ] 9
-console.log(xs.slice(1, 3));  // [ 5, 7 ]: правий кінець не входить</code></pre></figure></div></section>
-<section class="sec" id="s2"><h2><span class="num">2</span><span class="uk">Стек</span><span class="en">Stack</span></h2><div class="pills"><span class="tag course"><span class="uk">є в курсі · заняття 13, сл. 1–9</span><span class="en">in the course · lesson 13, sl. 1–9</span></span></div><p><span class="uk">LIFO: останній увійшов, перший вийшов. Додаємо і беремо з одного кінця, вершини.</span><span class="en">LIFO: last in, first out. You add and take from the same end, the top.</span></p><div class="pair"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>stack = []
+console.log(xs.slice(1, 3));  // [ 5, 7 ]: правий кінець не входить</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s2">
+<h2><span class="num">2</span><span class="uk" lang="uk">Стек</span><span class="en" lang="en">Stack</span></h2>
+<div class="pills"><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 13, сл. 1–9</span><span class="en" lang="en">in the course · lesson 13, sl. 1–9</span></span></div>
+<p><span class="uk" lang="uk">LIFO: останній увійшов, перший вийшов. Додаємо і беремо з одного кінця, вершини.</span><span class="en" lang="en">LIFO: last in, first out. You add and take from the same end, the top.</span></p>
+<div class="pair">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>stack = []
 stack.append("а")       # додали на вершину
 stack.append("б")
 print(stack[-1])        # б: переглянути вершину
 print(stack.pop())      # б: зняти з вершини
 print(stack.pop())      # а
-print(stack == [])      # True: стек порожній</code></pre></figure><figure class="code"><figcaption><span>JavaScript</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>const stack = [];
+print(stack == [])      # True: стек порожній</code></pre></figure>
+<figure class="code"><figcaption><span>JavaScript</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>const stack = [];
 stack.push("а");                       // додали на вершину
 stack.push("б");
 console.log(stack[stack.length - 1]);  // б: переглянути вершину
 console.log(stack.pop());              // б: зняти з вершини
 console.log(stack.pop());              // а
-console.log(stack.length === 0);       // true: стек порожній</code></pre></figure></div></section>
-<section class="sec" id="s3"><h2><span class="num">3</span><span class="uk">Черга і deque</span><span class="en">Queue and deque</span></h2><div class="pills"><span class="tag course"><span class="uk">є в курсі · заняття 14, сл. 3, 9; дод. 12</span><span class="en">in the course · lesson 14, sl. 3, 9; appx. 12</span></span><span class="tag useful"><span class="uk">просто корисно · клас Queue у JavaScript</span><span class="en">just useful · Queue class in JavaScript</span></span></div><p><span class="uk">FIFO: перший увійшов, перший вийшов. У Python для черги є <code>deque</code>: <code>popleft()</code> з початку швидкий. У JavaScript <code>shift()</code> на великому масиві працює повільно, тому клас <code>Queue</code> тримає позицію початку.</span><span class="en">FIFO: first in, first out. In Python, <code>deque</code> is the queue to use: <code>popleft()</code> from the front is fast. In JavaScript, <code>shift()</code> is slow on large arrays, so the <code>Queue</code> class keeps a start position.</span></p><div class="pair"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>from collections import deque
+console.log(stack.length === 0);       // true: стек порожній</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s3">
+<h2><span class="num">3</span><span class="uk" lang="uk">Черга і deque</span><span class="en" lang="en">Queue and deque</span></h2>
+<div class="pills"><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 14, сл. 3, 9 · дод. 12–13</span><span class="en" lang="en">in the course · lesson 14, slides 3, 9 · appx. 12–13</span></span></div>
+<p><span class="uk" lang="uk">FIFO означає «перший увійшов, перший вийшов». У Python <code>deque.popleft()</code> швидко забирає перший елемент. У JavaScript клас <code>Queue</code> зберігає індекс початку, щоб уникнути зсувів. У цьому навчальному прикладі масив росте з кожним додаванням.</span><span class="en" lang="en">FIFO means first in, first out. In Python, <code>deque.popleft()</code> quickly removes the first item. The JavaScript <code>Queue</code> tracks a head index to avoid shifting items. In this example the array grows with each enqueue.</span></p>
+<div class="pair">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>from collections import deque
 
 q = deque()
 q.append("A")          # у кінець черги
 q.append("B")
 q.append("C")
 print(q.popleft())    # A: з початку черги (FIFO)
-print(list(q))        # ['B', 'C']</code></pre></figure><figure class="code"><figcaption><span>JavaScript</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>// Черга на основі масиву: shift() працює, але на великих масивах повільно,
-// тому зберігаємо позицію початку (head) і не зсуваємо елементи.
+print(list(q))        # ['B', 'C']</code></pre></figure>
+<figure class="code"><figcaption><span>JavaScript</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>// head — індекс першого елемента черги.
 class Queue {
   constructor() { this.items = []; this.head = 0; }
-  push(x) { this.items.push(x); }
-  shift() {
-    if (this.head === this.items.length) return undefined;
+  enqueue(x) { this.items.push(x); }
+  dequeue() {
+    if (this.head === this.items.length) return "EMPTY";
     return this.items[this.head++];
   }
   get size() { return this.items.length - this.head; }
 }
 
 const q = new Queue();
-q.push("A");
-q.push("B");
-q.push("C");
-console.log(q.shift());  // A
-console.log(q.size);     // 2</code></pre></figure></div></section>
-<section class="sec" id="s4"><h2><span class="num">4</span><span class="uk">Множина</span><span class="en">Set</span></h2><div class="pills"><span class="tag course"><span class="uk">є в курсі · заняття 16, сл. 3–10; JS дод. 13</span><span class="en">in the course · lesson 16, sl. 3–10; JS appx. 13</span></span></div><p><span class="uk">Унікальні елементи. Об’єднання, перетин і різниця в Python записуються одним рядком. У JavaScript їх пишемо через <code>filter</code>. Порядок у множині не визначений, тому для друку беремо <code>sorted()</code>.</span><span class="en">Unique elements. In Python, union, intersection and difference take one line each. In JavaScript we write them with <code>filter</code>. A set has no defined order, so we use <code>sorted()</code> for printing.</span></p><p class="hint"><span class="uk">Новіші версії JavaScript мають методи <code>a.union(b)</code>, <code>a.intersection(b)</code> тощо. Тут показано варіант, що працює в будь-якій версії.</span><span class="en">Newer JavaScript versions have methods such as <code>a.union(b)</code> and <code>a.intersection(b)</code>. This example uses a form that works in any version.</span></p><div class="pair"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>a = {1, 2, 3}
+q.enqueue("A");
+q.enqueue("B");
+q.enqueue("C");
+console.log(q.dequeue());  // A
+console.log(q.size);     // 2</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s4">
+<h2><span class="num">4</span><span class="uk" lang="uk">Множина</span><span class="en" lang="en">Set</span></h2>
+<div class="pills"><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 16, сл. 3–10; JS дод. 13</span><span class="en" lang="en">in the course · lesson 16, sl. 3–10; JS appx. 13</span></span></div>
+<p><span class="uk" lang="uk">Множина зберігає кожне значення один раз. У Python порядок обходу <code>set</code> не гарантовано, тому для чисел у прикладі використовуємо <code>sorted()</code>. У JavaScript <code>Set</code> зберігає порядок додавання.</span><span class="en" lang="en">A set stores each value once. Python’s <code>set</code> does not guarantee iteration order, so we print these numbers with <code>sorted()</code>. JavaScript’s <code>Set</code> preserves insertion order.</span></p>
+<p class="hint"><span class="uk" lang="uk">Для об’єднання в JavaScript створюємо нову множину. Для перетину й різниці відбираємо елементи через <code>filter</code>. Результати виводимо як масиви.</span><span class="en" lang="en">For the union in JavaScript, create a new set. For the intersection and difference, select elements with <code>filter</code>. The results are printed as arrays.</span></p>
+<div class="pair">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>a = {1, 2, 3}
 b = {2, 3, 4}
 print(sorted(a | b))   # [1, 2, 3, 4]: об'єднання
 print(sorted(a &amp; b))   # [2, 3]: перетин
 print(sorted(a - b))   # [1]: різниця
-print(2 in a)          # True: перевірка належності</code></pre></figure><figure class="code"><figcaption><span>JavaScript</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>const a = new Set([1, 2, 3]);
+print(2 in a)          # True: перевірка належності</code></pre></figure>
+<figure class="code"><figcaption><span>JavaScript</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>const a = new Set([1, 2, 3]);
 const b = new Set([2, 3, 4]);
 const union = [...new Set([...a, ...b])];    // об'єднання
 const inter = [...a].filter(x =&gt; b.has(x));  // перетин
 const diff = [...a].filter(x =&gt; !b.has(x));  // різниця
 console.log(union, inter, diff);             // [ 1, 2, 3, 4 ] [ 2, 3 ] [ 1 ]
-console.log(a.has(2));                       // true</code></pre></figure></div></section>
-<section class="sec" id="s5"><h2><span class="num">5</span><span class="uk">Словник і Map</span><span class="en">Dictionary and Map</span></h2><div class="pills"><span class="tag course"><span class="uk">є в курсі · заняття 17, сл. 3–6, 10; дод. 12–13</span><span class="en">in the course · lesson 17, sl. 3–6, 10; appx. 12–13</span></span></div><p><span class="uk">Пари ключ–значення. <code>dict.get(k, типове)</code> не падає на відсутньому ключі. <code>setdefault</code> створює запис, якщо його ще немає. У JavaScript <code>Map</code> зберігає порядок додавання і приймає ключі будь-якого типу.</span><span class="en">Key–value pairs. <code>dict.get(k, default)</code> does not fail on a missing key. <code>setdefault</code> creates the entry if it is not there yet. In JavaScript, <code>Map</code> keeps insertion order and accepts keys of any type.</span></p><div class="pair"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>names = ["Оля", "Ліна", "Оля"]
+console.log(a.has(2));                       // true</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s5">
+<h2><span class="num">5</span><span class="uk" lang="uk">Словник і Map</span><span class="en" lang="en">Dictionary and Map</span></h2>
+<div class="pills"><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 17, сл. 3–6, 10; дод. 12–13</span><span class="en" lang="en">in the course · lesson 17, sl. 3–6, 10; appx. 12–13</span></span></div>
+<p><span class="uk" lang="uk">Словник зберігає пари «ключ–значення». Якщо ключа немає, <code>d.get(k, 0)</code> повертає нуль, а <code>d.setdefault(k, [])</code> додає порожній список і повертає його. У JavaScript <code>Map</code> приймає ключі будь-якого типу.</span><span class="en" lang="en">A dictionary stores key–value pairs. For a missing key, <code>d.get(k, 0)</code> returns zero, while <code>d.setdefault(k, [])</code> inserts and returns an empty list. JavaScript’s <code>Map</code> accepts keys of any type.</span></p>
+<div class="pair">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>names = ["Оля", "Ліна", "Оля"]
 count = {}
 for name in names:
     count[name] = count.get(name, 0) + 1   # get з типовим значенням 0
 print(count)                 # {'Оля': 2, 'Ліна': 1}
 print(count.get("Марко", 0)) # 0: ключа немає, помилки немає
-# count["Марко"] без get дала б KeyError
+# count["Марко"] без get спричинило б KeyError
 
 groups = {}
 groups.setdefault("гурток", []).append("Оля")
 groups.setdefault("гурток", []).append("Ліна")
-print(groups)                # {'гурток': ['Оля', 'Ліна']}</code></pre></figure><figure class="code"><figcaption><span>JavaScript</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>const count = new Map();
+print(groups)                # {'гурток': ['Оля', 'Ліна']}</code></pre></figure>
+<figure class="code"><figcaption><span>JavaScript</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>const count = new Map();
 for (const name of ["Оля", "Ліна", "Оля"]) {
   count.set(name, (count.get(name) ?? 0) + 1);
 }
 console.log(count);                    // Map(2) { 'Оля' =&gt; 2, 'Ліна' =&gt; 1 }
 console.log(count.get("Марко") ?? 0);  // 0: ключа немає
-console.log([...count.keys()]);        // [ 'Оля', 'Ліна' ]: порядок вставки</code></pre></figure></div></section>
-<section class="sec" id="s6"><h2><span class="num">6</span><span class="uk">Прийоми словника</span><span class="en">Dictionary tricks</span></h2><div class="pills"><span class="tag useful"><span class="uk">просто корисно · Object.entries, spread, hasOwn</span><span class="en">just useful · Object.entries, spread, hasOwn</span></span><span class="tag course"><span class="uk">є в курсі · словник, заняття 17, сл. 3</span><span class="en">in the course · dictionary, lesson 17, sl. 3</span></span></div><p><span class="uk">Обхід пар, копія зі зміною, перевірка власного ключа. У JavaScript звичайний об’єкт має успадковані властивості, тому <code>in</code> може дати несподіваний <code>true</code>.</span><span class="en">Looping over pairs, copying with a change, checking an own key. A plain JavaScript object has inherited properties, so <code>in</code> can return an unexpected <code>true</code>.</span></p><div class="pair"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>d = {"кіт": 3, "пес": 5}
+console.log([...count.keys()]);        // [ 'Оля', 'Ліна' ]: порядок вставки</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s6">
+<h2><span class="num">6</span><span class="uk" lang="uk">Прийоми словника</span><span class="en" lang="en">Dictionary tricks</span></h2>
+<div class="pills"><span class="tag useful"><span class="uk" lang="uk">додатково · Object.entries, spread, hasOwn</span><span class="en" lang="en">extra · Object.entries, spread, hasOwn</span></span><span class="tag course"><span class="uk" lang="uk">є в курсі · словник, заняття 17, сл. 3</span><span class="en" lang="en">in the course · dictionary, lesson 17, sl. 3</span></span></div>
+<p><span class="uk" lang="uk">Обхід пар, копія зі зміною, перевірка власного ключа. У JavaScript звичайний об’єкт має успадковані властивості, тому <code>in</code> може дати несподіваний <code>true</code>.</span><span class="en" lang="en">Looping over pairs, copying with a change, checking an own key. A plain JavaScript object has inherited properties, so <code>in</code> can return an unexpected <code>true</code>.</span></p>
+<div class="pair">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>d = {"кіт": 3, "пес": 5}
 for k, v in d.items():          # ключі і значення разом
     print(k, v)                 # кіт 3, пес 5
 merged = {**d, "миша": 1}       # копія з новим ключем
 print(len(merged))              # 3
-print("toString" in {})        # False: у Python такої пастки немає</code></pre></figure><figure class="code"><figcaption><span>JavaScript</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>const obj = { кіт: 3, пес: 5 };
+print("toString" in {})        # False: у Python такої пастки немає</code></pre></figure>
+<figure class="code"><figcaption><span>JavaScript</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>const obj = { кіт: 3, пес: 5 };
 for (const [k, v] of Object.entries(obj)) console.log(k, v);  // кіт 3, пес 5
 const merged = { ...obj, миша: 1 };          // копія з новим полем
 console.log(Object.keys(merged).length);     // 3
 console.log("toString" in {});               // true: пастка, успадкована властивість
 console.log(Object.hasOwn(obj, "кіт"));      // true: власна властивість
-console.log(Object.fromEntries([["а", 1]])); // { 'а': 1 }</code></pre></figure></div></section>
-<section class="sec" id="s7"><h2><span class="num">7</span><span class="uk">Купа і пріоритетна черга</span><span class="en">Heap and priority queue</span></h2><div class="pills"><span class="tag useful"><span class="uk">просто корисно</span><span class="en">just useful</span></span></div><p><span class="uk">Найменший елемент завжди зверху. Це основа черги з пріоритетом: першим іде завдання з найменшим числом пріоритету. Курс згадує чергу з пріоритетом на занятті 14, слайд 10, а як наступну тему — на занятті 24, слайд 10.</span><span class="en">The smallest element is always on top. This is the basis of a priority queue: the task with the smallest priority number goes first. The course mentions a priority queue in lesson 14, slide 10, and as a next topic in lesson 24, slide 10.</span></p><p class="hint"><span class="uk">У JavaScript вбудованої купи немає. Для задач із пріоритетом беруть бібліотеку або пишуть власну купу.</span><span class="en">JavaScript has no built-in heap. For priority tasks people use a library or write their own heap.</span></p><div class="single"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>import heapq
+console.log(Object.fromEntries([["а", 1]])); // { 'а': 1 }</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s7">
+<h2><span class="num">7</span><span class="uk" lang="uk">Купа й черга з пріоритетом</span><span class="en" lang="en">Heap and priority queue</span></h2>
+<div class="pills"><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span></div>
+<p><span class="uk" lang="uk">У мінкупі найменший елемент завжди в корені. З її допомогою реалізуємо чергу з пріоритетом. У прикладі менше число означає вищий пріоритет. Термінові завдання обговорюємо на занятті 14 (сл. 10), чергу з пріоритетом згадуємо на занятті 24 (сл. 10).</span><span class="en" lang="en">In a min-heap the smallest item is at the root. This lets us implement a priority queue. Here a smaller number means a higher priority. Lesson 14 (slide 10) discusses urgent jobs. Lesson 24 (slide 10) mentions priority queues.</span></p>
+<p class="hint"><span class="uk" lang="uk">У JavaScript вбудованої купи немає. Для задач із пріоритетом беруть бібліотеку або пишуть власну купу.</span><span class="en" lang="en">JavaScript has no built-in heap. For priority tasks people use a library or write their own heap.</span></p>
+<div class="single">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>import heapq
 
 tasks = []                                  # купа: найменший елемент зверху
 heapq.heappush(tasks, (2, "друк"))
 heapq.heappush(tasks, (1, "термінове"))
 heapq.heappush(tasks, (3, "архів"))
 print(heapq.heappop(tasks))   # (1, 'термінове')
-print(heapq.heappop(tasks))   # (2, 'друк')</code></pre></figure></div></section>
-<section class="sec" id="s8"><h2><span class="num">8</span><span class="uk">Кортеж і незмінність</span><span class="en">Tuple and immutability</span></h2><div class="pills"><span class="tag useful"><span class="uk">просто корисно · ідея змінюваності: заняття 07, сл. 9</span><span class="en">just useful · mutability idea: lesson 07, sl. 9</span></span></div><p><span class="uk">Кортеж у Python не можна змінити після створення. У JavaScript схожий ефект дає <code>Object.freeze</code>, але він поверхневий: вкладені масиви лишаються змінними.</span><span class="en">A Python tuple cannot be changed after it is created. In JavaScript, <code>Object.freeze</code> gives a similar effect, but only at the top level: nested arrays stay mutable.</span></p><div class="pair"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>point = (3, 4)          # кортеж: незмінний
+print(heapq.heappop(tasks))   # (2, 'друк')</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s8">
+<h2><span class="num">8</span><span class="uk" lang="uk">Кортеж і незмінність</span><span class="en" lang="en">Tuple and immutability</span></h2>
+<div class="pills"><span class="tag useful"><span class="uk" lang="uk">додатково · змінюваність на занятті 07, сл. 9</span><span class="en" lang="en">extra · mutability in lesson 07, sl. 9</span></span></div>
+<p><span class="uk" lang="uk">У кортежі Python не можна замінити елемент. У JavaScript <code>Object.freeze</code> захищає елементи масиву від заміни. В обох випадках вкладені змінювані об’єкти можна змінювати.</span><span class="en" lang="en">You cannot replace items in a Python tuple. In JavaScript, <code>Object.freeze</code> prevents replacing array items. In both cases, nested mutable objects can still change.</span></p>
+<div class="pair">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>point = (3, 4)          # кортеж: незмінний
 x, y = point            # розпаковування
 print(x + y)            # 7
-# point[0] = 10         # TypeError: кортеж не можна змінити</code></pre></figure><figure class="code"><figcaption><span>JavaScript</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>const point = Object.freeze([3, 4]);  // масив, який не можна змінити
-point[0] = 10;                        // без строгого режиму тиха відмова
-console.log(point);                   // [ 3, 4 ]: зміну не записано</code></pre></figure></div></section>
-<section class="sec" id="s9"><h2><span class="num">9</span><span class="uk">Граф і BFS</span><span class="en">Graph and BFS</span></h2><div class="pills"><span class="tag course"><span class="uk">є в курсі · заняття 22, сл. 5; 23, сл. 3–5, 10</span><span class="en">in the course · lesson 22, sl. 5; 23, sl. 3–5, 10</span></span></div><p><span class="uk">Список суміжності: для кожної вершини список сусідів. BFS з відстанями йде чергою: спершу сусіди початкової вершини, потім їхні сусіди. Вершини, які вже мають відстань, пропускаємо.</span><span class="en">Adjacency list: for each vertex, a list of its neighbors. BFS with distances uses a queue: first the neighbors of the start vertex, then their neighbors. Vertices that already have a distance are skipped.</span></p><div class="pair"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>from collections import deque
+# point[0] = 10         # TypeError: кортеж не можна змінити</code></pre></figure>
+<figure class="code"><figcaption><span>JavaScript</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>const point = Object.freeze([3, 4]);  // масив, який не можна змінити
+// point[0] = 10;    // у строгому режимі спричинить TypeError
+console.log(Object.isFrozen(point));  // true
+console.log(point);                   // [ 3, 4 ]: початкові координати</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s9">
+<h2><span class="num">9</span><span class="uk" lang="uk">Граф і BFS</span><span class="en" lang="en">Graph and BFS</span></h2>
+<div class="pills"><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 22, сл. 5; 23, сл. 3–5, 10</span><span class="en" lang="en">in the course · lesson 22, sl. 5; 23, sl. 3–5, 10</span></span></div>
+<p><span class="uk" lang="uk">Список суміжності: для кожної вершини список сусідів. BFS з відстанями йде чергою: спершу сусіди початкової вершини, потім їхні сусіди. Вершини, які вже мають відстань, пропускаємо.</span><span class="en" lang="en">Adjacency list: for each vertex, a list of its neighbors. BFS with distances uses a queue: first the neighbors of the start vertex, then their neighbors. Vertices that already have a distance are skipped.</span></p>
+<div class="pair">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>from collections import deque
 
 graph = {                        # список суміжності
     "Дім": ["Парк", "Школа"],
@@ -215,7 +348,9 @@ while q:
         if u not in dist:
             dist[u] = dist[v] + 1
             q.append(u)
-print(dist)   # {'Дім': 0, 'Парк': 1, 'Школа': 1, 'Бібліотека': 2}</code></pre></figure><figure class="code"><figcaption><span>JavaScript</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>const graph = new Map([                 // список суміжності
+print(dist)   # {'Дім': 0, 'Парк': 1, 'Школа': 1, 'Бібліотека': 2}</code></pre></figure>
+<figure class="code"><figcaption><span>JavaScript</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>const graph = new Map([                 // список суміжності
   ["Дім", ["Парк", "Школа"]],
   ["Парк", ["Дім", "Бібліотека"]],
   ["Школа", ["Дім", "Бібліотека"]],
@@ -232,17 +367,35 @@ for (let i = 0; i &lt; queue.length; i++) {  // індекс замість shif
     }
   }
 }
-console.log(dist); // Map(4) { 'Дім' =&gt; 0, 'Парк' =&gt; 1, 'Школа' =&gt; 1, 'Бібліотека' =&gt; 2 }</code></pre></figure></div></section>
-<section class="sec" id="s10"><h2><span class="num">10</span><span class="uk">Сортування і ключ</span><span class="en">Sorting and key</span></h2><div class="pills"><span class="tag course"><span class="uk">є в курсі · заняття 12, сл. 1–10; sorted() дод. 12</span><span class="en">in the course · lesson 12, sl. 1–10; sorted() appx. 12</span></span><span class="tag useful"><span class="uk">просто корисно · key= і пастка сортування в JS</span><span class="en">just useful · key= and the JS sort pitfall</span></span></div><p><span class="uk"><code>sorted()</code> повертає новий відсортований список і не змінює старий. Параметр <code>key</code> задає, за чим сортувати. Сортування стабільне: рівні елементи зберігають порядок.</span><span class="en"><code>sorted()</code> returns a new sorted list and leaves the old one unchanged. The <code>key</code> parameter says what to sort by. The sort is stable: equal elements keep their order.</span></p><div class="pair"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>xs = [10, 9, 1]
+console.log(dist); // Map(4) { 'Дім' =&gt; 0, 'Парк' =&gt; 1, 'Школа' =&gt; 1, 'Бібліотека' =&gt; 2 }</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s10">
+<h2><span class="num">10</span><span class="uk" lang="uk">Сортування і ключ</span><span class="en" lang="en">Sorting and key</span></h2>
+<div class="pills"><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 12, сл. 1–10; sorted() дод. 12</span><span class="en" lang="en">in the course · lesson 12, sl. 1–10; sorted() appx. 12</span></span><span class="tag useful"><span class="uk" lang="uk">додатково · key= і пастка сортування в JS</span><span class="en" lang="en">extra · key= and the JS sort pitfall</span></span></div>
+<p><span class="uk" lang="uk">У Python <code>sorted()</code> повертає новий список, а <code>key</code> задає ключ сортування. У JavaScript <code>sort()</code> змінює сам масив, тому сортуємо копію. За однакових ключів обидва методи зберігають початковий порядок.</span><span class="en" lang="en">Python’s <code>sorted()</code> returns a new list. The <code>key</code> function supplies the sort key. JavaScript’s <code>sort()</code> changes the array in place, so we sort a copy. Both preserve the original order of items with equal keys.</span></p>
+<div class="pair">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>xs = [10, 9, 1]
 print(sorted(xs))                  # [1, 9, 10]: нове відсортоване
 print(sorted(xs, reverse=True))    # [10, 9, 1]
 words = ["кіт", "гепард", "пес"]
-print(sorted(words, key=len))      # ['кіт', 'пес', 'гепард']: 'кіт' лишився перед 'пес'</code></pre></figure><figure class="code"><figcaption><span>JavaScript</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>const xs = [10, 9, 1];
+print(sorted(words, key=len))      # ['кіт', 'пес', 'гепард']: 'кіт' лишився перед 'пес'</code></pre></figure>
+<figure class="code"><figcaption><span>JavaScript</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>const xs = [10, 9, 1];
 console.log([...xs].sort());                  // [ 1, 10, 9 ]: пастка, порівняння як рядків
 console.log([...xs].sort((a, b) =&gt; a - b));   // [ 1, 9, 10 ]
 const words = ["кіт", "гепард", "пес"];
-console.log([...words].sort((a, b) =&gt; a.length - b.length)); // [ 'кіт', 'пес', 'гепард' ]</code></pre></figure></div></section>
-<section class="sec" id="s11"><h2><span class="num">11</span><span class="uk">Counter, defaultdict, bisect</span><span class="en">Counter, defaultdict, bisect</span></h2><div class="pills"><span class="tag useful"><span class="uk">просто корисно</span><span class="en">just useful</span></span><span class="tag course"><span class="uk">є в курсі · бінарний пошук, заняття 11</span><span class="en">in the course · binary search, lesson 11</span></span></div><p><span class="uk">Готові інструменти з модуля <code>collections</code> для частот і груп. <code>bisect</code> знаходить позицію в уже відсортованому списку, як бінарний пошук із заняття 11.</span><span class="en">Ready-made tools from the <code>collections</code> module for counts and groups. <code>bisect</code> finds a position in an already sorted list, like the binary search in lesson 11.</span></p><div class="single"><figure class="code"><figcaption><span>Python</span><button class="copy" type="button"><span class="uk">Копіювати</span><span class="en">Copy</span></button></figcaption><pre><code>from collections import Counter, defaultdict
+console.log([...words].sort((a, b) =&gt; a.length - b.length)); // [ 'кіт', 'пес', 'гепард' ]</code></pre></figure>
+</div></section>
+
+<section class="sec" id="s11">
+<h2><span class="num">11</span>Counter, defaultdict, bisect</h2>
+<div class="pills"><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span><span class="tag course"><span class="uk" lang="uk">є в курсі · бінарний пошук, заняття 11</span><span class="en" lang="en">in the course · binary search, lesson 11</span></span></div>
+<p><span class="uk" lang="uk">З модуля <code>collections</code> беремо <code>Counter</code> для частот і <code>defaultdict</code> для групування. Функція <code>bisect_left</code> з модуля <code>bisect</code> знаходить першу позицію в упорядкованому списку, де значення не менше за ціль. Якщо такої позиції немає, повертає довжину списку.</span><span class="en" lang="en">The <code>collections</code> module provides <code>Counter</code> for counts and <code>defaultdict</code> for grouping. The <code>bisect</code> module’s <code>bisect_left</code> finds the first position in a sorted list with a value at least as large as the target, or returns the list length if there is none.</span></p>
+<div class="single">
+<figure class="code"><figcaption><span>Python</span><button aria-live="polite" class="copy" type="button"><span class="uk" lang="uk">Копіювати</span><span class="en" lang="en">Copy</span></button></figcaption>
+<pre lang="uk"><code>from collections import Counter, defaultdict
 import bisect
 
 words = ["кіт", "пес", "кіт"]
@@ -255,39 +408,78 @@ print(dict(groups))                    # {'гурток': ['Оля']}
 
 xs = [1, 3, 5, 7, 9]                   # має бути відсортованим
 print(bisect.bisect_left(xs, 5))       # 2: позиція першого 5
-print(bisect.bisect_left(xs, 6))       # 3: куди вставити 6, щоб порядок не порушився</code></pre></figure></div></section>
+print(bisect.bisect_left(xs, 6))       # 3: куди вставити 6, щоб порядок не порушився</code></pre></figure>
+</div></section>
 
-<section class="sec" id="s12"><h2><span class="num">12</span><span class="uk">Ціна операцій</span><span class="en">Cost of operations</span></h2>
-<p><span class="uk">Скільки кроків вимагає операція. Це продовження розмови про зростання з курсу.</span><span class="en">How many steps an operation takes. This continues the course’s discussion of growth.</span></p>
-<div class="tablewrap"><table><thead><tr><th><span class="uk">Операція</span><span class="en">Operation</span></th><th><span class="uk">Ціна</span><span class="en">Cost</span></th><th><span class="uk">Позначка</span><span class="en">Tag</span></th></tr></thead><tbody><tr><td><span class="uk">Доступ за індексом <code>xs[i]</code></span><span class="en">Access by index <code>xs[i]</code></span></td><td><code>O(1)</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 05, сл. 4</span><span class="en">in the course · lesson 05, sl. 4</span></span></td></tr><tr><td><span class="uk">Додати в кінець (<code>append</code>, <code>push</code>)</span><span class="en">Append at the end (<code>append</code>, <code>push</code>)</span></td><td><code>O(1) у середньому · O(1) on average</code></td><td><span class="tag useful"><span class="uk">просто корисно · амортизований час</span><span class="en">just useful · amortized time</span></span></td></tr><tr><td><span class="uk">Вставка або видалення на початку списку чи масиву</span><span class="en">Insert or delete at the front of a list or array</span></td><td><code>O(n)</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 07, сл. 5; 14, сл. 6</span><span class="en">in the course · lesson 07, sl. 5; 14, sl. 6</span></span></td></tr><tr><td><span class="uk"><code>popleft</code> у <code>deque</code></span><span class="en"><code>popleft</code> on a <code>deque</code></span></td><td><code>O(1)</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 14, сл. 9</span><span class="en">in the course · lesson 14, sl. 9</span></span></td></tr><tr><td><span class="uk">Перевірка належності в множині або словнику</span><span class="en">Membership check in a set or dict</span></td><td><code>O(1) у середньому · O(1) on average</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 16, сл. 6; 18, сл. 1–7</span><span class="en">in the course · lesson 16, sl. 6; 18, sl. 1–7</span></span></td></tr><tr><td><span class="uk">Перевірка <code>in</code> у списку</span><span class="en">Membership check <code>in</code> a list</span></td><td><code>O(n)</code></td><td><span class="tag course"><span class="uk">є в курсі · заняття 10, сл. 1; 16, сл. 6</span><span class="en">in the course · lesson 10, sl. 1; 16, sl. 6</span></span></td></tr><tr><td><span class="uk">Купа: додати або взяти найменший</span><span class="en">Heap: push or pop the smallest</span></td><td><code>O(log n)</code></td><td><span class="tag useful"><span class="uk">просто корисно · логарифм — заняття 05, сл. 5</span><span class="en">just useful · logarithm — lesson 05, sl. 5</span></span></td></tr><tr><td><span class="uk"><code>sorted()</code> або <code>sort</code></span><span class="en"><code>sorted()</code> or <code>sort</code></span></td><td><code>O(n log n)</code></td><td><span class="tag useful"><span class="uk">просто корисно</span><span class="en">just useful</span></span></td></tr></tbody></table></div>
+<section class="sec" id="s12">
+<h2><span class="num">12</span><span class="uk" lang="uk">Ціна операцій</span><span class="en" lang="en">Cost of operations</span></h2>
+<p><span class="uk" lang="uk">Нехай n — кількість елементів. Вважаємо порівняння та обчислення хешу операціями сталої вартості. Якщо не вказано інше, наведено верхню оцінку для гіршого випадку. Амортизовану вартість отримуємо, розподіливши сумарну роботу на всі операції в послідовності.</span><span class="en" lang="en">Let n be the number of items. Assume constant-time comparisons and hashing. Bounds are for the worst case unless stated otherwise. Amortized cost spreads the total work over the operations in a sequence.</span></p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col"><span class="uk" lang="uk">Операція</span><span class="en" lang="en">Operation</span></th><th scope="col"><span class="uk" lang="uk">Ціна</span><span class="en" lang="en">Cost</span></th><th scope="col"><span class="uk" lang="uk">Позначка</span><span class="en" lang="en">Tag</span></th></tr></thead>
+<tbody>
+  <tr><td><span class="uk" lang="uk">Доступ за індексом <code>xs[i]</code></span><span class="en" lang="en">Access by index <code>xs[i]</code></span></td><td><code>O(1)</code></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 05, сл. 4</span><span class="en" lang="en">in the course · lesson 05, sl. 4</span></span></td></tr>
+  <tr><td><span class="uk" lang="uk">Додати в кінець (<code>append</code>, <code>push</code>)</span><span class="en" lang="en">Append at the end (<code>append</code>, <code>push</code>)</span></td><td><code>O(1)</code> <span class="uk" lang="uk">амортизовано</span><span class="en" lang="en">amortized</span></td><td><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span></td></tr>
+  <tr><td><span class="uk" lang="uk">Вставка або видалення на початку списку чи масиву</span><span class="en" lang="en">Insert or delete at the front of a list or array</span></td><td><code>O(n)</code></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 07, сл. 5; 14, сл. 6</span><span class="en" lang="en">in the course · lesson 07, sl. 5; 14, sl. 6</span></span></td></tr>
+  <tr><td><span class="uk" lang="uk"><code>popleft</code> у <code>deque</code></span><span class="en" lang="en"><code>popleft</code> on a <code>deque</code></span></td><td><code>O(1)</code></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 14, сл. 9</span><span class="en" lang="en">in the course · lesson 14, sl. 9</span></span></td></tr>
+  <tr><td><span class="uk" lang="uk">Пошук елемента в <code>set</code> або ключа в <code>dict</code></span><span class="en" lang="en">Looking up a <code>set</code> item or a <code>dict</code> key</span></td><td><span class="uk" lang="uk">У середньому <code>O(1)</code>, у гіршому разі <code>O(n)</code></span><span class="en" lang="en">Average <code>O(1)</code>, worst case <code>O(n)</code></span></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 16, сл. 6 · 18, сл. 9</span><span class="en" lang="en">in the course · lesson 16, slide 6 · 18, slide 9</span></span></td></tr>
+  <tr><td><span class="uk" lang="uk">Перевірка <code>in</code> у списку</span><span class="en" lang="en">Membership check <code>in</code> a list</span></td><td><code>O(n)</code></td><td><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 10, сл. 6 · 16, сл. 6</span><span class="en" lang="en">in the course · lesson 10, slide 6 · 16, slide 6</span></span></td></tr>
+  <tr><td><span class="uk" lang="uk">Мінкупа — додати елемент або вилучити мінімум</span><span class="en" lang="en">Min-heap — insert or remove the minimum</span></td><td><code>O(log n)</code></td><td><span class="tag useful"><span class="uk" lang="uk">додатково · логарифм — заняття 05, сл. 5</span><span class="en" lang="en">extra · logarithm — lesson 05, sl. 5</span></span></td></tr>
+  <tr><td><span class="uk" lang="uk">Мінкупа — прочитати мінімум <code>heap[0]</code></span><span class="en" lang="en">Min-heap — read the minimum <code>heap[0]</code></span></td><td><code>O(1)</code></td><td><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span></td></tr>
+  <tr><td><span class="uk" lang="uk">Python — <code>sorted()</code> або <code>list.sort()</code></span><span class="en" lang="en">Python — <code>sorted()</code> or <code>list.sort()</code></span></td><td><code>O(n log n)</code></td><td><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span></td></tr>
+</tbody></table></div>
 </section>
 
-<section class="sec" id="s13"><h2><span class="num">13</span><span class="uk">Пастки</span><span class="en">Pitfalls</span></h2>
-<ul class="pitfalls"><li><span class="tag course"><span class="uk">є в курсі · заняття 17, сл. 5</span><span class="en">in the course · lesson 17, sl. 5</span></span> <span><span class="uk">Python: <code>d[k]</code> для відсутнього ключа дає <code>KeyError</code>. Використовуйте <code>d.get(k, типове)</code>.</span><span class="en">Python: <code>d[k]</code> raises <code>KeyError</code> for a missing key. Use <code>d.get(k, default)</code>.</span></span></li><li><span class="tag course"><span class="uk">є в курсі · заняття 16, сл. 4</span><span class="en">in the course · lesson 16, sl. 4</span></span> <span><span class="uk">Python: порядок у множині не визначений. Для виводу беріть <code>sorted()</code>.</span><span class="en">Python: a set has no defined order. Use <code>sorted()</code> when you print.</span></span></li><li><span class="tag course"><span class="uk">є в курсі · заняття 07, сл. 9</span><span class="en">in the course · lesson 07, sl. 9</span></span> <span><span class="uk">Python: <code>b = a</code> для списку не створює копію, а дає друге ім’я для того самого списку.</span><span class="en">Python: <code>b = a</code> for a list does not copy it; it gives a second name for the same list.</span></span></li><li><span class="tag useful"><span class="uk">просто корисно</span><span class="en">just useful</span></span> <span><span class="uk">JavaScript: <code>[10, 9, 1].sort()</code> дає <code>[1, 10, 9]</code>, бо порівнює числа як рядки.</span><span class="en">JavaScript: <code>[10, 9, 1].sort()</code> gives <code>[1, 10, 9]</code>, because it compares numbers as strings.</span></span></li><li><span class="tag useful"><span class="uk">просто корисно</span><span class="en">just useful</span></span> <span><span class="uk">JavaScript: <code>'toString' in {}</code> дає <code>true</code>, бо об’єкт успадковує цю властивість.</span><span class="en">JavaScript: <code>'toString' in {}</code> gives <code>true</code>, because the object inherits that property.</span></span></li><li><span class="tag useful"><span class="uk">просто корисно</span><span class="en">just useful</span></span> <span><span class="uk">JavaScript: <code>Object.freeze</code> не заморожує вкладені об’єкти.</span><span class="en">JavaScript: <code>Object.freeze</code> does not freeze nested objects.</span></span></li></ul>
+<section class="sec" id="s13">
+<h2><span class="num">13</span><span class="uk" lang="uk">Пастки</span><span class="en" lang="en">Pitfalls</span></h2>
+<ul class="pitfalls">
+  <li><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 17, сл. 5</span><span class="en" lang="en">in the course · lesson 17, sl. 5</span></span> <span><span class="uk" lang="uk">Python: <code>d[k]</code> для відсутнього ключа дає <code>KeyError</code>. Використовуй <code>d.get(k, типове)</code>.</span><span class="en" lang="en">Python: <code>d[k]</code> raises <code>KeyError</code> for a missing key. Use <code>d.get(k, default)</code>.</span></span></li>
+  <li><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 16, сл. 4</span><span class="en" lang="en">in the course · lesson 16, sl. 4</span></span> <span><span class="uk" lang="uk">Python: порядок у множині не визначений. Для впорядкованого виводу чисел використовуй <code>sorted()</code>.</span><span class="en" lang="en">Python: a set has no defined order. Use <code>sorted()</code> to print numbers in order.</span></span></li>
+  <li><span class="tag course"><span class="uk" lang="uk">є в курсі · заняття 07, сл. 9</span><span class="en" lang="en">in the course · lesson 07, sl. 9</span></span> <span><span class="uk" lang="uk">Python: <code>b = a</code> для списку не створює копію, а дає друге ім’я для того самого списку.</span><span class="en" lang="en">Python: <code>b = a</code> for a list does not copy it. It gives a second name for the same list.</span></span></li>
+  <li><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span> <span><span class="uk" lang="uk">JavaScript: <code>[10, 9, 1].sort()</code> дає <code>[1, 10, 9]</code>, бо порівнює числа як рядки.</span><span class="en" lang="en">JavaScript: <code>[10, 9, 1].sort()</code> gives <code>[1, 10, 9]</code>, because it compares numbers as strings.</span></span></li>
+  <li><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span> <span><span class="uk" lang="uk">JavaScript: <code>'toString' in {}</code> дає <code>true</code>, бо об’єкт успадковує цю властивість.</span><span class="en" lang="en">JavaScript: <code>'toString' in {}</code> gives <code>true</code>, because the object inherits that property.</span></span></li>
+  <li><span class="tag useful"><span class="uk" lang="uk">додатково</span><span class="en" lang="en">extra</span></span> <span><span class="uk" lang="uk">JavaScript: <code>Object.freeze</code> не заморожує вкладені об’єкти.</span><span class="en" lang="en">JavaScript: <code>Object.freeze</code> does not freeze nested objects.</span></span></li>
+</ul>
 </section>
-
 <footer>
-<p><span class="uk">Запуск коду: <a href="https://onecompiler.com/python">onecompiler.com/python</a> для Python і <a href="https://onecompiler.com/javascript">onecompiler.com/javascript</a> для JavaScript.</span><span class="en">To run the code: <a href="https://onecompiler.com/python">onecompiler.com/python</a> for Python and <a href="https://onecompiler.com/javascript">onecompiler.com/javascript</a> for JavaScript.</span></p>
+<p><span class="uk" lang="uk">Запуск коду: <a target="_blank" rel="noopener noreferrer" href="https://onecompiler.com/python">onecompiler.com/python</a> для Python і <a target="_blank" rel="noopener noreferrer" href="https://onecompiler.com/javascript">onecompiler.com/javascript</a> для JavaScript.</span><span class="en" lang="en">To run the code: <a target="_blank" rel="noopener noreferrer" href="https://onecompiler.com/python">onecompiler.com/python</a> for Python and <a target="_blank" rel="noopener noreferrer" href="https://onecompiler.com/javascript">onecompiler.com/javascript</a> for JavaScript.</span></p>
+<a href="#top">↑ <span class="uk" lang="uk">На початок</span><span class="en" lang="en">Back to top</span></a>
 </footer>
 </main>
 <script>
 (() => {
-  const setLang = (lang) => {
+  const languages = document.querySelectorAll('button[data-lang]');
+  languages.forEach(button => button.addEventListener('click', () => {
+    const lang = button.dataset.lang;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'uk';
     document.body.classList.toggle('only-uk', lang === 'uk');
     document.body.classList.toggle('only-en', lang === 'en');
-    document.querySelectorAll('button[data-lang]').forEach(b =>
-      b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  };
-  document.querySelectorAll('button[data-lang]').forEach(b =>
-    b.addEventListener('click', () => setLang(b.dataset.lang)));
-  document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', async () => {
-    const code = b.closest('figure').querySelector('code').textContent;
-    try {
-      await navigator.clipboard.writeText(code);
-      b.textContent = 'Скопійовано · Copied';
-      setTimeout(() => { b.innerHTML = '<span class="uk">Копіювати</span><span class="en">Copy</span>'; }, 1500);
-    } catch (e) { /* буфер недоступний: код можна виділити вручну */ }
+    languages.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   }));
+  document.querySelectorAll('button.copy').forEach(button => {
+    const label = button.innerHTML;
+    let timer;
+    button.addEventListener('click', async () => {
+      const code = button.closest('figure').querySelector('code');
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        copied = true;
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) selection.removeAllRanges();
+      }
+      button.innerHTML = copied
+        ? '<span class="uk" lang="uk">Скопійовано</span><span class="en" lang="en">Copied</span>'
+        : '<span class="uk" lang="uk">Скопіюй виділене</span><span class="en" lang="en">Copy selection</span>';
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.innerHTML = label; }, 2500);
+    });
+  });
 })();
 </script>
 </body>
