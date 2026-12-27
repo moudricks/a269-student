@@ -72,8 +72,10 @@ td .pronunciation { display:block; }
 .formula { font-weight:650; font-size:16px; }
 .section-title { margin:24px 0 10px; font-size:19px; }
 .graph-controls { margin:12px 0; }
-.curve-list { display:flex; flex-wrap:wrap; gap:8px 16px; margin:12px 0; }
-.curve-list label { display:flex; gap:10px; align-items:center; font-size:28px; font-weight:600; white-space:nowrap; padding:6px 10px; }
+.curve-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px 16px; max-width:900px; margin:12px auto; }
+.curve-list label { display:flex; gap:10px; align-items:center; justify-content:center; font-size:28px; font-weight:600; white-space:nowrap; padding:6px 4px; }
+.curve-list input[type="checkbox"] { width:20px; height:20px; flex:none; margin:0; }
+@media(max-width:700px) { .curve-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .curve-list label { font-size:22px; } }
 .swatch { width:32px; height:7px; background:var(--curve); display:inline-block; border-radius:4px; }
 .chart { display:block; width:100%; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
 .chart text { fill:var(--muted); font:12px var(--sans); }
@@ -112,6 +114,8 @@ summary { cursor:pointer; font-weight:650; }
 <section class="panel" id="reading">
   <h2>Як читати Big O</h2>
   <p>Літера <strong>O</strong> — велика латинська «о», а не нуль. Українською зазвичай кажуть «о від ен», англійською — <span lang="en">“big O of n”</span> або <span lang="en">“O of n”</span>. Можна також назвати клас словами, наприклад <span lang="en">“linear time”</span>.</p>
+  <p>У навчальних матеріалах трапляються обидва порядки слів — «велике О» й «О велике». Для послідовності тут читаємо <strong>O(1)</strong> як «велике О від одиниці», а <strong>O(n)</strong> як «велике О від ен». Англійською це <span lang="en">“big O of one”</span> і <span lang="en">“big O of n”</span>. Порядок слів у машинному перекладі може змінюватися.</p>
+  <p class="hint">Приклади термінології — <a href="https://courses.prometheus.org.ua/assets/courseware/0f7d16f62c69854f9a8dac2818e164a6/c4x/KPI/Algorithms101/asset/02_Algorithm_analysis.pdf">курс Prometheus</a> і <a href="https://files.znu.edu.ua/files/Bibliobooks/Inshi61/0045014.pdf">матеріали ЗНУ</a>.</p>
   <p><code>n</code> зазвичай позначає розмір входу, але зміст кожної змінної потрібно визначити для конкретної задачі. У графах <code>V</code> — кількість вершин, <code>E</code> — кількість ребер.</p>
   <div class="tags" aria-label="Позначки зв’язку з курсом">
     <span class="tag course">У курсі</span><span class="tag related">Поруч із курсом</span><span class="tag later">На майбутнє</span>

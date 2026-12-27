@@ -9,56 +9,133 @@ nav{display:flex;gap:14px 28px;flex-wrap:wrap;margin:20px 0 32px;font-size:16px}
 section{border-top:2px solid #c9d2c8;margin-top:32px;padding-top:1px}code{font:.92em Consolas,monospace}pre{padding:16px;background:#e8ede8;overflow:auto;border-radius:6px;line-height:1.5}
 .examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.tag{display:inline-block;font-size:13px;border-radius:999px;padding:2px 11px;font-weight:650;background:#245e69;color:white}.future{background:#f4cd83;color:#573500}
 footer{margin-top:50px;color:#536463;font-size:15px}@media(max-width:700px){main{padding:30px 20px}.examples{grid-template-columns:1fr}}
-</style></head><body><main>
+</style><link rel="stylesheet" href="code-snippets.css">
+</head><body><main>
 <p class="eyebrow">A269 / Для учасників / Альфа</p>
 <h1>Шпаргалка з рядків</h1>
 <p class="lead">Як розбити текст на частини, зібрати його назад і змінити регістр у Python та JavaScript.</p>
-<nav aria-label="Навігація"><a href="index.html">Усі заняття</a><a href="#split">split</a><a href="#join">join</a><a href="#case">Регістр</a><a href="#representation">repr і stringify</a><a href="#cost">Складність</a><a href="glossary.html">Глосарій</a></nav>
+<nav aria-label="Навігація"><a href="index.html">Усі заняття</a><a href="#split">split</a><a href="#join">join</a><a href="#custom">Власна реалізація</a><a href="#case">Регістр</a><a href="#representation">repr і stringify</a><a href="#cost">Складність</a><a href="glossary.html">Глосарій</a></nav>
 <div class="notice"><p><span class="tag">у курсі</span> Заняття 09 використовує розбиття й об’єднання слів. <span class="tag future">на майбутнє</span> Докладніше про Unicode і порівняння без урахування регістру.</p></div>
 <section id="split"><h2>1. Розбиття · split</h2>
 <p>Python без аргументу розділяє за послідовностями пробільних символів і пропускає пробіли на краях. JavaScript потребує роздільника для розбиття на слова.</p>
-<div class="examples"><div><h3>Python</h3><pre><code>"  раз   два  ".split()
-# ["раз", "два"]
-"a,,b".split(",")
-# ["a", "", "b"]</code></pre></div>
-<div><h3>JavaScript</h3><pre><code>"  раз   два  ".trim().split(/\s+/)
-// ["раз", "два"]
-"a,,b".split(",")
-// ["a", "", "b"]</code></pre></div></div>
+<div class="examples"><div><h3>Python</h3><pre class="python"><code><span class="line"><span style="color:#032F62">"  раз   два  "</span><span style="color:#24292E">.split()</span></span>
+<span class="line"><span style="color:#6A737D"># ["раз", "два"]</span></span>
+<span class="line"><span style="color:#032F62">"a,,b"</span><span style="color:#24292E">.split(</span><span style="color:#032F62">","</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#6A737D"># ["a", "", "b"]</span></span></code></pre></div>
+<div><h3>JavaScript</h3><pre class="javascript"><code><span class="line"><span style="color:#032F62">"  раз   два  "</span><span style="color:#24292E">.</span><span style="color:#6F42C1">trim</span><span style="color:#24292E">().</span><span style="color:#6F42C1">split</span><span style="color:#24292E">(</span><span style="color:#032F62">/</span><span style="color:#005CC5">\s</span><span style="color:#D73A49">+</span><span style="color:#032F62">/</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#6A737D">// ["раз", "два"]</span></span>
+<span class="line"><span style="color:#032F62">"a,,b"</span><span style="color:#24292E">.</span><span style="color:#6F42C1">split</span><span style="color:#24292E">(</span><span style="color:#032F62">","</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#6A737D">// ["a", "", "b"]</span></span></code></pre></div></div>
 <p>Для порожнього або лише пробільного тексту JavaScript вираз вище дає <code>[""]</code>. Щоб отримати порожній список слів, перевірте результат <code>trim()</code> перед розбиттям.</p>
-<pre><code>const trimmed = text.trim();
-const words = trimmed ? trimmed.split(/\s+/) : [];</code></pre>
+<pre class="javascript"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> trimmed</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> text.</span><span style="color:#6F42C1">trim</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> words</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> trimmed </span><span style="color:#D73A49">?</span><span style="color:#24292E"> trimmed.</span><span style="color:#6F42C1">split</span><span style="color:#24292E">(</span><span style="color:#032F62">/</span><span style="color:#005CC5">\s</span><span style="color:#D73A49">+</span><span style="color:#032F62">/</span><span style="color:#24292E">) </span><span style="color:#D73A49">:</span><span style="color:#24292E"> [];</span></span></code></pre>
 </section>
 <section id="join"><h2>2. Об’єднання · join</h2>
-<div class="examples"><div><h3>Python</h3><pre><code>" ".join(["раз", "два"])
-# "раз два"
-" ".join([])
-# ""</code></pre></div>
-<div><h3>JavaScript</h3><pre><code>["раз", "два"].join(" ")
-// "раз два"
-[].join(" ")
-// ""</code></pre></div></div>
+<div class="examples"><div><h3>Python</h3><pre class="python"><code><span class="line"><span style="color:#032F62">" "</span><span style="color:#24292E">.join([</span><span style="color:#032F62">"раз"</span><span style="color:#24292E">, </span><span style="color:#032F62">"два"</span><span style="color:#24292E">])</span></span>
+<span class="line"><span style="color:#6A737D"># "раз два"</span></span>
+<span class="line"><span style="color:#032F62">" "</span><span style="color:#24292E">.join([])</span></span>
+<span class="line"><span style="color:#6A737D"># ""</span></span></code></pre></div>
+<div><h3>JavaScript</h3><pre class="javascript"><code><span class="line"><span style="color:#24292E">[</span><span style="color:#032F62">"раз"</span><span style="color:#24292E">, </span><span style="color:#032F62">"два"</span><span style="color:#24292E">].</span><span style="color:#6F42C1">join</span><span style="color:#24292E">(</span><span style="color:#032F62">" "</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#6A737D">// "раз два"</span></span>
+<span class="line"><span style="color:#24292E">[].</span><span style="color:#6F42C1">join</span><span style="color:#24292E">(</span><span style="color:#032F62">" "</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#6A737D">// ""</span></span></code></pre></div></div>
 <p>Роздільник вставляється між елементами. У Python роздільник стоїть перед <code>.join()</code>, у JavaScript метод викликається на масиві. Без аргументу JavaScript використовує кому.</p>
 </section>
+<section id="custom"><h2>Власна реалізація split і join</h2>
+<p>Для навчання візьмемо явний непорожній роздільник. Проходимо текст зліва направо й зберігаємо початок наступної частини. Сусідні роздільники дають порожні частини. Режим Python <code>split()</code> без аргументу має інші правила для пробілів.</p>
+<div class="examples"><div><h3>Python</h3><pre class="python"><code><span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> split_by</span><span style="color:#24292E">(text, sep):</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#D73A49"> not</span><span style="color:#24292E"> sep:</span></span>
+<span class="line"><span style="color:#D73A49">        raise</span><span style="color:#005CC5"> ValueError</span><span style="color:#24292E">(</span><span style="color:#032F62">"empty separator"</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#24292E">    parts </span><span style="color:#D73A49">=</span><span style="color:#24292E"> []</span></span>
+<span class="line"><span style="color:#24292E">    start </span><span style="color:#D73A49">=</span><span style="color:#24292E"> i </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span></span>
+<span class="line"><span style="color:#D73A49">    while</span><span style="color:#24292E"> i </span><span style="color:#D73A49">&#x3C;</span><span style="color:#005CC5"> len</span><span style="color:#24292E">(text):</span></span>
+<span class="line"><span style="color:#D73A49">        if</span><span style="color:#24292E"> text.startswith(sep, i):</span></span>
+<span class="line"><span style="color:#24292E">            parts.append(text[start:i])</span></span>
+<span class="line"><span style="color:#24292E">            i </span><span style="color:#D73A49">+=</span><span style="color:#005CC5"> len</span><span style="color:#24292E">(sep)</span></span>
+<span class="line"><span style="color:#24292E">            start </span><span style="color:#D73A49">=</span><span style="color:#24292E"> i</span></span>
+<span class="line"><span style="color:#D73A49">        else</span><span style="color:#24292E">:</span></span>
+<span class="line"><span style="color:#24292E">            i </span><span style="color:#D73A49">+=</span><span style="color:#005CC5"> 1</span></span>
+<span class="line"><span style="color:#24292E">    parts.append(text[start:])</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> parts</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">split_by(</span><span style="color:#032F62">"a,,b"</span><span style="color:#24292E">, </span><span style="color:#032F62">","</span><span style="color:#24292E">)  </span><span style="color:#6A737D"># ["a", "", "b"]</span></span></code></pre></div>
+<div><h3>JavaScript</h3><pre class="javascript"><code><span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> splitBy</span><span style="color:#24292E">(</span><span style="color:#E36209">text</span><span style="color:#24292E">, </span><span style="color:#E36209">sep</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">  if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">sep) </span><span style="color:#D73A49">throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> RangeError</span><span style="color:#24292E">(</span><span style="color:#032F62">"empty separator"</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> parts</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [];</span></span>
+<span class="line"><span style="color:#D73A49">  let</span><span style="color:#24292E"> start </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">, i </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  while</span><span style="color:#24292E"> (i </span><span style="color:#D73A49">&#x3C;</span><span style="color:#24292E"> text.</span><span style="color:#005CC5">length</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (text.</span><span style="color:#6F42C1">startsWith</span><span style="color:#24292E">(sep, i)) {</span></span>
+<span class="line"><span style="color:#24292E">      parts.</span><span style="color:#6F42C1">push</span><span style="color:#24292E">(text.</span><span style="color:#6F42C1">slice</span><span style="color:#24292E">(start, i));</span></span>
+<span class="line"><span style="color:#24292E">      i </span><span style="color:#D73A49">+=</span><span style="color:#24292E"> sep.</span><span style="color:#005CC5">length</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">      start </span><span style="color:#D73A49">=</span><span style="color:#24292E"> i;</span></span>
+<span class="line"><span style="color:#24292E">    } </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">      i</span><span style="color:#D73A49">++</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">    }</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#24292E">  parts.</span><span style="color:#6F42C1">push</span><span style="color:#24292E">(text.</span><span style="color:#6F42C1">slice</span><span style="color:#24292E">(start));</span></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> parts;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">splitBy</span><span style="color:#24292E">(</span><span style="color:#032F62">"a,,b"</span><span style="color:#24292E">, </span><span style="color:#032F62">","</span><span style="color:#24292E">); </span><span style="color:#6A737D">// ["a", "", "b"]</span></span></code></pre></div></div>
+<p>Під час збирання вставляємо роздільник перед кожною частиною, крім першої. У Python використаємо буфер <code>StringIO</code>. У JavaScript покажемо просте додавання рядків.</p>
+<div class="examples"><div><h3>Python</h3><pre class="python"><code><span class="line"><span style="color:#D73A49">from</span><span style="color:#24292E"> io </span><span style="color:#D73A49">import</span><span style="color:#24292E"> StringIO</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> join_with</span><span style="color:#24292E">(parts, sep):</span></span>
+<span class="line"><span style="color:#24292E">    out </span><span style="color:#D73A49">=</span><span style="color:#24292E"> StringIO()</span></span>
+<span class="line"><span style="color:#24292E">    first </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> True</span></span>
+<span class="line"><span style="color:#D73A49">    for</span><span style="color:#24292E"> part </span><span style="color:#D73A49">in</span><span style="color:#24292E"> parts:</span></span>
+<span class="line"><span style="color:#D73A49">        if</span><span style="color:#D73A49"> not</span><span style="color:#24292E"> first:</span></span>
+<span class="line"><span style="color:#24292E">            out.write(sep)</span></span>
+<span class="line"><span style="color:#24292E">        out.write(part)</span></span>
+<span class="line"><span style="color:#24292E">        first </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> False</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> out.getvalue()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">join_with([</span><span style="color:#032F62">"a"</span><span style="color:#24292E">, </span><span style="color:#032F62">""</span><span style="color:#24292E">, </span><span style="color:#032F62">"b"</span><span style="color:#24292E">], </span><span style="color:#032F62">","</span><span style="color:#24292E">)  </span><span style="color:#6A737D"># "a,,b"</span></span></code></pre></div>
+<div><h3>JavaScript</h3><pre class="javascript"><code><span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> joinWith</span><span style="color:#24292E">(</span><span style="color:#E36209">parts</span><span style="color:#24292E">, </span><span style="color:#E36209">sep</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">  let</span><span style="color:#24292E"> out </span><span style="color:#D73A49">=</span><span style="color:#032F62"> ""</span><span style="color:#24292E">, first </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> true</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">const</span><span style="color:#005CC5"> part</span><span style="color:#D73A49"> of</span><span style="color:#24292E"> parts) {</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">first) out </span><span style="color:#D73A49">+=</span><span style="color:#24292E"> sep;</span></span>
+<span class="line"><span style="color:#24292E">    out </span><span style="color:#D73A49">+=</span><span style="color:#24292E"> part;</span></span>
+<span class="line"><span style="color:#24292E">    first </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> false</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> out;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">joinWith</span><span style="color:#24292E">([</span><span style="color:#032F62">"a"</span><span style="color:#24292E">, </span><span style="color:#032F62">""</span><span style="color:#24292E">, </span><span style="color:#032F62">"b"</span><span style="color:#24292E">], </span><span style="color:#032F62">","</span><span style="color:#24292E">); </span><span style="color:#6A737D">// "a,,b"</span></span></code></pre></div></div>
+<h3>Звідки береться m</h3>
+<p>Нехай m — довжина тексту, d — довжина роздільника. Індекс рухається вперед, а кожна перевірка початку може переглянути до d символів. Для фіксованого короткого роздільника маємо O(m), загальна верхня оцінка цього простого пошуку — O(md). Частини разом містять не більше m символів.</p>
+<p>Для join позначимо довжину результату L. Буферне збирання потребує O(L + k) роботи для k частин у звичайній моделі вартості запису. Повторне <code>+=</code> може багаторазово копіювати накопичений рядок і мати квадратичну вартість. Реалізація рушія може оптимізувати ці операції. Для оцінки перевіряйте припущення про буфер і копіювання.</p>
+<h3>Коли це може знадобитися</h3>
+<ul>
+  <li>На співбесіді пояснити обхід, індекси, межі та вартість копіювання.</li>
+  <li>Розібрати правила формату, наприклад екрановані роздільники або лапки. Для CSV краще почати з готового парсера.</li>
+  <li>Обробляти потік частинами, обмежувати пам’ять або додавати позиції частин у початковому тексті.</li>
+  <li>Уточнити контракт для конкретного формату, наприклад зберігати порожні поля, обмежувати кількість частин або повідомляти позицію помилки.</li>
+  <li>Перевірити швидкодію на реальних довжинах і роздільниках, якщо профілювання показало вузьке місце.</li>
+  <li>Переглянути чужий код на граничних випадках, витратах пам’яті та обробці недовіреного вводу.</li>
+  <li>Перевірити наявну реалізацію на порожньому вводі, Unicode та довгих рядках, коли важлива передбачувана поведінка.</li>
+</ul>
+<p>У звичайному коді починай зі стандартних методів. Власна реалізація потребує тестів і підтримки.</p>
+</section>
 <section id="case"><h2>3. Регістр</h2>
-<div class="examples"><div><h3>Python</h3><pre><code>"Привіт".upper()  # "ПРИВІТ"
-"Привіт".lower()  # "привіт"
-"Straße".casefold()  # "strasse"</code></pre></div>
-<div><h3>JavaScript</h3><pre><code>"Привіт".toUpperCase() // "ПРИВІТ"
-"Привіт".toLowerCase() // "привіт"</code></pre></div></div>
+<div class="examples"><div><h3>Python</h3><pre class="python"><code><span class="line"><span style="color:#032F62">"Привіт"</span><span style="color:#24292E">.upper()  </span><span style="color:#6A737D"># "ПРИВІТ"</span></span>
+<span class="line"><span style="color:#032F62">"Привіт"</span><span style="color:#24292E">.lower()  </span><span style="color:#6A737D"># "привіт"</span></span>
+<span class="line"><span style="color:#032F62">"Straße"</span><span style="color:#24292E">.casefold()  </span><span style="color:#6A737D"># "strasse"</span></span></code></pre></div>
+<div><h3>JavaScript</h3><pre class="javascript"><code><span class="line"><span style="color:#032F62">"Привіт"</span><span style="color:#24292E">.</span><span style="color:#6F42C1">toUpperCase</span><span style="color:#24292E">() </span><span style="color:#6A737D">// "ПРИВІТ"</span></span>
+<span class="line"><span style="color:#032F62">"Привіт"</span><span style="color:#24292E">.</span><span style="color:#6F42C1">toLowerCase</span><span style="color:#24292E">() </span><span style="color:#6A737D">// "привіт"</span></span></code></pre></div></div>
 <p><code>casefold()</code> у Python призначений для порівняння без урахування регістру й може змінювати текст сильніше за <code>lower()</code>. У JavaScript немає прямого вбудованого аналога <code>casefold()</code>. Для простих порівнянь можна застосувати <code>toLowerCase()</code> до обох рядків.</p>
 <p>Ці методи повертають новий рядок. Щоб зберегти результат, присвойте його змінній.</p>
 </section>
 <section id="representation"><h2>4. Як показати значення · repr і JSON.stringify</h2>
 <p>Щоб побачити межі рядка, табуляцію чи перенос рядка, корисно вивести його представлення. У занятті 09 це допомагає перевіряти вхідні дані.</p>
-<div class="examples"><div><h3>Python</h3><pre><code>text = "a\tb\n"
-print(text)
-print(repr(text))
-# 'a\tb\n'</code></pre></div>
-<div><h3>JavaScript</h3><pre><code>const text = "a\tb\n";
-console.log(text);
-console.log(JSON.stringify(text));
-// "a\tb\n"</code></pre></div></div>
+<div class="examples"><div><h3>Python</h3><pre class="python"><code><span class="line"><span style="color:#24292E">text </span><span style="color:#D73A49">=</span><span style="color:#032F62"> "a</span><span style="color:#005CC5">\t</span><span style="color:#032F62">b</span><span style="color:#005CC5">\n</span><span style="color:#032F62">"</span></span>
+<span class="line"><span style="color:#005CC5">print</span><span style="color:#24292E">(text)</span></span>
+<span class="line"><span style="color:#005CC5">print</span><span style="color:#24292E">(</span><span style="color:#005CC5">repr</span><span style="color:#24292E">(text))</span></span>
+<span class="line"><span style="color:#6A737D"># 'a\tb\n'</span></span></code></pre></div>
+<div><h3>JavaScript</h3><pre class="javascript"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> text</span><span style="color:#D73A49"> =</span><span style="color:#032F62"> "a</span><span style="color:#005CC5">\t</span><span style="color:#032F62">b</span><span style="color:#005CC5">\n</span><span style="color:#032F62">"</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(text);</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#005CC5">JSON</span><span style="color:#24292E">.</span><span style="color:#6F42C1">stringify</span><span style="color:#24292E">(text));</span></span>
+<span class="line"><span style="color:#6A737D">// "a\tb\n"</span></span></code></pre></div></div>
 <p><code>repr()</code> повертає рядок із представленням об’єкта для розробника. Для рядків воно зазвичай містить лапки й екрановані символи. Для інших об’єктів вигляд залежить від їхнього типу.</p>
 <p><code>JSON.stringify()</code> перетворює значення на текст у форматі JSON. Для рядка додає подвійні лапки й екранує спеціальні символи. Для об’єктів і масивів теж створює JSON, якщо значення можна серіалізувати. Наприклад, циклічне посилання спричиняє помилку.</p>
 <p>Обидва виклики залишають початковий рядок без змін. Для звичайного показу тексту достатньо <code>print(text)</code> або <code>console.log(text)</code>.</p>
@@ -69,4 +146,5 @@ console.log(JSON.stringify(text));
 <p><a href="index.html#lesson-09">Заняття 09</a> · <a href="cheatsheet.html">Шпаргалка з циклів</a></p>
 </section>
 <footer>A269 / Шпаргалка з рядків / Альфа</footer>
-</main></body></html>
+</main><script src="code-snippets.js"></script>
+</body></html>

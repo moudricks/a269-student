@@ -25,7 +25,8 @@ pre{margin:0;padding:12px 16px;overflow-x:auto;font:15px/1.5 Consolas,monospace;
 .pair .snip{margin:12px 0}
 @media(max-width:750px){.pair{grid-template-columns:1fr}}
 blockquote{margin:24px 0;padding:14px 20px;background:#fbeee8;border-left:5px solid #a63e1c;border-radius:6px}blockquote p{margin:6px 0}
-</style></head><body><main><nav><a href="index.html">Усі заняття</a><a href="cheatsheet.html">Шпаргалка</a><a href="https://onecompiler.com/javascript">Онлайн-компілятор JavaScript</a><a href="https://onlinegdb.pro/">Онлайн-дебагер</a></nav><p class="eyebrow">A269 / Для учнів / альфа</p>
+</style><link rel="stylesheet" href="code-snippets.css">
+</head><body><main><nav><a href="index.html">Усі заняття</a><a href="cheatsheet.html">Шпаргалка</a><a href="https://onecompiler.com/javascript">Онлайн-компілятор JavaScript</a><a href="https://onlinegdb.pro/">Онлайн-дебагер</a></nav><p class="eyebrow">A269 / Для учнів / альфа</p>
 <h1 id="бенчмарк-javascript">Бенчмарк: JavaScript</h1>
 <blockquote>
 <p><strong>Альфа-версія.</strong> Пробна версія, може змінитися.</p>
@@ -44,84 +45,84 @@ blockquote{margin:24px 0;padding:14px 20px;background:#fbeee8;border-left:5px so
 або <a href="https://onlinegdb.pro/">онлайн-дебагера</a>. Функцію
 <code>bench</code> не змінюйте; заповніть три функції з <code>TODO</code>.
 Код для A і B додайте окремим фрагментом у кроці 3.</p>
-<pre class="javascript"><code>/* Каркас бенчмарку до практики на слайді 7 (заняття 06).
-   Тут уже є заміри, підрахунок операцій, перевірка відповідей і приклад
-   до завдання 1. Допишіть лише три функції, позначені TODO.
-   Дані й запуски режимів A та B — окремим фрагментом у кроці 3. */
-function directSum(values, left, right) {
-  // TODO: сума values[left], ..., values[right - 1] циклом
-}
-
-function prefixSums(values) {
-  // TODO: sums[0] = 0, а sums[k] = сума перших k чисел
-}
-
-function rangeSum(sums, left, right) {
-  // TODO: сума від left до right через готові sums
-}
-
-function bench(label, values, queries) {
-  const directOperations = queries.reduce((total, [left, right]) =&gt; total + right - left, 0);
-  const prefixOperations = values.length + queries.length;
-  let start = performance.now();
-  let directChecksum = 0;
-  for (const [left, right] of queries) directChecksum += directSum(values, left, right);
-  const tDirect = performance.now() - start;
-
-  start = performance.now();
-  const sums = prefixSums(values);
-  let prefixChecksum = 0;
-  for (const [left, right] of queries) prefixChecksum += rangeSum(sums, left, right);
-  const tPrefix = performance.now() - start;
-
-  if (directChecksum !== prefixChecksum) throw new Error(&quot;Результати не збігаються&quot;);
-  for (const [left, right] of queries) {
-    if (directSum(values, left, right) !== rangeSum(sums, left, right)) {
-      throw new Error(&quot;Одна з відповідей не збігається&quot;);
-    }
-  }
-  console.log();
-  console.log(`${label}: кількість дій, час виконання, збіг відповідей`);
-  console.log(`прямо — ${directOperations} додавань;`);
-  console.log(`таблиця — ${values.length} додавань під час підготовки`);
-  console.log(`          + по 1 відніманню на запит; разом ${prefixOperations}`);
-  console.log(`  час: прямо ${(tDirect / 1000).toFixed(4)} с, з таблицею ${(tPrefix / 1000).toFixed(4)} с;`);
-  console.log(` усі відповіді збігаються`);
-}
-
-// Завдання 1: перевірка на трьох числах
-const values = [4, 0, 2];
-const sums = prefixSums(values);
-console.log(sums);                   // очікується [ 0, 4, 4, 6 ]
-for (const [left, right] of [[0, 3], [1, 3], [1, 1]]) {
-  console.log(rangeSum(sums, left, right), directSum(values, left, right));
-}
-// очікуються пари: 6 6, 2 2, 0 0
-
-</code></pre>
+<pre class="javascript"><code><span class="line"><span style="color:#6A737D">/* Каркас бенчмарку до практики на слайді 7 (заняття 06).</span></span>
+<span class="line"><span style="color:#6A737D">   Тут уже є заміри, підрахунок операцій, перевірка відповідей і приклад</span></span>
+<span class="line"><span style="color:#6A737D">   до завдання 1. Допишіть лише три функції, позначені TODO.</span></span>
+<span class="line"><span style="color:#6A737D">   Дані й запуски режимів A та B — окремим фрагментом у кроці 3. */</span></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> directSum</span><span style="color:#24292E">(</span><span style="color:#E36209">values</span><span style="color:#24292E">, </span><span style="color:#E36209">left</span><span style="color:#24292E">, </span><span style="color:#E36209">right</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#6A737D">  // TODO: сума values[left], ..., values[right - 1] циклом</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> prefixSums</span><span style="color:#24292E">(</span><span style="color:#E36209">values</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#6A737D">  // TODO: sums[0] = 0, а sums[k] = сума перших k чисел</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> rangeSum</span><span style="color:#24292E">(</span><span style="color:#E36209">sums</span><span style="color:#24292E">, </span><span style="color:#E36209">left</span><span style="color:#24292E">, </span><span style="color:#E36209">right</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#6A737D">  // TODO: сума від left до right через готові sums</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> bench</span><span style="color:#24292E">(</span><span style="color:#E36209">label</span><span style="color:#24292E">, </span><span style="color:#E36209">values</span><span style="color:#24292E">, </span><span style="color:#E36209">queries</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> directOperations</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> queries.</span><span style="color:#6F42C1">reduce</span><span style="color:#24292E">((</span><span style="color:#E36209">total</span><span style="color:#24292E">, [</span><span style="color:#E36209">left</span><span style="color:#24292E">, </span><span style="color:#E36209">right</span><span style="color:#24292E">]) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> total </span><span style="color:#D73A49">+</span><span style="color:#24292E"> right </span><span style="color:#D73A49">-</span><span style="color:#24292E"> left, </span><span style="color:#005CC5">0</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> prefixOperations</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> values.</span><span style="color:#005CC5">length</span><span style="color:#D73A49"> +</span><span style="color:#24292E"> queries.</span><span style="color:#005CC5">length</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  let</span><span style="color:#24292E"> start </span><span style="color:#D73A49">=</span><span style="color:#24292E"> performance.</span><span style="color:#6F42C1">now</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#D73A49">  let</span><span style="color:#24292E"> directChecksum </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">left</span><span style="color:#24292E">, </span><span style="color:#005CC5">right</span><span style="color:#24292E">] </span><span style="color:#D73A49">of</span><span style="color:#24292E"> queries) directChecksum </span><span style="color:#D73A49">+=</span><span style="color:#6F42C1"> directSum</span><span style="color:#24292E">(values, left, right);</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> tDirect</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> performance.</span><span style="color:#6F42C1">now</span><span style="color:#24292E">() </span><span style="color:#D73A49">-</span><span style="color:#24292E"> start;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">  start </span><span style="color:#D73A49">=</span><span style="color:#24292E"> performance.</span><span style="color:#6F42C1">now</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> sums</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> prefixSums</span><span style="color:#24292E">(values);</span></span>
+<span class="line"><span style="color:#D73A49">  let</span><span style="color:#24292E"> prefixChecksum </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">left</span><span style="color:#24292E">, </span><span style="color:#005CC5">right</span><span style="color:#24292E">] </span><span style="color:#D73A49">of</span><span style="color:#24292E"> queries) prefixChecksum </span><span style="color:#D73A49">+=</span><span style="color:#6F42C1"> rangeSum</span><span style="color:#24292E">(sums, left, right);</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> tPrefix</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> performance.</span><span style="color:#6F42C1">now</span><span style="color:#24292E">() </span><span style="color:#D73A49">-</span><span style="color:#24292E"> start;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">  if</span><span style="color:#24292E"> (directChecksum </span><span style="color:#D73A49">!==</span><span style="color:#24292E"> prefixChecksum) </span><span style="color:#D73A49">throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Error</span><span style="color:#24292E">(</span><span style="color:#032F62">"Результати не збігаються"</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">  for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">left</span><span style="color:#24292E">, </span><span style="color:#005CC5">right</span><span style="color:#24292E">] </span><span style="color:#D73A49">of</span><span style="color:#24292E"> queries) {</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (</span><span style="color:#6F42C1">directSum</span><span style="color:#24292E">(values, left, right) </span><span style="color:#D73A49">!==</span><span style="color:#6F42C1"> rangeSum</span><span style="color:#24292E">(sums, left, right)) {</span></span>
+<span class="line"><span style="color:#D73A49">      throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Error</span><span style="color:#24292E">(</span><span style="color:#032F62">"Одна з відповідей не збігається"</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">    }</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#032F62">`${</span><span style="color:#24292E">label</span><span style="color:#032F62">}: кількість дій, час виконання, збіг відповідей`</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#032F62">`прямо — ${</span><span style="color:#24292E">directOperations</span><span style="color:#032F62">} додавань;`</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#032F62">`таблиця — ${</span><span style="color:#24292E">values</span><span style="color:#032F62">.</span><span style="color:#005CC5">length</span><span style="color:#032F62">} додавань під час підготовки`</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#032F62">`          + по 1 відніманню на запит; разом ${</span><span style="color:#24292E">prefixOperations</span><span style="color:#032F62">}`</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#032F62">`  час: прямо ${</span><span style="color:#032F62">(</span><span style="color:#24292E">tDirect</span><span style="color:#D73A49"> /</span><span style="color:#005CC5"> 1000</span><span style="color:#032F62">).</span><span style="color:#6F42C1">toFixed</span><span style="color:#032F62">(</span><span style="color:#005CC5">4</span><span style="color:#032F62">)</span><span style="color:#032F62">} с, з таблицею ${</span><span style="color:#032F62">(</span><span style="color:#24292E">tPrefix</span><span style="color:#D73A49"> /</span><span style="color:#005CC5"> 1000</span><span style="color:#032F62">).</span><span style="color:#6F42C1">toFixed</span><span style="color:#032F62">(</span><span style="color:#005CC5">4</span><span style="color:#032F62">)</span><span style="color:#032F62">} с;`</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#032F62">` усі відповіді збігаються`</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Завдання 1: перевірка на трьох числах</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> values</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span><span style="color:#005CC5">4</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">2</span><span style="color:#24292E">];</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> sums</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> prefixSums</span><span style="color:#24292E">(values);</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(sums);                   </span><span style="color:#6A737D">// очікується [ 0, 4, 4, 6 ]</span></span>
+<span class="line"><span style="color:#D73A49">for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">left</span><span style="color:#24292E">, </span><span style="color:#005CC5">right</span><span style="color:#24292E">] </span><span style="color:#D73A49">of</span><span style="color:#24292E"> [[</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">3</span><span style="color:#24292E">], [</span><span style="color:#005CC5">1</span><span style="color:#24292E">, </span><span style="color:#005CC5">3</span><span style="color:#24292E">], [</span><span style="color:#005CC5">1</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">]]) {</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#6F42C1">rangeSum</span><span style="color:#24292E">(sums, left, right), </span><span style="color:#6F42C1">directSum</span><span style="color:#24292E">(values, left, right));</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"><span style="color:#6A737D">// очікуються пари: 6 6, 2 2, 0 0</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
 <h2 id="крок-3.-завдання-2-запустіть-режими-a-b">Крок 3. Завдання 2: запустіть режими A і B</h2>
 <p>Спершу допишіть і запустіть функції з кроку 2. Потім окремо додайте
 цей блок після каркаса. Обидва режими
 використовують той самий список; A має один повний запит, B — 10 000
 запитів довжиною 500–1000.</p>
-<pre class="javascript"><code>// Крок 3: Завдання 2 — режими A і B
-const n = 1000; // змініть для перевірки іншого розміру входу зі слайда 11
-const q = 10_000;
-const minLength = Math.floor(n / 2);  // 500 для n = 1000
-const maxLength = 1000;
-const lowerLength = Math.min(minLength, maxLength);
-const upperLength = Math.min(Math.max(minLength, maxLength), n);
-const benchmarkValues = Array.from({ length: n }, () =&gt; Math.floor(Math.random() * 10));
-const queriesA = [[0, n]];
-const queriesB = [];
-for (let k = 0; k &lt; q; k++) {
-  const length = lowerLength + (k % (upperLength - lowerLength + 1));
-  const left = k % (n - length + 1);
-  queriesB.push([left, left + length]);
-}
-
-bench(&quot;A&quot;, benchmarkValues, queriesA);
-bench(&quot;B&quot;, benchmarkValues, queriesB)</code></pre>
+<pre class="javascript"><code><span class="line"><span style="color:#6A737D">// Крок 3: Завдання 2 — режими A і B</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> n</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> 1000</span><span style="color:#24292E">; </span><span style="color:#6A737D">// змініть для перевірки іншого розміру входу зі слайда 11</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> q</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> 10_000</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> minLength</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> Math.</span><span style="color:#6F42C1">floor</span><span style="color:#24292E">(n </span><span style="color:#D73A49">/</span><span style="color:#005CC5"> 2</span><span style="color:#24292E">);  </span><span style="color:#6A737D">// 500 для n = 1000</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> maxLength</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> 1000</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> lowerLength</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> Math.</span><span style="color:#6F42C1">min</span><span style="color:#24292E">(minLength, maxLength);</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> upperLength</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> Math.</span><span style="color:#6F42C1">min</span><span style="color:#24292E">(Math.</span><span style="color:#6F42C1">max</span><span style="color:#24292E">(minLength, maxLength), n);</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> benchmarkValues</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> Array.</span><span style="color:#6F42C1">from</span><span style="color:#24292E">({ length: n }, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> Math.</span><span style="color:#6F42C1">floor</span><span style="color:#24292E">(Math.</span><span style="color:#6F42C1">random</span><span style="color:#24292E">() </span><span style="color:#D73A49">*</span><span style="color:#005CC5"> 10</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> queriesA</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [[</span><span style="color:#005CC5">0</span><span style="color:#24292E">, n]];</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> queriesB</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [];</span></span>
+<span class="line"><span style="color:#D73A49">for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">let</span><span style="color:#24292E"> k </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">; k </span><span style="color:#D73A49">&#x3C;</span><span style="color:#24292E"> q; k</span><span style="color:#D73A49">++</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> length</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> lowerLength </span><span style="color:#D73A49">+</span><span style="color:#24292E"> (k </span><span style="color:#D73A49">%</span><span style="color:#24292E"> (upperLength </span><span style="color:#D73A49">-</span><span style="color:#24292E"> lowerLength </span><span style="color:#D73A49">+</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> left</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> k </span><span style="color:#D73A49">%</span><span style="color:#24292E"> (n </span><span style="color:#D73A49">-</span><span style="color:#24292E"> length </span><span style="color:#D73A49">+</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">  queriesB.</span><span style="color:#6F42C1">push</span><span style="color:#24292E">([left, left </span><span style="color:#D73A49">+</span><span style="color:#24292E"> length]);</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">bench</span><span style="color:#24292E">(</span><span style="color:#032F62">"A"</span><span style="color:#24292E">, benchmarkValues, queriesA);</span></span>
+<span class="line"><span style="color:#6F42C1">bench</span><span style="color:#24292E">(</span><span style="color:#032F62">"B"</span><span style="color:#24292E">, benchmarkValues, queriesB)</span></span></code></pre>
 <p>За <code>n = 1000</code> у B довжина запиту змінюється від 500 до 1000;
 кількість запитів задає <code>q</code>. Для слайда 11 змінюйте <code>n</code>:
 межі B — це <code>Math.floor(n / 2)</code> і <code>1000</code>, впорядковані так, щоб
@@ -135,53 +136,26 @@ JavaScript. Час залежить від комп’ютера; кількіс
 <p>Звірте з ними власний код, знайдіть помилку або скопіюйте функцію
 для подальшого читання й розбору.</p>
 <h3 id="відповідь-directsum">Відповідь: <code>directSum</code></h3>
-<pre class="javascript"><code>function directSum(values, left, right) {
-  let total = 0;
-  for (let i = left; i &lt; right; i++) {
-    total += values[i];
-  }
-  return total;
-}</code></pre>
+<pre class="javascript"><code><span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> directSum</span><span style="color:#24292E">(</span><span style="color:#E36209">values</span><span style="color:#24292E">, </span><span style="color:#E36209">left</span><span style="color:#24292E">, </span><span style="color:#E36209">right</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">  let</span><span style="color:#24292E"> total </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">let</span><span style="color:#24292E"> i </span><span style="color:#D73A49">=</span><span style="color:#24292E"> left; i </span><span style="color:#D73A49">&#x3C;</span><span style="color:#24292E"> right; i</span><span style="color:#D73A49">++</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#24292E">    total </span><span style="color:#D73A49">+=</span><span style="color:#24292E"> values[i];</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> total;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre>
 <h3 id="відповідь-prefixsums">Відповідь: <code>prefixSums</code></h3>
-<pre class="javascript"><code>function prefixSums(values) {
-  const sums = [0];
-  for (const x of values) {
-    sums.push(sums[sums.length - 1] + x);
-  }
-  return sums;
-}</code></pre>
+<pre class="javascript"><code><span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> prefixSums</span><span style="color:#24292E">(</span><span style="color:#E36209">values</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> sums</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span><span style="color:#005CC5">0</span><span style="color:#24292E">];</span></span>
+<span class="line"><span style="color:#D73A49">  for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">const</span><span style="color:#005CC5"> x</span><span style="color:#D73A49"> of</span><span style="color:#24292E"> values) {</span></span>
+<span class="line"><span style="color:#24292E">    sums.</span><span style="color:#6F42C1">push</span><span style="color:#24292E">(sums[sums.</span><span style="color:#005CC5">length</span><span style="color:#D73A49"> -</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">] </span><span style="color:#D73A49">+</span><span style="color:#24292E"> x);</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> sums;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre>
 <h3 id="відповідь-rangesum">Відповідь: <code>rangeSum</code></h3>
-<pre class="javascript"><code>function rangeSum(sums, left, right) {
-  return sums[right] - sums[left];
-}</code></pre>
+<pre class="javascript"><code><span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> rangeSum</span><span style="color:#24292E">(</span><span style="color:#E36209">sums</span><span style="color:#24292E">, </span><span style="color:#E36209">left</span><span style="color:#24292E">, </span><span style="color:#E36209">right</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> sums[right] </span><span style="color:#D73A49">-</span><span style="color:#24292E"> sums[left];</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre>
 
-</main><script>
-document.querySelectorAll('main pre').forEach(function (pre) {
-  var names = {python: 'Python', javascript: 'JavaScript'};
-  var wrap = document.createElement('div');
-  wrap.className = 'snip';
-  pre.parentNode.insertBefore(wrap, pre);
-  var bar = document.createElement('div');
-  bar.className = 'bar';
-  var label = document.createElement('span');
-  label.textContent = names[pre.className] || 'Текст';
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.textContent = 'Копіювати';
-  bar.appendChild(label);
-  bar.appendChild(btn);
-  wrap.appendChild(bar);
-  wrap.appendChild(pre);
-  btn.addEventListener('click', function () {
-    var text = pre.innerText;
-    var done = function () { btn.textContent = 'Скопійовано'; setTimeout(function () { btn.textContent = 'Копіювати'; }, 1500); };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done);
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); ta.remove(); done();
-    }
-  });
-});
-</script></body></html>
+</main>
+<script src="code-snippets.js"></script>
+</body></html>

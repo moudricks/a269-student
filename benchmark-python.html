@@ -25,7 +25,8 @@ pre{margin:0;padding:12px 16px;overflow-x:auto;font:15px/1.5 Consolas,monospace;
 .pair .snip{margin:12px 0}
 @media(max-width:750px){.pair{grid-template-columns:1fr}}
 blockquote{margin:24px 0;padding:14px 20px;background:#fbeee8;border-left:5px solid #a63e1c;border-radius:6px}blockquote p{margin:6px 0}
-</style></head><body><main><nav><a href="index.html">Усі заняття</a><a href="cheatsheet.html">Шпаргалка</a><a href="https://onecompiler.com/python">Онлайн-компілятор Python</a><a href="https://onlinegdb.pro/">Онлайн-дебагер</a></nav><p class="eyebrow">A269 / Для учнів / альфа</p>
+</style><link rel="stylesheet" href="code-snippets.css">
+</head><body><main><nav><a href="index.html">Усі заняття</a><a href="cheatsheet.html">Шпаргалка</a><a href="https://onecompiler.com/python">Онлайн-компілятор Python</a><a href="https://onlinegdb.pro/">Онлайн-дебагер</a></nav><p class="eyebrow">A269 / Для учнів / альфа</p>
 <h1 id="бенчмарк-python">Бенчмарк: Python</h1>
 <blockquote>
 <p><strong>Альфа-версія.</strong> Пробна версія, може змінитися.</p>
@@ -44,84 +45,84 @@ blockquote{margin:24px 0;padding:14px 20px;background:#fbeee8;border-left:5px so
 або <a href="https://onlinegdb.pro/">онлайн-дебагера</a>. Функцію
 <code>bench</code> не змінюйте; заповніть три функції з <code>TODO</code>.
 Код для A і B додайте окремим фрагментом у кроці 3.</p>
-<pre class="python"><code>"""Каркас бенчмарку до практики на слайді 7 (заняття 06).
-
-Тут уже є заміри, підрахунок операцій, перевірка відповідей і приклад
-до завдання 1. Допишіть лише три функції, позначені TODO.
-Дані й запуски режимів A та B — окремим фрагментом у кроці 3.
-"""
-import random
-import time
-
-def direct_sum(values, left, right):
-    # TODO: сума values[left], ..., values[right - 1] циклом
-    pass
-
-def prefix_sums(values):
-    # TODO: sums[0] = 0, а sums[k] = сума перших k чисел
-    pass
-
-def range_sum(sums, left, right):
-    # TODO: сума від left до right через готові sums
-    pass
-
-def bench(label, values, queries):
-    direct_operations = sum(right - left for left, right in queries)
-    prefix_operations = len(values) + len(queries)
-    start = time.perf_counter()
-    direct_checksum = 0
-    for left, right in queries:
-        direct_checksum += direct_sum(values, left, right)
-    t_direct = time.perf_counter() - start
-
-    start = time.perf_counter()
-    sums = prefix_sums(values)
-    prefix_checksum = 0
-    for left, right in queries:
-        prefix_checksum += range_sum(sums, left, right)
-    t_prefix = time.perf_counter() - start
-
-    assert direct_checksum == prefix_checksum
-    assert all(direct_sum(values, left, right) == range_sum(sums, left, right) for left, right in queries)
-    print()
-    print(f&quot;{label}: кількість дій, час виконання, збіг відповідей&quot;)
-    print(f&quot;прямо — {direct_operations} додавань;&quot;)
-    print(f&quot;таблиця — {len(values)} додавань під час підготовки&quot;)
-    print(f&quot;          + по 1 відніманню на запит; разом {prefix_operations}&quot;)
-    print(f&quot;  час: прямо {t_direct:.4f} с, з таблицею {t_prefix:.4f} с;&quot;)
-    print(f&quot; усі відповіді збігаються&quot;)
-
-# Завдання 1: перевірка на трьох числах
-values = [4, 0, 2]
-sums = prefix_sums(values)
-print(sums)                     # очікується [0, 4, 4, 6]
-for left, right in [(0, 3), (1, 3), (1, 1)]:
-    print(range_sum(sums, left, right), direct_sum(values, left, right))
-# очікуються пари: 6 6, 2 2, 0 0
-
-</code></pre>
+<pre class="python"><code><span class="line"><span style="color:#032F62">"""Каркас бенчмарку до практики на слайді 7 (заняття 06).</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#032F62">Тут уже є заміри, підрахунок операцій, перевірка відповідей і приклад</span></span>
+<span class="line"><span style="color:#032F62">до завдання 1. Допишіть лише три функції, позначені </span><span style="color:#D73A49">TODO</span><span style="color:#032F62">.</span></span>
+<span class="line"><span style="color:#032F62">Дані й запуски режимів A та B — окремим фрагментом у кроці 3.</span></span>
+<span class="line"><span style="color:#032F62">"""</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> random</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> time</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> direct_sum</span><span style="color:#24292E">(values, left, right):</span></span>
+<span class="line"><span style="color:#6A737D">    # </span><span style="color:#D73A49">TODO</span><span style="color:#6A737D">: сума values[left], ..., values[right - 1] циклом</span></span>
+<span class="line"><span style="color:#D73A49">    pass</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> prefix_sums</span><span style="color:#24292E">(values):</span></span>
+<span class="line"><span style="color:#6A737D">    # </span><span style="color:#D73A49">TODO</span><span style="color:#6A737D">: sums[0] = 0, а sums[k] = сума перших k чисел</span></span>
+<span class="line"><span style="color:#D73A49">    pass</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> range_sum</span><span style="color:#24292E">(sums, left, right):</span></span>
+<span class="line"><span style="color:#6A737D">    # </span><span style="color:#D73A49">TODO</span><span style="color:#6A737D">: сума від left до right через готові sums</span></span>
+<span class="line"><span style="color:#D73A49">    pass</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> bench</span><span style="color:#24292E">(label, values, queries):</span></span>
+<span class="line"><span style="color:#24292E">    direct_operations </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> sum</span><span style="color:#24292E">(right </span><span style="color:#D73A49">-</span><span style="color:#24292E"> left </span><span style="color:#D73A49">for</span><span style="color:#24292E"> left, right </span><span style="color:#D73A49">in</span><span style="color:#24292E"> queries)</span></span>
+<span class="line"><span style="color:#24292E">    prefix_operations </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> len</span><span style="color:#24292E">(values) </span><span style="color:#D73A49">+</span><span style="color:#005CC5"> len</span><span style="color:#24292E">(queries)</span></span>
+<span class="line"><span style="color:#24292E">    start </span><span style="color:#D73A49">=</span><span style="color:#24292E"> time.perf_counter()</span></span>
+<span class="line"><span style="color:#24292E">    direct_checksum </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span></span>
+<span class="line"><span style="color:#D73A49">    for</span><span style="color:#24292E"> left, right </span><span style="color:#D73A49">in</span><span style="color:#24292E"> queries:</span></span>
+<span class="line"><span style="color:#24292E">        direct_checksum </span><span style="color:#D73A49">+=</span><span style="color:#24292E"> direct_sum(values, left, right)</span></span>
+<span class="line"><span style="color:#24292E">    t_direct </span><span style="color:#D73A49">=</span><span style="color:#24292E"> time.perf_counter() </span><span style="color:#D73A49">-</span><span style="color:#24292E"> start</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">    start </span><span style="color:#D73A49">=</span><span style="color:#24292E"> time.perf_counter()</span></span>
+<span class="line"><span style="color:#24292E">    sums </span><span style="color:#D73A49">=</span><span style="color:#24292E"> prefix_sums(values)</span></span>
+<span class="line"><span style="color:#24292E">    prefix_checksum </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span></span>
+<span class="line"><span style="color:#D73A49">    for</span><span style="color:#24292E"> left, right </span><span style="color:#D73A49">in</span><span style="color:#24292E"> queries:</span></span>
+<span class="line"><span style="color:#24292E">        prefix_checksum </span><span style="color:#D73A49">+=</span><span style="color:#24292E"> range_sum(sums, left, right)</span></span>
+<span class="line"><span style="color:#24292E">    t_prefix </span><span style="color:#D73A49">=</span><span style="color:#24292E"> time.perf_counter() </span><span style="color:#D73A49">-</span><span style="color:#24292E"> start</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">    assert</span><span style="color:#24292E"> direct_checksum </span><span style="color:#D73A49">==</span><span style="color:#24292E"> prefix_checksum</span></span>
+<span class="line"><span style="color:#D73A49">    assert</span><span style="color:#005CC5"> all</span><span style="color:#24292E">(direct_sum(values, left, right) </span><span style="color:#D73A49">==</span><span style="color:#24292E"> range_sum(sums, left, right) </span><span style="color:#D73A49">for</span><span style="color:#24292E"> left, right </span><span style="color:#D73A49">in</span><span style="color:#24292E"> queries)</span></span>
+<span class="line"><span style="color:#005CC5">    print</span><span style="color:#24292E">()</span></span>
+<span class="line"><span style="color:#005CC5">    print</span><span style="color:#24292E">(</span><span style="color:#D73A49">f</span><span style="color:#032F62">"</span><span style="color:#005CC5">{</span><span style="color:#24292E">label</span><span style="color:#005CC5">}</span><span style="color:#032F62">: кількість дій, час виконання, збіг відповідей"</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#005CC5">    print</span><span style="color:#24292E">(</span><span style="color:#D73A49">f</span><span style="color:#032F62">"прямо — </span><span style="color:#005CC5">{</span><span style="color:#24292E">direct_operations</span><span style="color:#005CC5">}</span><span style="color:#032F62"> додавань;"</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#005CC5">    print</span><span style="color:#24292E">(</span><span style="color:#D73A49">f</span><span style="color:#032F62">"таблиця — </span><span style="color:#005CC5">{len</span><span style="color:#24292E">(values)</span><span style="color:#005CC5">}</span><span style="color:#032F62"> додавань під час підготовки"</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#005CC5">    print</span><span style="color:#24292E">(</span><span style="color:#D73A49">f</span><span style="color:#032F62">"          + по 1 відніманню на запит; разом </span><span style="color:#005CC5">{</span><span style="color:#24292E">prefix_operations</span><span style="color:#005CC5">}</span><span style="color:#032F62">"</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#005CC5">    print</span><span style="color:#24292E">(</span><span style="color:#D73A49">f</span><span style="color:#032F62">"  час: прямо </span><span style="color:#005CC5">{</span><span style="color:#24292E">t_direct</span><span style="color:#D73A49">:.4f</span><span style="color:#005CC5">}</span><span style="color:#032F62"> с, з таблицею </span><span style="color:#005CC5">{</span><span style="color:#24292E">t_prefix</span><span style="color:#D73A49">:.4f</span><span style="color:#005CC5">}</span><span style="color:#032F62"> с;"</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#005CC5">    print</span><span style="color:#24292E">(</span><span style="color:#D73A49">f</span><span style="color:#032F62">" усі відповіді збігаються"</span><span style="color:#24292E">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Завдання 1: перевірка на трьох числах</span></span>
+<span class="line"><span style="color:#24292E">values </span><span style="color:#D73A49">=</span><span style="color:#24292E"> [</span><span style="color:#005CC5">4</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">2</span><span style="color:#24292E">]</span></span>
+<span class="line"><span style="color:#24292E">sums </span><span style="color:#D73A49">=</span><span style="color:#24292E"> prefix_sums(values)</span></span>
+<span class="line"><span style="color:#005CC5">print</span><span style="color:#24292E">(sums)                     </span><span style="color:#6A737D"># очікується [0, 4, 4, 6]</span></span>
+<span class="line"><span style="color:#D73A49">for</span><span style="color:#24292E"> left, right </span><span style="color:#D73A49">in</span><span style="color:#24292E"> [(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">3</span><span style="color:#24292E">), (</span><span style="color:#005CC5">1</span><span style="color:#24292E">, </span><span style="color:#005CC5">3</span><span style="color:#24292E">), (</span><span style="color:#005CC5">1</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">)]:</span></span>
+<span class="line"><span style="color:#005CC5">    print</span><span style="color:#24292E">(range_sum(sums, left, right), direct_sum(values, left, right))</span></span>
+<span class="line"><span style="color:#6A737D"># очікуються пари: 6 6, 2 2, 0 0</span></span>
+<span class="line"></span>
+<span class="line"></span></code></pre>
 <h2 id="крок-3.-завдання-2-запустіть-режими-a-b">Крок 3. Завдання 2: запустіть режими A і B</h2>
 <p>Спершу допишіть і запустіть функції з кроку 2. Потім окремо додайте
 цей блок після каркаса. Обидва режими
 використовують той самий список; A має один повний запит, B — 10 000
 запитів довжиною 500–1000.</p>
-<pre class="python"><code># Крок 3: Завдання 2 — режими A і B
-n = 1000  # змініть для перевірки іншого розміру входу зі слайда 11
-q = 10_000
-min_length = n // 2  # 500 для n = 1000
-max_length = 1000
-lower_length = min(min_length, max_length)
-upper_length = min(max(min_length, max_length), n)
-values = [random.randint(0, 9) for _ in range(n)]
-queries_a = [(0, n)]
-queries_b = []
-for k in range(q):
-    length = lower_length + (k % (upper_length - lower_length + 1))
-    left = k % (n - length + 1)
-    queries_b.append((left, left + length))
-
-bench(&quot;A&quot;, values, queries_a)
-bench(&quot;B&quot;, values, queries_b)</code></pre>
+<pre class="python"><code><span class="line"><span style="color:#6A737D"># Крок 3: Завдання 2 — режими A і B</span></span>
+<span class="line"><span style="color:#24292E">n </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 1000</span><span style="color:#6A737D">  # змініть для перевірки іншого розміру входу зі слайда 11</span></span>
+<span class="line"><span style="color:#24292E">q </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 10_000</span></span>
+<span class="line"><span style="color:#24292E">min_length </span><span style="color:#D73A49">=</span><span style="color:#24292E"> n </span><span style="color:#D73A49">//</span><span style="color:#005CC5"> 2</span><span style="color:#6A737D">  # 500 для n = 1000</span></span>
+<span class="line"><span style="color:#24292E">max_length </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 1000</span></span>
+<span class="line"><span style="color:#24292E">lower_length </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> min</span><span style="color:#24292E">(min_length, max_length)</span></span>
+<span class="line"><span style="color:#24292E">upper_length </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> min</span><span style="color:#24292E">(</span><span style="color:#005CC5">max</span><span style="color:#24292E">(min_length, max_length), n)</span></span>
+<span class="line"><span style="color:#24292E">values </span><span style="color:#D73A49">=</span><span style="color:#24292E"> [random.randint(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">9</span><span style="color:#24292E">) </span><span style="color:#D73A49">for</span><span style="color:#24292E"> _ </span><span style="color:#D73A49">in</span><span style="color:#005CC5"> range</span><span style="color:#24292E">(n)]</span></span>
+<span class="line"><span style="color:#24292E">queries_a </span><span style="color:#D73A49">=</span><span style="color:#24292E"> [(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, n)]</span></span>
+<span class="line"><span style="color:#24292E">queries_b </span><span style="color:#D73A49">=</span><span style="color:#24292E"> []</span></span>
+<span class="line"><span style="color:#D73A49">for</span><span style="color:#24292E"> k </span><span style="color:#D73A49">in</span><span style="color:#005CC5"> range</span><span style="color:#24292E">(q):</span></span>
+<span class="line"><span style="color:#24292E">    length </span><span style="color:#D73A49">=</span><span style="color:#24292E"> lower_length </span><span style="color:#D73A49">+</span><span style="color:#24292E"> (k </span><span style="color:#D73A49">%</span><span style="color:#24292E"> (upper_length </span><span style="color:#D73A49">-</span><span style="color:#24292E"> lower_length </span><span style="color:#D73A49">+</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">))</span></span>
+<span class="line"><span style="color:#24292E">    left </span><span style="color:#D73A49">=</span><span style="color:#24292E"> k </span><span style="color:#D73A49">%</span><span style="color:#24292E"> (n </span><span style="color:#D73A49">-</span><span style="color:#24292E"> length </span><span style="color:#D73A49">+</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#24292E">    queries_b.append((left, left </span><span style="color:#D73A49">+</span><span style="color:#24292E"> length))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">bench(</span><span style="color:#032F62">"A"</span><span style="color:#24292E">, values, queries_a)</span></span>
+<span class="line"><span style="color:#24292E">bench(</span><span style="color:#032F62">"B"</span><span style="color:#24292E">, values, queries_b)</span></span></code></pre>
 <p>За <code>n = 1000</code> у B довжина запиту змінюється від 500 до 1000;
 кількість запитів задає <code>q</code>. Для слайда 11 змінюйте <code>n</code>:
 межі B — це <code>n // 2</code> і <code>1000</code>, впорядковані так, щоб
@@ -135,48 +136,21 @@ JavaScript. Час залежить від комп’ютера; кількіс
 <p>Звірте з ними власний код, знайдіть помилку або скопіюйте функцію
 для подальшого читання й розбору.</p>
 <h3 id="відповідь-direct_sum">Відповідь: <code>direct_sum</code></h3>
-<pre class="python"><code>def direct_sum(values, left, right):
-    total = 0
-    for i in range(left, right):
-        total += values[i]
-    return total</code></pre>
+<pre class="python"><code><span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> direct_sum</span><span style="color:#24292E">(values, left, right):</span></span>
+<span class="line"><span style="color:#24292E">    total </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span></span>
+<span class="line"><span style="color:#D73A49">    for</span><span style="color:#24292E"> i </span><span style="color:#D73A49">in</span><span style="color:#005CC5"> range</span><span style="color:#24292E">(left, right):</span></span>
+<span class="line"><span style="color:#24292E">        total </span><span style="color:#D73A49">+=</span><span style="color:#24292E"> values[i]</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> total</span></span></code></pre>
 <h3 id="відповідь-prefix_sums">Відповідь: <code>prefix_sums</code></h3>
-<pre class="python"><code>def prefix_sums(values):
-    sums = [0]
-    for x in values:
-        sums.append(sums[-1] + x)
-    return sums</code></pre>
+<pre class="python"><code><span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> prefix_sums</span><span style="color:#24292E">(values):</span></span>
+<span class="line"><span style="color:#24292E">    sums </span><span style="color:#D73A49">=</span><span style="color:#24292E"> [</span><span style="color:#005CC5">0</span><span style="color:#24292E">]</span></span>
+<span class="line"><span style="color:#D73A49">    for</span><span style="color:#24292E"> x </span><span style="color:#D73A49">in</span><span style="color:#24292E"> values:</span></span>
+<span class="line"><span style="color:#24292E">        sums.append(sums[</span><span style="color:#D73A49">-</span><span style="color:#005CC5">1</span><span style="color:#24292E">] </span><span style="color:#D73A49">+</span><span style="color:#24292E"> x)</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> sums</span></span></code></pre>
 <h3 id="відповідь-range_sum">Відповідь: <code>range_sum</code></h3>
-<pre class="python"><code>def range_sum(sums, left, right):
-    return sums[right] - sums[left]</code></pre>
+<pre class="python"><code><span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> range_sum</span><span style="color:#24292E">(sums, left, right):</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> sums[right] </span><span style="color:#D73A49">-</span><span style="color:#24292E"> sums[left]</span></span></code></pre>
 
-</main><script>
-document.querySelectorAll('main pre').forEach(function (pre) {
-  var names = {python: 'Python', javascript: 'JavaScript'};
-  var wrap = document.createElement('div');
-  wrap.className = 'snip';
-  pre.parentNode.insertBefore(wrap, pre);
-  var bar = document.createElement('div');
-  bar.className = 'bar';
-  var label = document.createElement('span');
-  label.textContent = names[pre.className] || 'Текст';
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.textContent = 'Копіювати';
-  bar.appendChild(label);
-  bar.appendChild(btn);
-  wrap.appendChild(bar);
-  wrap.appendChild(pre);
-  btn.addEventListener('click', function () {
-    var text = pre.innerText;
-    var done = function () { btn.textContent = 'Скопійовано'; setTimeout(function () { btn.textContent = 'Копіювати'; }, 1500); };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done);
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); ta.remove(); done();
-    }
-  });
-});
-</script></body></html>
+</main>
+<script src="code-snippets.js"></script>
+</body></html>
