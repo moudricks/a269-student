@@ -54,7 +54,7 @@ button:disabled { cursor:not-allowed; opacity:.55; }
 select { max-width:260px; }
 label { font-weight:600; }
 input[type="range"] { width:210px; accent-color:var(--accent); }
-input[type="checkbox"] { accent-color:var(--accent); }
+input[type="checkbox"] { accent-color:var(--accent); width:1.3em; height:1.3em; }
 code, .formula { font-family:var(--mono); background:var(--soft); border-radius:4px; padding:2px 5px; }
 .voice-controls { background:var(--soft); border-radius:8px; padding:12px 14px; margin:14px 0; }
 .voice-controls label { display:flex; align-items:center; gap:6px; font-size:14px; }
@@ -73,8 +73,8 @@ td .pronunciation { display:block; }
 .section-title { margin:24px 0 10px; font-size:19px; }
 .graph-controls { margin:12px 0; }
 .curve-list { display:flex; flex-wrap:wrap; gap:8px 16px; margin:12px 0; }
-.curve-list label { display:flex; gap:5px; align-items:center; font-size:14px; font-weight:500; white-space:nowrap; }
-.swatch { width:16px; height:4px; background:var(--curve); display:inline-block; border-radius:4px; }
+.curve-list label { display:flex; gap:10px; align-items:center; font-size:28px; font-weight:600; white-space:nowrap; padding:6px 10px; }
+.swatch { width:32px; height:7px; background:var(--curve); display:inline-block; border-radius:4px; }
 .chart { display:block; width:100%; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
 .chart text { fill:var(--muted); font:12px var(--sans); }
 .chart .grid { stroke:var(--line); stroke-width:1; }
@@ -122,7 +122,7 @@ summary { cursor:pointer; font-weight:650; }
   <p>Посилання <strong>«Google ↗»</strong> відкриває обрану фразу в Google Перекладачі, де можна натиснути значок динаміка. Під час переходу текст фрази передається Google. Цей спосіб доступний і тоді, коли браузер не надав українського голосу.</p>
   <div class="voice-controls">
     <label for="voice-mode">Джерело
-      <select id="voice-mode"><option value="local">На пристрої</option><option value="online">Онлайн у браузері</option></select>
+      <select id="voice-mode"><option value="auto" selected>Автоматично</option><option value="local">На пристрої</option><option value="online">Онлайн у браузері</option></select>
     </label>
     <label for="voice-uk">Український голос <select id="voice-uk"></select></label>
     <label for="voice-en">English voice <select id="voice-en"></select></label>
@@ -130,7 +130,19 @@ summary { cursor:pointer; font-weight:650; }
     <button type="button" id="stop-speech">Зупинити</button>
   </div>
   <p id="voice-status" class="subtle" role="status" aria-live="polite"></p>
-  <p class="hint">Наявність і якість голосів залежать від браузера, операційної системи та мовних голосів на пристрої. Онлайн-голоси потребують інтернету і можуть бути відсутні для окремої мови. Якщо потрібного голосу немає, спробуй інший браузер або встанови мовний голос у системі.</p>
+  <p class="hint">Автоматичний режим обирає доступний голос окремо для кожної мови. Наявність голосів залежить від браузера й системи.</p>
+  <details>
+    <summary>Довідка про голоси на різних системах</summary>
+    <p>Стан джерел на 27 грудня 2026 року. Список у цьому браузері визначається через <code>getVoices()</code> і може змінюватися після завантаження сторінки.</p>
+    <ul>
+      <li><strong>macOS.</strong> Голоси можна додавати в системних параметрах спеціальних можливостей. Lesya доступна на окремих конфігураціях Mac за спостереженням користувача; перевір її наявність у списку сторінки.</li>
+      <li><strong>Windows.</strong> У списку системних голосів Windows від Microsoft українського голосу немає. Онлайн-голоси Microsoft Polina та Ostap існують у сервісі Azure Speech. Браузер може не надавати їх через Web Speech API.</li>
+      <li><strong>Chrome.</strong> У перевірених користувачем Chrome на Mac і Windows українських онлайн-голосів у списку не було.</li>
+      <li><strong>Edge.</strong> Має функцію читання вголос із додатковими голосами. Їхня доступність у цій таблиці залежить від списку, який Edge передає вебсторінці.</li>
+      <li><strong>Firefox.</strong> Наявність українських голосів у наших конфігураціях ще не перевірена.</li>
+    </ul>
+    <p>Джерела: <a href="https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/getVoices">Web Speech API</a> · <a href="https://support.apple.com/en-me/guide/mac-help/mchlp2290/mac">голоси macOS</a> · <a href="https://support.microsoft.com/en-us/accessibility/windows/narrator/appendix-a-supported-languages-and-voices">голоси Windows</a> · <a href="https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support">Azure Speech</a> · <a href="https://support.microsoft.com/en-us/education/learning-accelerators/download-languages-and-voices-for-immersive-reader-read-mode-and-read-aloud">читання в Edge</a>.</p>
+  </details>
 </section>
 
 <section class="panel" id="table">
@@ -207,39 +219,39 @@ summary { cursor:pointer; font-weight:650; }
   'use strict';
   // Формула, назви класу, вимова, пояснення, зв'язок із курсом, посилання на слайд.
   const rows = [
-    ['O(1)','Стала','Constant','О від одиниці','Big O of one','Один доступ за індексом.','course','05-growth.html#/4'],
-    ['O(log log n)','Подвійний логарифм','Double logarithmic','О від логарифма логарифма ен','Big O of log log n','Окремі спеціалізовані структури даних.','later',''],
-    ['O(log n)','Логарифмічна','Logarithmic','О від логарифма ен','Big O of log n','Бінарний пошук у відсортованих даних із доступом за індексом.','course','11-binary-search.html#/10'],
-    ['O((log n)²)','Квадрат логарифма','Log-squared','О від логарифма ен у квадраті','Big O of log n squared','Зустрічається в деяких операціях структур даних.','later',''],
-    ['O(√n)','Корінь із n','Square root','О від кореня з ен','Big O of the square root of n','Деякі задачі з поділом на блоки.','later',''],
-    ['O(∛n)','Кубічний корінь','Cube root','О від кубічного кореня з ен','Big O of the cube root of n','Приклад сублінійного зростання.','later',''],
-    ['O(n / log n)','Сублінійна','Sublinear','О від ен поділити на логарифм ен','Big O of n divided by log n','Приклад зростання повільнішого за n.','later',''],
-    ['O(n)','Лінійна','Linear','О від ен','Big O of n','Повний лінійний пошук у найгіршому випадку.','course','10-linear-search.html#/6'],
-    ['O(n log n)','Лінійно-логарифмічна','Linearithmic','О від ен логарифм ен','Big O of n log n','Пов’язана з ефективними алгоритмами сортування.','related','12-sorting.html#/6'],
-    ['O(n(log n)²)','n помножити на квадрат логарифма','n log-squared','О від ен помножити на логарифм ен у квадраті','Big O of n times log n squared','Окремі алгоритми на деревах.','later',''],
-    ['O(n√n)','n помножити на корінь із n','n square root n','О від ен помножити на корінь з ен','Big O of n times the square root of n','Приклад оцінки між n log n і n².','later',''],
-    ['O(n²)','Квадратична','Quadratic','О від ен у квадраті','Big O of n squared','Гірший випадок простих сортувань із заняття 12.','course','12-sorting.html#/6'],
-    ['O(n³)','Кубічна','Cubic','О від ен у кубі','Big O of n cubed','Наприклад, три повні незалежні вкладені проходи.','related','04-operations.html#/6'],
-    ['O(n⁴)','Четвертий степінь','Quartic','О від ен у четвертому степені','Big O of n to the fourth','Оцінка окремих алгоритмів динамічного програмування.','later',''],
-    ['O(n⁵)','П’ятий степінь','Quintic','О від ен у п’ятому степені','Big O of n to the fifth','Приклад поліноміального зростання.','later',''],
-    ['O(nᵏ)','Поліноміальна','Polynomial','О від ен у степені ка','Big O of n to the k','k — фіксована стала; загальна форма степеня.','later',''],
-    ['O(n^(log₂ n))','Квазіполіноміальна','Quasipolynomial','О від ен у степені логарифм ен','Big O of n to the log n','Окремі теоретичні алгоритми; основа логарифма тут має значення.','later',''],
-    ['O(2^√n)','Субекспоненційна','Subexponential','О від двох у степені корінь із ен','Big O of two to the square root of n','Приклад між поліноміальним і експоненційним зростанням.','later',''],
-    ['O(2ⁿ)','Експоненційна','Exponential','О від двох у степені ен','Big O of two to the n','Наприклад, перелік усіх підмножин.','later',''],
-    ['O(3ⁿ)','Експоненційна','Exponential','О від трьох у степені ен','Big O of three to the n','Три варіанти для кожного з n незалежних рішень.','later',''],
-    ['O(cⁿ)','Експоненційна','Exponential','О від це у степені ен','Big O of c to the n','c — фіксована стала, більша за 1.','later',''],
-    ['O(n!)','Факторіальна','Factorial','О від ен факторіал','Big O of n factorial','Наприклад, перелік усіх перестановок.','later',''],
-    ['O(nⁿ)','n у степені n','n to the n','О від ен у степені ен','Big O of n to the n','Наприклад, усі відображення n елементів у n елементів.','later',''],
-    ['O(2^(n log₂ n))','Надекспоненційна','Super-exponential','О від двох у степені ен логарифм ен','Big O of two to the power n log n','За основи логарифма 2 це той самий вираз, що nⁿ.','later',''],
-    ['O(α(n))','Обернена функція Аккермана','Inverse Ackermann','О від альфа від ен','Big O of alpha of n','Амортизована оцінка операцій union-find за відповідних оптимізацій.','later',''],
-    ['O(n + q)','Сума двох параметрів','Sum of two parameters','О від ен плюс ку','Big O of n plus q','Підготовка та q запитів до таблиці сум.','course','06-tradeoffs.html#/5'],
-    ['O(n + m)','Сума двох параметрів','Sum of two parameters','О від ен плюс ем','Big O of n plus m','Два послідовні проходи різної довжини.','related','04-operations.html#/6'],
-    ['O(n + m log n)','Два параметри й логарифм','Two parameters and a logarithm','О від ен плюс ем логарифм ен','Big O of n plus m log n','Сума вартості двох етапів за відповідних припущень.','later',''],
-    ['O(nm)','Добуток параметрів','Product of parameters','О від ен помножити на ем','Big O of n times m','Наприклад, обробка n рядків по m клітинок.','course','24-final-challenge.html#/9'],
-    ['O(nq)','Добуток параметрів','Product of parameters','О від ен помножити на ку','Big O of n times q','До q повних проходів по n елементах.','course','06-tradeoffs.html#/3'],
-    ['O(V + E)','Вершини та ребра','Vertices plus edges','О від ве плюс е','Big O of V plus E','BFS або DFS за списками суміжності.','course','23-graph-search.html#/9'],
-    ['O(E + V)','Ребра та вершини','Edges plus vertices','О від е плюс ве','Big O of E plus V','Той самий порядок, що й O(V + E).','related','23-graph-search.html#/9'],
-    ['O(V²)','Квадрат кількості вершин','V squared','О від ве у квадраті','Big O of V squared','Розмір матриці суміжності V на V.','related','22-graphs.html#/6'],
+    ['O(1)','Стала','Constant','Велике О від одиниці','Big O of one','Один доступ за індексом.','course','05-growth.html#/4'],
+    ['O(log log n)','Подвійний логарифм','Double logarithmic','Велике О від логарифма логарифма ен','Big O of log log n','Окремі спеціалізовані структури даних.','later',''],
+    ['O(log n)','Логарифмічна','Logarithmic','Велике О від логарифма ен','Big O of log n','Бінарний пошук у відсортованих даних із доступом за індексом.','course','11-binary-search.html#/10'],
+    ['O((log n)²)','Квадрат логарифма','Log-squared','Велике О від логарифма ен у квадраті','Big O of log n squared','Зустрічається в деяких операціях структур даних.','later',''],
+    ['O(√n)','Корінь із n','Square root','Велике О від кореня з ен','Big O of the square root of n','Деякі задачі з поділом на блоки.','later',''],
+    ['O(∛n)','Кубічний корінь','Cube root','Велике О від кубічного кореня з ен','Big O of the cube root of n','Приклад сублінійного зростання.','later',''],
+    ['O(n / log n)','Сублінійна','Sublinear','Велике О від ен поділити на логарифм ен','Big O of n divided by log n','Приклад зростання повільнішого за n.','later',''],
+    ['O(n)','Лінійна','Linear','Велике О від ен','Big O of n','Повний лінійний пошук у найгіршому випадку.','course','10-linear-search.html#/6'],
+    ['O(n log n)','Лінійно-логарифмічна','Linearithmic','Велике О від ен логарифм ен','Big O of n log n','Пов’язана з ефективними алгоритмами сортування.','related','12-sorting.html#/6'],
+    ['O(n(log n)²)','n помножити на квадрат логарифма','n log-squared','Велике О від ен помножити на логарифм ен у квадраті','Big O of n times log n squared','Окремі алгоритми на деревах.','later',''],
+    ['O(n√n)','n помножити на корінь із n','n square root n','Велике О від ен помножити на корінь з ен','Big O of n times the square root of n','Приклад оцінки між n log n і n².','later',''],
+    ['O(n²)','Квадратична','Quadratic','Велике О від ен у квадраті','Big O of n squared','Гірший випадок простих сортувань із заняття 12.','course','12-sorting.html#/6'],
+    ['O(n³)','Кубічна','Cubic','Велике О від ен у кубі','Big O of n cubed','Наприклад, три повні незалежні вкладені проходи.','related','04-operations.html#/6'],
+    ['O(n⁴)','Четвертий степінь','Quartic','Велике О від ен у четвертому степені','Big O of n to the fourth','Оцінка окремих алгоритмів динамічного програмування.','later',''],
+    ['O(n⁵)','П’ятий степінь','Quintic','Велике О від ен у п’ятому степені','Big O of n to the fifth','Приклад поліноміального зростання.','later',''],
+    ['O(nᵏ)','Поліноміальна','Polynomial','Велике О від ен у степені ка','Big O of n to the k','k — фіксована стала; загальна форма степеня.','later',''],
+    ['O(n^(log₂ n))','Квазіполіноміальна','Quasipolynomial','Велике О від ен у степені логарифм ен','Big O of n to the log n','Окремі теоретичні алгоритми; основа логарифма тут має значення.','later',''],
+    ['O(2^√n)','Субекспоненційна','Subexponential','Велике О від двох у степені корінь із ен','Big O of two to the square root of n','Приклад між поліноміальним і експоненційним зростанням.','later',''],
+    ['O(2ⁿ)','Експоненційна','Exponential','Велике О від двох у степені ен','Big O of two to the n','Наприклад, перелік усіх підмножин.','later',''],
+    ['O(3ⁿ)','Експоненційна','Exponential','Велике О від трьох у степені ен','Big O of three to the n','Три варіанти для кожного з n незалежних рішень.','later',''],
+    ['O(cⁿ)','Експоненційна','Exponential','Велике О від це у степені ен','Big O of c to the n','c — фіксована стала, більша за 1.','later',''],
+    ['O(n!)','Факторіальна','Factorial','Велике О від ен факторіал','Big O of n factorial','Наприклад, перелік усіх перестановок.','later',''],
+    ['O(nⁿ)','n у степені n','n to the n','Велике О від ен у степені ен','Big O of n to the n','Наприклад, усі відображення n елементів у n елементів.','later',''],
+    ['O(2^(n log₂ n))','Надекспоненційна','Super-exponential','Велике О від двох у степені ен логарифм ен','Big O of two to the power n log n','За основи логарифма 2 це той самий вираз, що nⁿ.','later',''],
+    ['O(α(n))','Обернена функція Аккермана','Inverse Ackermann','Велике О від альфа від ен','Big O of alpha of n','Амортизована оцінка операцій union-find за відповідних оптимізацій.','later',''],
+    ['O(n + q)','Сума двох параметрів','Sum of two parameters','Велике О від ен плюс ку','Big O of n plus q','Підготовка та q запитів до таблиці сум.','course','06-tradeoffs.html#/5'],
+    ['O(n + m)','Сума двох параметрів','Sum of two parameters','Велике О від ен плюс ем','Big O of n plus m','Два послідовні проходи різної довжини.','related','04-operations.html#/6'],
+    ['O(n + m log n)','Два параметри й логарифм','Two parameters and a logarithm','Велике О від ен плюс ем логарифм ен','Big O of n plus m log n','Сума вартості двох етапів за відповідних припущень.','later',''],
+    ['O(nm)','Добуток параметрів','Product of parameters','Велике О від ен помножити на ем','Big O of n times m','Наприклад, обробка n рядків по m клітинок.','course','24-final-challenge.html#/9'],
+    ['O(nq)','Добуток параметрів','Product of parameters','Велике О від ен помножити на ку','Big O of n times q','До q повних проходів по n елементах.','course','06-tradeoffs.html#/3'],
+    ['O(V + E)','Вершини та ребра','Vertices plus edges','Велике О від ве плюс е','Big O of V plus E','BFS або DFS за списками суміжності.','course','23-graph-search.html#/9'],
+    ['O(E + V)','Ребра та вершини','Edges plus vertices','Велике О від е плюс ве','Big O of E plus V','Той самий порядок, що й O(V + E).','related','23-graph-search.html#/9'],
+    ['O(V²)','Квадрат кількості вершин','V squared','Велике О від ве у квадраті','Big O of V squared','Розмір матриці суміжності V на V.','related','22-graphs.html#/6'],
   ];
   const statusNames = {course:'У курсі',related:'Поруч із курсом',later:'На майбутнє'};
   const body = document.getElementById('terms');
@@ -275,16 +287,19 @@ summary { cursor:pointer; font-weight:650; }
   const speechAvailable='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   function updateVoices() {
     if(!speechAvailable){status.textContent='Цей браузер не підтримує озвучення. Текст вимови залишається доступним.';return;}
-    const voices=speechSynthesis.getVoices(), remote=mode.value==='online', missing=[];
+    const voices=speechSynthesis.getVoices(), missing=[];
     for(const lang of ['uk','en']){
       const select=voiceSelectors[lang], old=select.value;
-      select.replaceChildren(); const matching=voices.filter(v=>v.lang.toLowerCase().split('-')[0]===lang && v.localService!==remote);
+      const matching=voices.filter(v=>v.lang.toLowerCase().split('-')[0]===lang &&
+        (mode.value==='auto' || v.localService===(mode.value==='local')));
+      matching.sort((a,b)=>Number(b.localService)-Number(a.localService) || Number(b.default)-Number(a.default));
+      select.replaceChildren();
       if(!matching.length){const option=el('option','Немає доступного голосу');option.value='';select.append(option);missing.push(lang==='uk'?'української':'англійської');continue;}
-      for(const voice of matching){const option=el('option',voice.name+' ('+voice.lang+')');option.value=voice.voiceURI;select.append(option);}
+      for(const voice of matching){const option=el('option',voice.name+' ('+voice.lang+', '+(voice.localService?'локальний':'онлайн')+')');option.value=voice.voiceURI;select.append(option);}
       if(matching.some(v=>v.voiceURI===old))select.value=old;
     }
     status.textContent=voices.length===0?'Браузер ще не надав список голосів. Спробуй інший браузер або перевір встановлені мовні голоси.':
-      missing.length?'Немає '+(remote?'онлайн':'локального')+' голосу для '+missing.join(' та ')+' мови.':'Обери голоси та натисни «Слухати» біля потрібного запису.';
+      missing.length?'Немає доступного голосу для '+missing.join(' та ')+' мови. Можна відкрити фразу в Google Перекладачі.':'Голоси обрано. Натисни «Слухати» біля потрібного запису.';
   }
   mode.addEventListener('change',updateVoices);
   if(speechAvailable) speechSynthesis.addEventListener('voiceschanged',updateVoices);

@@ -13,7 +13,7 @@ footer{margin-top:50px;color:#536463;font-size:15px}@media(max-width:700px){main
 <p class="eyebrow">A269 / Для учасників / Альфа</p>
 <h1>Шпаргалка з рядків</h1>
 <p class="lead">Як розбити текст на частини, зібрати його назад і змінити регістр у Python та JavaScript.</p>
-<nav aria-label="Навігація"><a href="index.html">Усі заняття</a><a href="#split">split</a><a href="#join">join</a><a href="#case">Регістр</a><a href="#cost">Складність</a><a href="glossary.html">Глосарій</a></nav>
+<nav aria-label="Навігація"><a href="index.html">Усі заняття</a><a href="#split">split</a><a href="#join">join</a><a href="#case">Регістр</a><a href="#representation">repr і stringify</a><a href="#cost">Складність</a><a href="glossary.html">Глосарій</a></nav>
 <div class="notice"><p><span class="tag">у курсі</span> Заняття 09 використовує розбиття й об’єднання слів. <span class="tag future">на майбутнє</span> Докладніше про Unicode і порівняння без урахування регістру.</p></div>
 <section id="split"><h2>1. Розбиття · split</h2>
 <p>Python без аргументу розділяє за послідовностями пробільних символів і пропускає пробіли на краях. JavaScript потребує роздільника для розбиття на слова.</p>
@@ -49,7 +49,21 @@ const words = trimmed ? trimmed.split(/\s+/) : [];</code></pre>
 <p><code>casefold()</code> у Python призначений для порівняння без урахування регістру й може змінювати текст сильніше за <code>lower()</code>. У JavaScript немає прямого вбудованого аналога <code>casefold()</code>. Для простих порівнянь можна застосувати <code>toLowerCase()</code> до обох рядків.</p>
 <p>Ці методи повертають новий рядок. Щоб зберегти результат, присвойте його змінній.</p>
 </section>
-<section id="cost"><h2>4. Скільки роботи виконується</h2>
+<section id="representation"><h2>4. Як показати значення · repr і JSON.stringify</h2>
+<p>Щоб побачити межі рядка, табуляцію чи перенос рядка, корисно вивести його представлення. У занятті 09 це допомагає перевіряти вхідні дані.</p>
+<div class="examples"><div><h3>Python</h3><pre><code>text = "a\tb\n"
+print(text)
+print(repr(text))
+# 'a\tb\n'</code></pre></div>
+<div><h3>JavaScript</h3><pre><code>const text = "a\tb\n";
+console.log(text);
+console.log(JSON.stringify(text));
+// "a\tb\n"</code></pre></div></div>
+<p><code>repr()</code> повертає рядок із представленням об’єкта для розробника. Для рядків воно зазвичай містить лапки й екрановані символи. Для інших об’єктів вигляд залежить від їхнього типу.</p>
+<p><code>JSON.stringify()</code> перетворює значення на текст у форматі JSON. Для рядка додає подвійні лапки й екранує спеціальні символи. Для об’єктів і масивів теж створює JSON, якщо значення можна серіалізувати. Наприклад, циклічне посилання спричиняє помилку.</p>
+<p>Обидва виклики залишають початковий рядок без змін. Для звичайного показу тексту достатньо <code>print(text)</code> або <code>console.log(text)</code>.</p>
+</section>
+<section id="cost"><h2>5. Скільки роботи виконується</h2>
 <p>Для тексту довжини m і n слів розбиття зазвичай потребує O(m) часу. Один прохід по словах із сталою роботою на слово потребує O(n). Об’єднання знову проходить символи результату. Для прикладу заняття 09 це O(m).</p>
 <p>Послідовні кроки дають <strong>O(m + n + m) = O(m + n)</strong>. Оскільки n ≤ m для непорожніх слів, загальну оцінку можна спростити до O(m). Збережені слова й результат потребують O(m) додаткової пам’яті.</p>
 <p><a href="index.html#lesson-09">Заняття 09</a> · <a href="cheatsheet.html">Шпаргалка з циклів</a></p>
