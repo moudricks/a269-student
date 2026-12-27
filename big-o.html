@@ -73,9 +73,9 @@ td .pronunciation { display:block; }
 .section-title { margin:24px 0 10px; font-size:19px; }
 .graph-controls { margin:12px 0; }
 .curve-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px 16px; max-width:900px; margin:12px auto; }
-.curve-list label { display:flex; gap:10px; align-items:center; justify-content:center; font-size:28px; font-weight:600; white-space:nowrap; padding:6px 4px; }
+.curve-list label { display:grid; grid-template-columns:20px 32px minmax(0,1fr); gap:10px; align-items:center; justify-items:start; font-size:28px; font-weight:600; white-space:nowrap; padding:6px 4px; cursor:pointer; }
 .curve-list input[type="checkbox"] { width:20px; height:20px; flex:none; margin:0; }
-@media(max-width:700px) { .curve-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .curve-list label { font-size:22px; } }
+@media(max-width:950px) { .curve-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .curve-list label { font-size:22px; } }
 .swatch { width:32px; height:7px; background:var(--curve); display:inline-block; border-radius:4px; }
 .chart { display:block; width:100%; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
 .chart text { fill:var(--muted); font:12px var(--sans); }
@@ -178,6 +178,8 @@ summary { cursor:pointer; font-weight:650; }
     <label for="graph-scale">Вертикальна шкала
       <select id="graph-scale"><option value="linear">Лінійна</option><option value="log">log₁₀(1 + значення)</option></select>
     </label>
+    <button type="button" id="reset-graph">Скинути графік</button>
+    <span id="reset-status" class="subtle" role="status" aria-live="polite"></span>
   </div>
   <div class="curve-list" id="curve-list" role="group" aria-label="Функції на графіку"></div>
   <svg id="chart" class="chart" viewBox="0 0 800 340" role="img" aria-labelledby="chart-title chart-desc">
@@ -327,15 +329,16 @@ summary { cursor:pointer; font-weight:650; }
   });
 
   const curves=[
-    {key:'one',label:'1',color:'#245e69',dash:'',value:n=>1,checked:false},
+    {key:'one',label:'1',color:'#245e69',dash:'',value:n=>1,checked:true},
     {key:'log',label:'log₂ n',color:'#176986',dash:'',value:n=>Math.log2(n),checked:true},
     {key:'sqrt',label:'√n',color:'#6c5087',dash:'6 3',value:n=>Math.sqrt(n),checked:false},
     {key:'linear',label:'n',color:'#087f5b',dash:'',value:n=>n,checked:true},
-    {key:'nlog',label:'n log₂ n',color:'#936000',dash:'6 3',value:n=>n*Math.log2(n),checked:true},
+    {key:'nlog',label:'n log₂ n',color:'#936000',dash:'6 3',value:n=>n*Math.log2(n),checked:false},
     {key:'square',label:'n²',color:'#b04820',dash:'',value:n=>n*n,checked:true},
-    {key:'exp',label:'2ⁿ',color:'#a03f79',dash:'7 3',value:n=>2**n,checked:true},
+    {key:'exp',label:'2ⁿ',color:'#a03f79',dash:'7 3',value:n=>2**n,checked:false},
     {key:'factorial',label:'n!',color:'#6555af',dash:'2 3',value:n=>{let v=1;for(let i=2;i<=n;i++)v*=i;return v;},checked:false},
   ];
+  const defaultCurves=curves.map(curve=>curve.checked);
   const chart=document.getElementById('chart'), curveList=document.getElementById('curve-list');
   const slider=document.getElementById('graph-n'), scale=document.getElementById('graph-scale'), range=document.getElementById('graph-range');
   const values=document.getElementById('graph-values'), nValue=document.getElementById('n-value');
@@ -345,7 +348,7 @@ summary { cursor:pointer; font-weight:650; }
   for(const curve of curves){
     const label=el('label'), box=el('input');box.type='checkbox';box.checked=curve.checked;box.dataset.curve=curve.key;
     const swatch=el('span',null,'swatch');swatch.style.setProperty('--curve',curve.color);swatch.setAttribute('aria-hidden','true');
-    label.append(box,swatch,document.createTextNode(curve.label));curveList.append(label);
+    label.append(box,swatch,el('span',curve.label,'curve-name'));curveList.append(label);
     box.addEventListener('change',()=>{curve.checked=box.checked;draw();});
   }
   function draw(){
@@ -376,6 +379,18 @@ summary { cursor:pointer; font-weight:650; }
   }
   slider.addEventListener('input',draw);scale.addEventListener('change',draw);
   range.addEventListener('change',()=>{slider.max=range.value;if(Number(slider.value)>Number(range.value))slider.value=range.value;draw();});
+  document.getElementById('reset-graph').addEventListener('click',()=>{
+    range.value='10';
+    slider.max=range.value;
+    slider.value='10';
+    scale.value='linear';
+    curves.forEach((curve,i)=>{
+      curve.checked=defaultCurves[i];
+      curveList.querySelector('[data-curve="'+curve.key+'"]').checked=curve.checked;
+    });
+    draw();
+    document.getElementById('reset-status').textContent='Початкові значення графіка відновлено.';
+  });
   draw();
 })();
 </script>
