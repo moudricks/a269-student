@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Шпаргалка з рядків (альфа) — A269</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f5ef;color:#17363c;font:18px/1.6 system-ui,Arial,sans-serif}
+main{max-width:1120px;padding:58px 32px 80px;margin:auto}a{color:#245e69;text-underline-offset:4px}a:hover{color:#a63e1c}a:focus-visible{outline:3px solid #a63e1c;outline-offset:4px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0 25px}h2{font-size:29px;line-height:1.2;margin:38px 0 16px}h3{font-size:22px;margin:18px 0 8px}p{margin:12px 0 20px}
+.eyebrow{font-size:14px;letter-spacing:2px;color:#a63e1c;text-transform:uppercase}.lead{max-width:820px;font-size:23px}
+nav{display:flex;gap:14px 28px;flex-wrap:wrap;margin:20px 0 32px;font-size:16px}.notice{border-left:4px solid #0d9488;padding:1px 22px;margin:26px 0}
+section{border-top:2px solid #c9d2c8;margin-top:32px;padding-top:1px}code{font:.92em Consolas,monospace}pre{padding:16px;background:#e8ede8;overflow:auto;border-radius:6px;line-height:1.5}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.tag{display:inline-block;font-size:13px;border-radius:999px;padding:2px 11px;font-weight:650;background:#245e69;color:white}.future{background:#f4cd83;color:#573500}
+footer{margin-top:50px;color:#536463;font-size:15px}@media(max-width:700px){main{padding:30px 20px}.examples{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="eyebrow">A269 / Для учасників / Альфа</p>
+<h1>Шпаргалка з рядків</h1>
+<p class="lead">Як розбити текст на частини, зібрати його назад і змінити регістр у Python та JavaScript.</p>
+<nav aria-label="Навігація"><a href="index.html">Усі заняття</a><a href="#split">split</a><a href="#join">join</a><a href="#case">Регістр</a><a href="#cost">Складність</a><a href="glossary.html">Глосарій</a></nav>
+<div class="notice"><p><span class="tag">у курсі</span> Заняття 09 використовує розбиття й об’єднання слів. <span class="tag future">на майбутнє</span> Докладніше про Unicode і порівняння без урахування регістру.</p></div>
+<section id="split"><h2>1. Розбиття · split</h2>
+<p>Python без аргументу розділяє за послідовностями пробільних символів і пропускає пробіли на краях. JavaScript потребує роздільника для розбиття на слова.</p>
+<div class="examples"><div><h3>Python</h3><pre><code>"  раз   два  ".split()
+# ["раз", "два"]
+"a,,b".split(",")
+# ["a", "", "b"]</code></pre></div>
+<div><h3>JavaScript</h3><pre><code>"  раз   два  ".trim().split(/\s+/)
+// ["раз", "два"]
+"a,,b".split(",")
+// ["a", "", "b"]</code></pre></div></div>
+<p>Для порожнього або лише пробільного тексту JavaScript вираз вище дає <code>[""]</code>. Щоб отримати порожній список слів, перевірте результат <code>trim()</code> перед розбиттям.</p>
+<pre><code>const trimmed = text.trim();
+const words = trimmed ? trimmed.split(/\s+/) : [];</code></pre>
+</section>
+<section id="join"><h2>2. Об’єднання · join</h2>
+<div class="examples"><div><h3>Python</h3><pre><code>" ".join(["раз", "два"])
+# "раз два"
+" ".join([])
+# ""</code></pre></div>
+<div><h3>JavaScript</h3><pre><code>["раз", "два"].join(" ")
+// "раз два"
+[].join(" ")
+// ""</code></pre></div></div>
+<p>Роздільник вставляється між елементами. У Python роздільник стоїть перед <code>.join()</code>, у JavaScript метод викликається на масиві. Без аргументу JavaScript використовує кому.</p>
+</section>
+<section id="case"><h2>3. Регістр</h2>
+<div class="examples"><div><h3>Python</h3><pre><code>"Привіт".upper()  # "ПРИВІТ"
+"Привіт".lower()  # "привіт"
+"Straße".casefold()  # "strasse"</code></pre></div>
+<div><h3>JavaScript</h3><pre><code>"Привіт".toUpperCase() // "ПРИВІТ"
+"Привіт".toLowerCase() // "привіт"</code></pre></div></div>
+<p><code>casefold()</code> у Python призначений для порівняння без урахування регістру й може змінювати текст сильніше за <code>lower()</code>. У JavaScript немає прямого вбудованого аналога <code>casefold()</code>. Для простих порівнянь можна застосувати <code>toLowerCase()</code> до обох рядків.</p>
+<p>Ці методи повертають новий рядок. Щоб зберегти результат, присвойте його змінній.</p>
+</section>
+<section id="cost"><h2>4. Скільки роботи виконується</h2>
+<p>Для тексту довжини m і n слів розбиття зазвичай потребує O(m) часу. Один прохід по словах із сталою роботою на слово потребує O(n). Об’єднання знову проходить символи результату. Для прикладу заняття 09 це O(m).</p>
+<p>Послідовні кроки дають <strong>O(m + n + m) = O(m + n)</strong>. Оскільки n ≤ m для непорожніх слів, загальну оцінку можна спростити до O(m). Збережені слова й результат потребують O(m) додаткової пам’яті.</p>
+<p><a href="index.html#lesson-09">Заняття 09</a> · <a href="cheatsheet.html">Шпаргалка з циклів</a></p>
+</section>
+<footer>A269 / Шпаргалка з рядків / Альфа</footer>
+</main></body></html>
