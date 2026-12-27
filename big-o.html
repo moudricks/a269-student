@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big O та вимова складності (альфа) — A269</title>
+<meta name="description" content="Як читати й порівнювати оцінки складності українською та англійською. Приклади з курсу та інтерактивний графік.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<style>
+:root {
+  --bg:#f7f5ef; --panel:#fffefa; --ink:#17363c; --muted:#536463;
+  --line:#c9d2c8; --accent:#245e69; --accent-ink:#fff; --soft:#ebf0ec;
+  --course:#245e69; --related:#a63e1c; --later:#805900;
+  --mono:Consolas,ui-monospace,monospace; --sans:system-ui,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root { color-scheme:dark; --bg:#121e21; --panel:#19292c; --ink:#e8f2f0; --muted:#b3c5c6;
+    --line:#405357; --accent:#94d6da; --accent-ink:#121e21; --soft:#102024;
+    --course:#94d6da; --related:#ffb389; --later:#f2ca65; }
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 var(--sans); }
+main { max-width:1200px; margin:auto; padding:32px 28px 56px; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:hover { color:var(--related); }
+:focus-visible { outline:3px solid var(--related); outline-offset:3px; }
+nav { display:flex; flex-wrap:wrap; gap:8px 24px; margin-bottom:18px; }
+h1 { font-size:clamp(28px,4vw,42px); line-height:1.15; margin:0 0 12px; }
+h1 small { display:block; font-size:.56em; font-weight:500; color:var(--muted); margin-top:8px; }
+h2 { font-size:25px; line-height:1.2; margin:0 0 14px; }
+h3 { font-size:18px; margin:20px 0 8px; }
+p { margin:0 0 12px; }
+.lead { color:var(--muted); max-width:78ch; font-size:18px; }
+.alpha { margin:24px 0; padding:14px 20px; background:#fbeee8; color:#17363c;
+  border-left:5px solid #a63e1c; border-radius:6px; font-size:17px; }
+.alpha p:last-child { margin-bottom:0; }
+.sections { margin:22px 0; padding:14px 18px; border-block:1px solid var(--line); }
+.panel { margin:0 0 20px; padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:10px; scroll-margin-top:12px; }
+.subtle, .hint { color:var(--muted); font-size:14px; }
+.hint { border-left:3px solid var(--line); padding-left:12px; }
+.tags, .controls, .voice-controls, .graph-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.tags { margin:10px 0 15px; }
+.tag { display:inline-block; font-size:13px; font-weight:650; padding:2px 8px; border:1px solid currentColor; border-radius:8px; white-space:nowrap; }
+.tag.course { color:var(--course); } .tag.related { color:var(--related); } .tag.later { color:var(--later); }
+button, select, input { font:inherit; }
+button, select { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:6px; padding:6px 11px; }
+button { cursor:pointer; }
+button:hover { border-color:var(--accent); }
+button[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+button.speak { font-size:13px; padding:3px 8px; margin-top:5px; }
+button:disabled { cursor:not-allowed; opacity:.55; }
+select { max-width:260px; }
+label { font-weight:600; }
+input[type="range"] { width:210px; accent-color:var(--accent); }
+input[type="checkbox"] { accent-color:var(--accent); }
+code, .formula { font-family:var(--mono); background:var(--soft); border-radius:4px; padding:2px 5px; }
+.voice-controls { background:var(--soft); border-radius:8px; padding:12px 14px; margin:14px 0; }
+.voice-controls label { display:flex; align-items:center; gap:6px; font-size:14px; }
+.voice-controls select { background:var(--panel); font-size:14px; }
+#voice-status { min-height:1.5em; margin:5px 0; }
+.tablewrap { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; text-align:left; font-size:15px; }
+th,td { border-bottom:1px solid var(--line); padding:10px 12px; vertical-align:top; }
+th { background:var(--soft); }
+td:first-child { white-space:nowrap; }
+td strong { display:block; }
+td .en-name { color:var(--muted); font-size:13px; }
+td .pronunciation { display:block; }
+.row-link { display:block; margin-top:5px; font-size:13px; }
+.formula { font-weight:650; font-size:16px; }
+.section-title { margin:24px 0 10px; font-size:19px; }
+.graph-controls { margin:12px 0; }
+.curve-list { display:flex; flex-wrap:wrap; gap:8px 16px; margin:12px 0; }
+.curve-list label { display:flex; gap:5px; align-items:center; font-size:14px; font-weight:500; white-space:nowrap; }
+.swatch { width:16px; height:4px; background:var(--curve); display:inline-block; border-radius:4px; }
+.chart { display:block; width:100%; height:auto; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+.chart text { fill:var(--muted); font:12px var(--sans); }
+.chart .grid { stroke:var(--line); stroke-width:1; }
+.chart .axis { stroke:var(--muted); stroke-width:1.3; }
+.chart .cursor { stroke:var(--ink); stroke-width:1; stroke-dasharray:4 4; }
+.online-link { display:inline-block; margin:5px 0 0 6px; font-size:13px; white-space:nowrap; }
+.values { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px; font-size:14px; }
+.values span { white-space:nowrap; }
+.examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.example { border-left:3px solid var(--line); padding-left:12px; }
+.example .en { display:block; color:var(--muted); }
+footer { color:var(--muted); margin-top:26px; font-size:14px; }
+details { margin:14px 0; }
+summary { cursor:pointer; font-weight:650; }
+@media(max-width:700px) { main { padding-inline:16px; } .panel { padding:15px; } .examples { grid-template-columns:1fr; } table { min-width:850px; } }
+@media print { nav,button,.voice-controls,.graph-controls,.curve-list { display:none; } .panel { break-inside:avoid; } }
+</style>
+</head>
+<body id="top">
+<main>
+<nav aria-label="A269">
+  <a href="index.html">← Усі заняття</a>
+  <a href="glossary.html">Глосарій курсу</a>
+  <a href="cheatsheet-structures.html">Структури даних</a>
+</nav>
+<h1>Big O та вимова складності <small lang="en">Big O notation and pronunciation</small></h1>
+<aside class="alpha">
+  <p><strong>Альфа-версія.</strong> Це пробна версія довідника. Приклади, пояснення та вимова можуть уточнюватися.</p>
+</aside>
+<p class="lead">Як прочитати оцінку вголос українською та англійською, що вона означає і де зустрічається у нашому курсі.</p>
+<nav class="sections" aria-label="Розділи довідника">
+  <a href="#reading">Як читати</a><a href="#table">Таблиця</a><a href="#graph">Графік</a><a href="#examples">Розмова</a><a href="#details">Пояснення</a>
+</nav>
+
+<section class="panel" id="reading">
+  <h2>Як читати Big O</h2>
+  <p>Літера <strong>O</strong> — велика латинська «о», а не нуль. Українською зазвичай кажуть «о від ен», англійською — <span lang="en">“big O of n”</span> або <span lang="en">“O of n”</span>. Можна також назвати клас словами, наприклад <span lang="en">“linear time”</span>.</p>
+  <p><code>n</code> зазвичай позначає розмір входу, але зміст кожної змінної потрібно визначити для конкретної задачі. У графах <code>V</code> — кількість вершин, <code>E</code> — кількість ребер.</p>
+  <div class="tags" aria-label="Позначки зв’язку з курсом">
+    <span class="tag course">У курсі</span><span class="tag related">Поруч із курсом</span><span class="tag later">На майбутнє</span>
+  </div>
+  <p class="hint">«У курсі» означає, що запис або відповідна оцінка з’являється на слайдах. «Поруч із курсом» пов’язує новий запис із розглянутими темами. «На майбутнє» позначає поглиблення.</p>
+  <h3>Озвучення</h3>
+  <p>Натисни «Слухати» біля української або англійської фрази. Обери джерело та голоси нижче. У мережевому режимі текст обраної фрази передається голосовому сервісу браузера.</p>
+  <p>Посилання <strong>«Google ↗»</strong> відкриває обрану фразу в Google Перекладачі, де можна натиснути значок динаміка. Під час переходу текст фрази передається Google. Цей спосіб доступний і тоді, коли браузер не надав українського голосу.</p>
+  <div class="voice-controls">
+    <label for="voice-mode">Джерело
+      <select id="voice-mode"><option value="local">На пристрої</option><option value="online">Онлайн у браузері</option></select>
+    </label>
+    <label for="voice-uk">Український голос <select id="voice-uk"></select></label>
+    <label for="voice-en">English voice <select id="voice-en"></select></label>
+    <label for="voice-rate">Швидкість <select id="voice-rate"><option value="0.8">Повільно</option><option value="1" selected>Звичайно</option><option value="1.15">Швидше</option></select></label>
+    <button type="button" id="stop-speech">Зупинити</button>
+  </div>
+  <p id="voice-status" class="subtle" role="status" aria-live="polite"></p>
+  <p class="hint">Наявність і якість голосів залежать від браузера, операційної системи та мовних голосів на пристрої. Онлайн-голоси потребують інтернету і можуть бути відсутні для окремої мови. Якщо потрібного голосу немає, спробуй інший браузер або встанови мовний голос у системі.</p>
+</section>
+
+<section class="panel" id="table">
+  <h2>Запис, вимова і приклад</h2>
+  <p>Натисни «Відкрити слайд», щоб перейти до прикладу із заняття. Озвучення відтворює записану словами фразу.</p>
+  <div class="controls" role="group" aria-label="Фільтр за зв’язком із курсом">
+    <button type="button" data-filter="all" aria-pressed="true">Усі записи</button>
+    <button type="button" data-filter="course" aria-pressed="false">У курсі</button>
+    <button type="button" data-filter="related" aria-pressed="false">Поруч із курсом</button>
+    <button type="button" data-filter="later" aria-pressed="false">На майбутнє</button>
+  </div>
+  <p id="table-count" class="subtle" role="status" aria-live="polite"></p>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Запис і назва</th><th scope="col">Українською</th><th scope="col" lang="en">In English</th><th scope="col">Де зустрічається</th></tr></thead>
+    <tbody id="terms"></tbody>
+  </table></div>
+  <noscript><p>Для таблиці та інтерактивного графіка увімкни JavaScript у браузері.</p></noscript>
+</section>
+
+<section class="panel" id="graph">
+  <h2>Як зростають функції</h2>
+  <p>Обери криві та переміщуй <code>n</code>. Показано конкретні функції з коефіцієнтом 1, а не виміряні секунди. Час реальної програми залежить також від констант, даних і реалізації.</p>
+  <div class="graph-controls">
+    <label for="graph-n">Розмір входу n = <output id="n-value" for="graph-n">10</output></label>
+    <input id="graph-n" type="range" min="2" max="10" step="1" value="10">
+    <label for="graph-range">Діапазон n до
+      <select id="graph-range"><option value="10" selected>10</option><option value="20">20</option><option value="40">40</option></select>
+    </label>
+    <label for="graph-scale">Вертикальна шкала
+      <select id="graph-scale"><option value="linear">Лінійна</option><option value="log">log₁₀(1 + значення)</option></select>
+    </label>
+  </div>
+  <div class="curve-list" id="curve-list" role="group" aria-label="Функції на графіку"></div>
+  <svg id="chart" class="chart" viewBox="0 0 800 340" role="img" aria-labelledby="chart-title chart-desc">
+    <title id="chart-title">Порівняння функцій зростання</title>
+    <desc id="chart-desc">Криві обраних функцій від n дорівнює 2 до обраної межі. Рухома вертикальна лінія відповідає обраному значенню n. Числові значення наведено під графіком.</desc>
+  </svg>
+  <div id="graph-values" class="values" aria-live="polite"></div>
+  <p class="hint">На лінійній шкалі швидкі функції можуть притискати інші до осі. Шкала log₁₀(1 + значення) допомагає бачити малі й великі значення одночасно; це перетворення вертикальної осі, а не нова складність.</p>
+</section>
+
+<section class="panel" id="examples">
+  <h2>Як сказати в розмові</h2>
+  <div class="examples">
+    <p class="example">Алгоритм працює за лінійний час — O(n).<span class="en" lang="en">The algorithm runs in linear time — O of n.</span></p>
+    <p class="example">Цей пошук у гіршому випадку має логарифмічну складність.<span class="en" lang="en">This search has logarithmic time complexity in the worst case.</span></p>
+    <p class="example">Підготовка потребує O(n), а q запитів разом — O(q).<span class="en" lang="en">Preprocessing takes O of n, and q queries take O of q in total.</span></p>
+    <p class="example">Обхід графа займає O(V + E) для списків суміжності.<span class="en" lang="en">Graph traversal takes O of V plus E with adjacency lists.</span></p>
+  </div>
+  <p class="hint">Спочатку назви, що вимірюєш: час чи додаткову пам’ять, а також найкращий, середній або найгірший випадок. Вимова формули і назва класу доповнюють одна одну.</p>
+</section>
+
+<section class="panel" id="details">
+  <h2>Що важливо пам’ятати</h2>
+  <h3>Верхня межа та точний порядок</h3>
+  <p>O(g(n)) — асимптотична верхня межа. Вона не означає автоматично найгірший випадок: спершу потрібно сказати, яку саме величину і для якого випадку оцінюємо. Θ(g(n)) задає тісну двобічну межу, Ω(g(n)) — нижню. Наприклад, 3n² + 5n + 10 належить до Θ(n²), а отже і до O(n²), і до O(n³).</p>
+  <p><a href="05-growth.html#/3">Заняття 05 · верхня оцінка</a> · <a href="06-tradeoffs.html#/5">Заняття 06 · час і пам’ять</a></p>
+  <h3>Кілька змінних</h3>
+  <p>У O(n + q) параметри незалежні, поки умова не встановлює між ними зв’язок. Послідовні етапи додаємо, вкладені проходи можуть давати добуток. У занятті 06 <code>n</code> — кількість елементів, <code>q</code> — кількість запитів. У занятті 23 O(V + E) описує обхід за списками суміжності.</p>
+  <h3>Експонента і факторіал</h3>
+  <p>2ⁿ подвоюється при збільшенні n на одиницю, а n! множиться на наступне число. Для досить великих n факторіал зростає швидше за cⁿ для будь-якої сталої c &gt; 1. Наприклад, при n = 10 значення 2¹⁰ = 1 024, а 10! = 3 628 800. Для малих n порядок може бути іншим.</p>
+  <h3>Логарифми і степені</h3>
+  <p>Основа логарифма більша за 1 і стала. Коли логарифм є множником або доданком, зміна основи дає сталий множник, тому її часто опускають. Якщо логарифм стоїть у показнику степеня, як у n^(log n), основа може змінити порядок зростання. На графіку використано log₂ n. Запис (log n)² — квадрат логарифма, а не log(log n). 2⁽ⁿ log₂ n⁾ = nⁿ, тому ці дві формули мають однакове зростання.</p>
+  <h3>Один орієнтир для порівняння</h3>
+  <p>Для достатньо великих n конкретні функції зростають у такому порядку:</p>
+  <p><code>1 ≺ log log n ≺ log n ≺ (log n)² ≺ √n ≺ n ≺ n log n ≺ n² ≺ n³ ≺ 2ⁿ ≺ n! ≺ nⁿ</code></p>
+  <p class="hint">Тут f ≺ g означає, що відношення f/g прямує до нуля. Це порівняння функцій, які ілюструють оцінки. Положення nᵏ залежить від фіксованого значення k.</p>
+  <p class="hint">Це добірка поширених записів, а не повний перелік усіх можливих оцінок. Приклади та назви залежать від моделі й припущень.</p>
+</section>
+<footer><a href="#top">↑ Нагору</a> · <a href="index.html">Усі заняття</a> · A269 / Альфа</footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  // Формула, назви класу, вимова, пояснення, зв'язок із курсом, посилання на слайд.
+  const rows = [
+    ['O(1)','Стала','Constant','О від одиниці','Big O of one','Один доступ за індексом.','course','05-growth.html#/4'],
+    ['O(log log n)','Подвійний логарифм','Double logarithmic','О від логарифма логарифма ен','Big O of log log n','Окремі спеціалізовані структури даних.','later',''],
+    ['O(log n)','Логарифмічна','Logarithmic','О від логарифма ен','Big O of log n','Бінарний пошук у відсортованих даних із доступом за індексом.','course','11-binary-search.html#/10'],
+    ['O((log n)²)','Квадрат логарифма','Log-squared','О від логарифма ен у квадраті','Big O of log n squared','Зустрічається в деяких операціях структур даних.','later',''],
+    ['O(√n)','Корінь із n','Square root','О від кореня з ен','Big O of the square root of n','Деякі задачі з поділом на блоки.','later',''],
+    ['O(∛n)','Кубічний корінь','Cube root','О від кубічного кореня з ен','Big O of the cube root of n','Приклад сублінійного зростання.','later',''],
+    ['O(n / log n)','Сублінійна','Sublinear','О від ен поділити на логарифм ен','Big O of n divided by log n','Приклад зростання повільнішого за n.','later',''],
+    ['O(n)','Лінійна','Linear','О від ен','Big O of n','Повний лінійний пошук у найгіршому випадку.','course','10-linear-search.html#/6'],
+    ['O(n log n)','Лінійно-логарифмічна','Linearithmic','О від ен логарифм ен','Big O of n log n','Пов’язана з ефективними алгоритмами сортування.','related','12-sorting.html#/6'],
+    ['O(n(log n)²)','n помножити на квадрат логарифма','n log-squared','О від ен помножити на логарифм ен у квадраті','Big O of n times log n squared','Окремі алгоритми на деревах.','later',''],
+    ['O(n√n)','n помножити на корінь із n','n square root n','О від ен помножити на корінь з ен','Big O of n times the square root of n','Приклад оцінки між n log n і n².','later',''],
+    ['O(n²)','Квадратична','Quadratic','О від ен у квадраті','Big O of n squared','Гірший випадок простих сортувань із заняття 12.','course','12-sorting.html#/6'],
+    ['O(n³)','Кубічна','Cubic','О від ен у кубі','Big O of n cubed','Наприклад, три повні незалежні вкладені проходи.','related','04-operations.html#/6'],
+    ['O(n⁴)','Четвертий степінь','Quartic','О від ен у четвертому степені','Big O of n to the fourth','Оцінка окремих алгоритмів динамічного програмування.','later',''],
+    ['O(n⁵)','П’ятий степінь','Quintic','О від ен у п’ятому степені','Big O of n to the fifth','Приклад поліноміального зростання.','later',''],
+    ['O(nᵏ)','Поліноміальна','Polynomial','О від ен у степені ка','Big O of n to the k','k — фіксована стала; загальна форма степеня.','later',''],
+    ['O(n^(log₂ n))','Квазіполіноміальна','Quasipolynomial','О від ен у степені логарифм ен','Big O of n to the log n','Окремі теоретичні алгоритми; основа логарифма тут має значення.','later',''],
+    ['O(2^√n)','Субекспоненційна','Subexponential','О від двох у степені корінь із ен','Big O of two to the square root of n','Приклад між поліноміальним і експоненційним зростанням.','later',''],
+    ['O(2ⁿ)','Експоненційна','Exponential','О від двох у степені ен','Big O of two to the n','Наприклад, перелік усіх підмножин.','later',''],
+    ['O(3ⁿ)','Експоненційна','Exponential','О від трьох у степені ен','Big O of three to the n','Три варіанти для кожного з n незалежних рішень.','later',''],
+    ['O(cⁿ)','Експоненційна','Exponential','О від це у степені ен','Big O of c to the n','c — фіксована стала, більша за 1.','later',''],
+    ['O(n!)','Факторіальна','Factorial','О від ен факторіал','Big O of n factorial','Наприклад, перелік усіх перестановок.','later',''],
+    ['O(nⁿ)','n у степені n','n to the n','О від ен у степені ен','Big O of n to the n','Наприклад, усі відображення n елементів у n елементів.','later',''],
+    ['O(2^(n log₂ n))','Надекспоненційна','Super-exponential','О від двох у степені ен логарифм ен','Big O of two to the power n log n','За основи логарифма 2 це той самий вираз, що nⁿ.','later',''],
+    ['O(α(n))','Обернена функція Аккермана','Inverse Ackermann','О від альфа від ен','Big O of alpha of n','Амортизована оцінка операцій union-find за відповідних оптимізацій.','later',''],
+    ['O(n + q)','Сума двох параметрів','Sum of two parameters','О від ен плюс ку','Big O of n plus q','Підготовка та q запитів до таблиці сум.','course','06-tradeoffs.html#/5'],
+    ['O(n + m)','Сума двох параметрів','Sum of two parameters','О від ен плюс ем','Big O of n plus m','Два послідовні проходи різної довжини.','related','04-operations.html#/6'],
+    ['O(n + m log n)','Два параметри й логарифм','Two parameters and a logarithm','О від ен плюс ем логарифм ен','Big O of n plus m log n','Сума вартості двох етапів за відповідних припущень.','later',''],
+    ['O(nm)','Добуток параметрів','Product of parameters','О від ен помножити на ем','Big O of n times m','Наприклад, обробка n рядків по m клітинок.','course','24-final-challenge.html#/9'],
+    ['O(nq)','Добуток параметрів','Product of parameters','О від ен помножити на ку','Big O of n times q','До q повних проходів по n елементах.','course','06-tradeoffs.html#/3'],
+    ['O(V + E)','Вершини та ребра','Vertices plus edges','О від ве плюс е','Big O of V plus E','BFS або DFS за списками суміжності.','course','23-graph-search.html#/9'],
+    ['O(E + V)','Ребра та вершини','Edges plus vertices','О від е плюс ве','Big O of E plus V','Той самий порядок, що й O(V + E).','related','23-graph-search.html#/9'],
+    ['O(V²)','Квадрат кількості вершин','V squared','О від ве у квадраті','Big O of V squared','Розмір матриці суміжності V на V.','related','22-graphs.html#/6'],
+  ];
+  const statusNames = {course:'У курсі',related:'Поруч із курсом',later:'На майбутнє'};
+  const body = document.getElementById('terms');
+  const el = (name, text, className) => { const node=document.createElement(name); if(text != null) node.textContent=text; if(className) node.className=className; return node; };
+  for (const [formula,ukName,enName,uk,en,example,group,href] of rows) {
+    const tr=el('tr'); tr.dataset.group=group;
+    const name=el('td'); name.append(el('span',formula,'formula'),el('strong',ukName),el('span',enName,'en-name'));
+    const pronunciation=(text,lang) => { const td=el('td'); const phrase=el('span',text,'pronunciation'); phrase.lang=lang;
+      const b=el('button','🔊 Слухати','speak'); b.type='button'; b.dataset.text=text; b.dataset.lang=lang;
+      b.setAttribute('aria-label',(lang==='uk'?'Прослухати українською: ':'Listen in English: ')+text);
+      const online=el('a','Google ↗','online-link');
+      const translate=new URL('https://translate.google.com/');translate.searchParams.set('sl',lang);translate.searchParams.set('tl',lang==='uk'?'en':'uk');translate.searchParams.set('text',text);translate.searchParams.set('op','translate');
+      online.href=translate.href;online.target='_blank';online.rel='noopener noreferrer';
+      online.setAttribute('aria-label',(lang==='uk'?'Відкрити українську фразу в Google Перекладачі: ':'Open English phrase in Google Translate: ')+text);
+      td.append(phrase,b,online); return td; };
+    const note=el('td'); note.append(el('span',statusNames[group],'tag '+group),el('div',example));
+    if(href){const a=el('a','Відкрити слайд','row-link');a.href=href;note.append(a);}
+    tr.append(name,pronunciation(uk,'uk'),pronunciation(en,'en'),note); body.append(tr);
+  }
+  const filters=[...document.querySelectorAll('[data-filter]')];
+  const count=document.getElementById('table-count');
+  function filterRows(group) {
+    let visible=0; for(const tr of body.rows){tr.hidden=group!=='all'&&tr.dataset.group!==group;if(!tr.hidden)visible++;}
+    count.textContent='Показано '+visible+' із '+rows.length+' записів.';
+    for(const button of filters) button.setAttribute('aria-pressed',String(button.dataset.filter===group));
+  }
+  for(const button of filters) button.addEventListener('click',()=>filterRows(button.dataset.filter));
+  filterRows('all');
+
+  const mode=document.getElementById('voice-mode'), status=document.getElementById('voice-status');
+  const voiceSelectors={uk:document.getElementById('voice-uk'),en:document.getElementById('voice-en')};
+  let speechRequest=0;
+  const speechAvailable='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function updateVoices() {
+    if(!speechAvailable){status.textContent='Цей браузер не підтримує озвучення. Текст вимови залишається доступним.';return;}
+    const voices=speechSynthesis.getVoices(), remote=mode.value==='online', missing=[];
+    for(const lang of ['uk','en']){
+      const select=voiceSelectors[lang], old=select.value;
+      select.replaceChildren(); const matching=voices.filter(v=>v.lang.toLowerCase().split('-')[0]===lang && v.localService!==remote);
+      if(!matching.length){const option=el('option','Немає доступного голосу');option.value='';select.append(option);missing.push(lang==='uk'?'української':'англійської');continue;}
+      for(const voice of matching){const option=el('option',voice.name+' ('+voice.lang+')');option.value=voice.voiceURI;select.append(option);}
+      if(matching.some(v=>v.voiceURI===old))select.value=old;
+    }
+    status.textContent=voices.length===0?'Браузер ще не надав список голосів. Спробуй інший браузер або перевір встановлені мовні голоси.':
+      missing.length?'Немає '+(remote?'онлайн':'локального')+' голосу для '+missing.join(' та ')+' мови.':'Обери голоси та натисни «Слухати» біля потрібного запису.';
+  }
+  mode.addEventListener('change',updateVoices);
+  if(speechAvailable) speechSynthesis.addEventListener('voiceschanged',updateVoices);
+  updateVoices();
+  document.getElementById('stop-speech').addEventListener('click',()=>{
+    if(!speechAvailable)return;
+    speechRequest++; speechSynthesis.cancel(); status.textContent='Відтворення зупинено.';
+  });
+  body.addEventListener('click',event=>{
+    const button=event.target.closest('button.speak'); if(!button)return;
+    if(!speechAvailable){updateVoices();return;}
+    const lang=button.dataset.lang, selected=voiceSelectors[lang].value;
+    const voice=speechSynthesis.getVoices().find(v=>v.voiceURI===selected);
+    if(!voice){status.textContent='Для цієї мови в обраному джерелі немає голосу. Спробуй інше джерело або браузер.';return;}
+    const request=++speechRequest;
+    speechSynthesis.cancel(); const phrase=new SpeechSynthesisUtterance(button.dataset.text);
+    phrase.voice=voice; phrase.lang=voice.lang; phrase.rate=Number(document.getElementById('voice-rate').value);
+    phrase.onend=()=>{if(request===speechRequest)status.textContent='Прослухано: '+button.dataset.text;};
+    phrase.onerror=event=>{if(request!==speechRequest)return;if(event.error==='interrupted'||event.error==='canceled'){status.textContent='Відтворення зупинено.';return;}status.textContent='Не вдалося відтворити голос. Перевір звук, доступ до мережі для онлайн-голосу або обери інший голос.';};
+    status.textContent='Відтворюється: '+button.dataset.text; speechSynthesis.speak(phrase);
+  });
+
+  const curves=[
+    {key:'one',label:'1',color:'#245e69',dash:'',value:n=>1,checked:false},
+    {key:'log',label:'log₂ n',color:'#176986',dash:'',value:n=>Math.log2(n),checked:true},
+    {key:'sqrt',label:'√n',color:'#6c5087',dash:'6 3',value:n=>Math.sqrt(n),checked:false},
+    {key:'linear',label:'n',color:'#087f5b',dash:'',value:n=>n,checked:true},
+    {key:'nlog',label:'n log₂ n',color:'#936000',dash:'6 3',value:n=>n*Math.log2(n),checked:true},
+    {key:'square',label:'n²',color:'#b04820',dash:'',value:n=>n*n,checked:true},
+    {key:'exp',label:'2ⁿ',color:'#a03f79',dash:'7 3',value:n=>2**n,checked:true},
+    {key:'factorial',label:'n!',color:'#6555af',dash:'2 3',value:n=>{let v=1;for(let i=2;i<=n;i++)v*=i;return v;},checked:false},
+  ];
+  const chart=document.getElementById('chart'), curveList=document.getElementById('curve-list');
+  const slider=document.getElementById('graph-n'), scale=document.getElementById('graph-scale'), range=document.getElementById('graph-range');
+  const values=document.getElementById('graph-values'), nValue=document.getElementById('n-value');
+  const ns='http://www.w3.org/2000/svg';
+  function svgEl(tag,attrs,text){const node=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));if(text!=null)node.textContent=text;return node;}
+  function format(value){if(value>=1e7)return value.toExponential(2);return new Intl.NumberFormat('uk-UA',{maximumFractionDigits:value<100?2:0}).format(value);}
+  for(const curve of curves){
+    const label=el('label'), box=el('input');box.type='checkbox';box.checked=curve.checked;box.dataset.curve=curve.key;
+    const swatch=el('span',null,'swatch');swatch.style.setProperty('--curve',curve.color);swatch.setAttribute('aria-hidden','true');
+    label.append(box,swatch,document.createTextNode(curve.label));curveList.append(label);
+    box.addEventListener('change',()=>{curve.checked=box.checked;draw();});
+  }
+  function draw(){
+    chart.querySelectorAll('[data-drawn]').forEach(node=>node.remove());
+    const active=curves.filter(c=>c.checked), n=Number(slider.value), maxN=Number(range.value), log=scale.value==='log';
+    const tx=y=>log?Math.log10(1+y):y;
+    const peak=Math.max(1,...active.map(c=>tx(c.value(maxN))));
+    const left=76,right=780,top=18,bottom=292;
+    const xCoord=v=>left+(v-2)/(maxN-2)*(right-left), yCoord=v=>bottom-tx(v)/peak*(bottom-top);
+    const add=(tag,attrs,text)=>{attrs['data-drawn']='';chart.append(svgEl(tag,attrs,text));};
+    for(let i=0;i<=4;i++){
+      const y=bottom-i/4*(bottom-top), raw=log?10**(peak*i/4)-1:peak*i/4;
+      add('line',{x1:left,y1:y,x2:right,y2:y,class:'grid'});
+      add('text',{x:left-8,y:y+4,'text-anchor':'end'},format(raw));
+    }
+    add('line',{x1:left,y1:bottom,x2:right,y2:bottom,class:'axis'});
+    for(const tick of [2,5,10,20,30,40].filter(v=>v<=maxN))add('text',{x:xCoord(tick),y:bottom+19,'text-anchor':'middle'},String(tick));
+    add('text',{x:(left+right)/2,y:330,'text-anchor':'middle'},'Розмір входу n');
+    add('line',{x1:xCoord(n),y1:top,x2:xCoord(n),y2:bottom,class:'cursor'});
+    for(const curve of active){
+      let d='';for(let i=2;i<=maxN;i++)d+=(i===2?'M':'L')+xCoord(i).toFixed(2)+' '+yCoord(curve.value(i)).toFixed(2)+' ';
+      add('path',{d,fill:'none',stroke:curve.color,'stroke-width':2.5,'stroke-dasharray':curve.dash});
+      add('circle',{cx:xCoord(n),cy:yCoord(curve.value(n)),r:3,fill:curve.color});
+    }
+    nValue.textContent=String(n); values.replaceChildren();
+    if(!active.length)values.append(el('span','Обери хоча б одну функцію.'));
+    for(const curve of active){const item=el('span',curve.label+' = '+format(curve.value(n)));values.append(item);}
+  }
+  slider.addEventListener('input',draw);scale.addEventListener('change',draw);
+  range.addEventListener('change',()=>{slider.max=range.value;if(Number(slider.value)>Number(range.value))slider.value=range.value;draw();});
+  draw();
+})();
+</script>
+</body>
+</html>
