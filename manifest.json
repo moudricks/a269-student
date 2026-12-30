@@ -52,7 +52,7 @@
       "title": "Послідовності та індекси",
       "html": "07-sequences.html",
       "slides": 16,
-      "sha256": "cc46132e9b090bd1f6c3cf43a2c1306b101190411a2e75b701a141f8593d54bd"
+      "sha256": "b9bce15ef66e506c961a9babaca17b884d314ff7c7fad50a4c3b52c633c225cf"
     },
     {
       "id": "08",
@@ -80,7 +80,7 @@
       "title": "Бінарний пошук",
       "html": "11-binary-search.html",
       "slides": 16,
-      "sha256": "88b4e3c117c26d0c552efaa9757d8ce5292f6bf0063029f8f5f5a8b97b36239f"
+      "sha256": "0ce85cb7684d8b49486db0e67347e8a0d507b26846c97927494acd4ecb9cbfbf"
     },
     {
       "id": "12",
@@ -122,14 +122,14 @@
       "title": "Словники",
       "html": "17-dictionaries.html",
       "slides": 16,
-      "sha256": "6f609655577bae15de7c8ecf5334f3bd4d47dcc284b6411332e2d27afeef4b83"
+      "sha256": "8d24b246536e01fc75ed500529e2e2ed597007f9a3e9eb5d2cf4e96acdf9e877"
     },
     {
       "id": "18",
       "title": "Хешування та колізії",
       "html": "18-hashing.html",
       "slides": 16,
-      "sha256": "db5a21c656964b020a2f7794f75a15a2c6f0605bd048ee79b3564e3821d3f751"
+      "sha256": "9e2622a020ed56e8638b80594bae95a9495c6abdb8c8dd349e2601eadf31a6e0"
     },
     {
       "id": "19",
